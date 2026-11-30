@@ -16,3 +16,8 @@ DirectoryIndex index.html
  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 </IfModule>
 # Deliberately no SPA catch-all: real /api/index.php must reach PHP.
+
+<IfModule mod_mime.c>
+ AddType application/manifest+json .webmanifest
+ AddType image/svg+xml .svg
+</IfModule>

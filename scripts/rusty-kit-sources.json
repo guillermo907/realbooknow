@@ -1,0 +1,1140 @@
+{
+  "repository": "sfzinstruments/karoryfer.big-rusty-drums",
+  "revision": "f07ce00df34a46b6b08375be56fe116cf15782bc",
+  "jobs": [
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl10_rr1.flac",
+      "sha1": "a3445193fc4b08542939a9924c03941403ca5302",
+      "bytes": 74079,
+      "velocity": 91,
+      "rr": 0
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl10_rr2.flac",
+      "sha1": "a63534834a6d6362fe28b07a68f511a99ad80ea2",
+      "bytes": 76928,
+      "velocity": 91,
+      "rr": 1
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl10_rr3.flac",
+      "sha1": "1e63c89b3f15424b7051e6d7f6e092adad4daf6e",
+      "bytes": 72719,
+      "velocity": 91,
+      "rr": 2
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl14_rr1.flac",
+      "sha1": "c96cd1106367a974fc541724af7d3e057c59bfe4",
+      "bytes": 82366,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl14_rr2.flac",
+      "sha1": "272462ffbcd912ff78e05a424bda1321bf2748fb",
+      "bytes": 82437,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl14_rr3.flac",
+      "sha1": "528cfde7db6b982af73db66260b7eb79f950b139",
+      "bytes": 82300,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl1_rr1.flac",
+      "sha1": "4e55223903dcd9caba4c72a800a0460b18d07165",
+      "bytes": 62944,
+      "velocity": 9,
+      "rr": 0
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl1_rr2.flac",
+      "sha1": "87c7e4a268210cf5f004e3f23d09383045b0aca0",
+      "bytes": 62669,
+      "velocity": 9,
+      "rr": 1
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl1_rr3.flac",
+      "sha1": "9d2e7dac10717a6419910c4bd86dfb6a5929e276",
+      "bytes": 63531,
+      "velocity": 9,
+      "rr": 2
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl4_rr1.flac",
+      "sha1": "fa1712d9cd73aaa7396f899e6fdd511ecfb8ef06",
+      "bytes": 63755,
+      "velocity": 36,
+      "rr": 0
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl4_rr2.flac",
+      "sha1": "7462f3d059c1142bbd9e30555872bea4d00c57a9",
+      "bytes": 64690,
+      "velocity": 36,
+      "rr": 1
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl4_rr3.flac",
+      "sha1": "a2ebe194cc14e4d253f05109e6542cc257841f23",
+      "bytes": 63962,
+      "velocity": 36,
+      "rr": 2
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl7_rr1.flac",
+      "sha1": "2007aa0c9de6d83af4bb55036d386f2360d1257a",
+      "bytes": 67575,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl7_rr2.flac",
+      "sha1": "162d55cad376abd2ad83413434e4315df1ad0f68",
+      "bytes": 67589,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustyKick",
+      "basePart": "kick",
+      "path": "Samples/kick_24/kick/oh/k_vl7_rr3.flac",
+      "sha1": "3c6b9e754ea469fe017c67b05b5d01bd8c764f28",
+      "bytes": 67982,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl10_rr1.flac",
+      "sha1": "fca28549dc210569adebad33b8ae0bf0138f9fa0",
+      "bytes": 96160,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl10_rr2.flac",
+      "sha1": "9b3681c60250b241fdadb3ac7dd5dc1a96caa6fd",
+      "bytes": 96893,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl10_rr3.flac",
+      "sha1": "31236f6ee5d48a7eb87451d9e46e619440bf4452",
+      "bytes": 97034,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl1_rr1.flac",
+      "sha1": "c26a8b245c94982f4675297a3b7be05527f1acf2",
+      "bytes": 81108,
+      "velocity": 13,
+      "rr": 0
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl1_rr2.flac",
+      "sha1": "efd7611a48b09d5d07e61635531928da85677898",
+      "bytes": 78671,
+      "velocity": 13,
+      "rr": 1
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl1_rr3.flac",
+      "sha1": "502e13ee2a7540f130f9705384c16910130f5971",
+      "bytes": 80127,
+      "velocity": 13,
+      "rr": 2
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl2_rr1.flac",
+      "sha1": "e3ce48b70c79d08947d3ebf2e6bab513bff304f4",
+      "bytes": 83814,
+      "velocity": 25,
+      "rr": 0
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl2_rr2.flac",
+      "sha1": "99e0f5099a573f1b2512f890310be6f0d65406bb",
+      "bytes": 81656,
+      "velocity": 25,
+      "rr": 1
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl2_rr3.flac",
+      "sha1": "30cec11b536196537d590acee4e604420b7ae5ab",
+      "bytes": 83814,
+      "velocity": 25,
+      "rr": 2
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl5_rr1.flac",
+      "sha1": "84f8fdc2f423d0d7e725c8f7739338d947e86f8e",
+      "bytes": 88832,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl5_rr2.flac",
+      "sha1": "bfa98521cd7572640d8f358f867f7fdd2b39e787",
+      "bytes": 88802,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl5_rr3.flac",
+      "sha1": "966deebe0fe6b9818754e20e3796582ee3f52073",
+      "bytes": 88803,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl8_rr1.flac",
+      "sha1": "5a65ad429a0b1f738673eb78ccf44b4a339ab250",
+      "bytes": 93916,
+      "velocity": 102,
+      "rr": 0
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl8_rr2.flac",
+      "sha1": "957092c90974cfa24cc618c972976e4273b6f315",
+      "bytes": 93642,
+      "velocity": 102,
+      "rr": 1
+    },
+    {
+      "part": "rustySnare",
+      "basePart": "snare",
+      "path": "Samples/snare_14/center/oh/sn_center_vl8_rr3.flac",
+      "sha1": "86309fbc0365e94c30fef19d5581a78e616e5c1a",
+      "bytes": 94290,
+      "velocity": 102,
+      "rr": 2
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl1_rr1.flac",
+      "sha1": "d11ab23fe5ba43f0130fbaf3f9acb1461639587c",
+      "bytes": 74537,
+      "velocity": 32,
+      "rr": 0
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl1_rr2.flac",
+      "sha1": "16417151e659de8508e806239fb5a4c9cc5cd21e",
+      "bytes": 75676,
+      "velocity": 32,
+      "rr": 1
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl1_rr3.flac",
+      "sha1": "859b9d4c3fbf7872fa39743df785936f4b29a947",
+      "bytes": 74567,
+      "velocity": 32,
+      "rr": 2
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl2_rr1.flac",
+      "sha1": "334cf62fc4213c513a23b718d2eca779609d1405",
+      "bytes": 80729,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl2_rr2.flac",
+      "sha1": "3d1b1b84189c63a40d5dfa44102bee9134bc4de5",
+      "bytes": 81365,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl2_rr3.flac",
+      "sha1": "b0b624a4b31113f20fc5849af3f1e0a81513a078",
+      "bytes": 82304,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl3_rr1.flac",
+      "sha1": "3b2006c6185aa737061e57d4159a9d4092f51b06",
+      "bytes": 85028,
+      "velocity": 95,
+      "rr": 0
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl3_rr2.flac",
+      "sha1": "85544554080ff3eff7d143533aa04809c549a9dd",
+      "bytes": 86113,
+      "velocity": 95,
+      "rr": 1
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl3_rr3.flac",
+      "sha1": "e4d8314be97bf2c2e9997a9278d266db699cc075",
+      "bytes": 85748,
+      "velocity": 95,
+      "rr": 2
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl4_rr1.flac",
+      "sha1": "e4f8d736b2288759ace80ed94f4ec7334398e02d",
+      "bytes": 86853,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl4_rr2.flac",
+      "sha1": "dc4118b696959fd318d5b85a8fde3fd84bf0871e",
+      "bytes": 87044,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyRim",
+      "basePart": "rim",
+      "path": "Samples/snare_14/sidestick/oh/sn_ss_vl4_rr3.flac",
+      "sha1": "684f0d3400d3e9bb53a2ff957dc071276760982d",
+      "bytes": 87338,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl1_rr1.flac",
+      "sha1": "f2ae5bc7563f29dac75241c9ec808419f7bb7613",
+      "bytes": 69626,
+      "velocity": 21,
+      "rr": 0
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl1_rr2.flac",
+      "sha1": "5214c9ec75688cf3987881399b54abf36d432b98",
+      "bytes": 67527,
+      "velocity": 21,
+      "rr": 1
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl1_rr3.flac",
+      "sha1": "6886b0893c2f0de642a936e8eb4921f40125d6de",
+      "bytes": 67794,
+      "velocity": 21,
+      "rr": 2
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl2_rr1.flac",
+      "sha1": "440bdc8033894523623547c959e4a2e59279f737",
+      "bytes": 71445,
+      "velocity": 42,
+      "rr": 0
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl2_rr2.flac",
+      "sha1": "e15a5254582414f36eae5bdce12b28248ee5793e",
+      "bytes": 75031,
+      "velocity": 42,
+      "rr": 1
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl2_rr3.flac",
+      "sha1": "ec0aa349925d4c2e0d38ed45808665c7de87a290",
+      "bytes": 73680,
+      "velocity": 42,
+      "rr": 2
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl3_rr1.flac",
+      "sha1": "817769b88adc1fe622af7c6db69aa7782eba1709",
+      "bytes": 74690,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl3_rr2.flac",
+      "sha1": "316a705dd0cf0d1052d450bed4b556c7234201ad",
+      "bytes": 72238,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl3_rr3.flac",
+      "sha1": "cccbbe38edcfe7ec3f47aa911e74b118a81c36b6",
+      "bytes": 73244,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl4_rr1.flac",
+      "sha1": "56decd36162fb498e1e3149b55105ab452c47425",
+      "bytes": 76535,
+      "velocity": 85,
+      "rr": 0
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl4_rr2.flac",
+      "sha1": "e872aa9bb2ce62d8a77407671df79d0d55296622",
+      "bytes": 77512,
+      "velocity": 85,
+      "rr": 1
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl4_rr3.flac",
+      "sha1": "456d5c5b123072c0b1a3aa0bba85508c34c55f69",
+      "bytes": 77600,
+      "velocity": 85,
+      "rr": 2
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl6_rr1.flac",
+      "sha1": "074ee2fa26aa89f5ff8283b4342e8f45b08559a0",
+      "bytes": 81933,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl6_rr2.flac",
+      "sha1": "5525744d0b94e6a94f9df8a61986acb3a3a7d17f",
+      "bytes": 79851,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyHat",
+      "basePart": "hat",
+      "path": "Samples/hihat_14/cl/oh/ht_cl_vl6_rr3.flac",
+      "sha1": "e9fb976fa77746e7c24cc95342b36240edef7363",
+      "bytes": 81438,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl1_rr1.flac",
+      "sha1": "ef07211f3cfd31b1f9bac4f4fd62a58ed8164418",
+      "bytes": 398721,
+      "velocity": 21,
+      "rr": 0
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl1_rr2.flac",
+      "sha1": "444c9f38e4f83591609e3de1e7f153ec155733bb",
+      "bytes": 400706,
+      "velocity": 21,
+      "rr": 1
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl1_rr3.flac",
+      "sha1": "07bba4d316dffb3131bbd98f3286b7b7ad0648c7",
+      "bytes": 417177,
+      "velocity": 21,
+      "rr": 2
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl2_rr1.flac",
+      "sha1": "dfb76790f46ff783b2302e1420d91c40d48fea6c",
+      "bytes": 421019,
+      "velocity": 42,
+      "rr": 0
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl2_rr2.flac",
+      "sha1": "dead47bde0a2aad7dcd34a183c9dbb7e3e77e8e3",
+      "bytes": 411739,
+      "velocity": 42,
+      "rr": 1
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl2_rr3.flac",
+      "sha1": "22cddff70b651903b13130ea1895013d97cf1839",
+      "bytes": 428459,
+      "velocity": 42,
+      "rr": 2
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl3_rr1.flac",
+      "sha1": "df687442eace22375cac7be3ddb8bf6c3ba5f6cc",
+      "bytes": 428990,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl3_rr2.flac",
+      "sha1": "13565ab55e9c850df2e5a65d2285c159970f1731",
+      "bytes": 437391,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl3_rr3.flac",
+      "sha1": "28fe50d4738be45095ecb89f1452e6d7a2f95244",
+      "bytes": 428095,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl4_rr1.flac",
+      "sha1": "263ca7ba189b20e02ffcdfcefe8daa0f7a9472a8",
+      "bytes": 434876,
+      "velocity": 85,
+      "rr": 0
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl4_rr2.flac",
+      "sha1": "9df66aacf03f272dff9a0fd3be304edda8b97c0d",
+      "bytes": 452274,
+      "velocity": 85,
+      "rr": 1
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl4_rr3.flac",
+      "sha1": "00340c008fa934c84fad452ab9299c209eb09f28",
+      "bytes": 445466,
+      "velocity": 85,
+      "rr": 2
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl6_rr1.flac",
+      "sha1": "09aac894ca1195997ac6074b323a8c09046c8245",
+      "bytes": 468234,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl6_rr2.flac",
+      "sha1": "7712422d57f4c7019d80b7151c4f57b95f336273",
+      "bytes": 468725,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyOpenHat",
+      "basePart": "openHat",
+      "path": "Samples/hihat_14/open/oh/ht_open_vl6_rr3.flac",
+      "sha1": "953a4521f99845277a4c51f64d75056ff68dd482",
+      "bytes": 466824,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl1_rr1.flac",
+      "sha1": "f9b07965e5bf8a25fa85c4d7f8afeabf3444a2a6",
+      "bytes": 86832,
+      "velocity": 25,
+      "rr": 0
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl1_rr2.flac",
+      "sha1": "83455c146a78d7caebbd46f529125ddf23a8fa10",
+      "bytes": 89081,
+      "velocity": 25,
+      "rr": 1
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl1_rr3.flac",
+      "sha1": "4ab2b265a553d07763656f401bfdde8f12c2c547",
+      "bytes": 89854,
+      "velocity": 25,
+      "rr": 2
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl2_rr1.flac",
+      "sha1": "aa904feed3b94364bde980b412a14174c19cce8e",
+      "bytes": 91493,
+      "velocity": 51,
+      "rr": 0
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl2_rr2.flac",
+      "sha1": "fd9ba9d833944fd971074c2bc699a3fdd7b025fb",
+      "bytes": 89024,
+      "velocity": 51,
+      "rr": 1
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl2_rr3.flac",
+      "sha1": "79c3a166083ae54cd23827ae72003120060a6619",
+      "bytes": 91953,
+      "velocity": 51,
+      "rr": 2
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl4_rr1.flac",
+      "sha1": "2289ac35d607718080208ae2e2e3c26f95ad46d9",
+      "bytes": 95279,
+      "velocity": 102,
+      "rr": 0
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl4_rr2.flac",
+      "sha1": "2dd174537a8e3276ef85e5a9dbdcf224e5375884",
+      "bytes": 95533,
+      "velocity": 102,
+      "rr": 1
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl4_rr3.flac",
+      "sha1": "48e3afe7a85a432ed936305427769ec5b083bf1f",
+      "bytes": 94517,
+      "velocity": 102,
+      "rr": 2
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl5_rr1.flac",
+      "sha1": "2d2a817d141ed4f53e82521fc51770f1ebc6878b",
+      "bytes": 97174,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl5_rr2.flac",
+      "sha1": "c52dfdb1b461bb967c7b7df756a5887da9ba9964",
+      "bytes": 97156,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyPedal",
+      "basePart": "pedal",
+      "path": "Samples/hihat_14/chik/oh/ht_chik_vl5_rr3.flac",
+      "sha1": "830acc057dc006cc0f4976b2eabaa8f8e62297cd",
+      "bytes": 96104,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl10_rr1.flac",
+      "sha1": "82835154599c0396b8d8fe4a4b9ea0dbd265f121",
+      "bytes": 656830,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl10_rr2.flac",
+      "sha1": "cc71c8a702de988a91f99e29e8644575ecf6f894",
+      "bytes": 654920,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl10_rr3.flac",
+      "sha1": "28ca4969695a5b435620237c8e7ea96408af85ce",
+      "bytes": 658759,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl1_rr1.flac",
+      "sha1": "15208ec93ef03ee7e734bff682159bf32dacf1f9",
+      "bytes": 594144,
+      "velocity": 13,
+      "rr": 0
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl1_rr2.flac",
+      "sha1": "9e35b897d96e1928fced085f03e185f24a97ae35",
+      "bytes": 606554,
+      "velocity": 13,
+      "rr": 1
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl1_rr3.flac",
+      "sha1": "9d6f65695b78257d35659308a08c167310ac1d00",
+      "bytes": 614768,
+      "velocity": 13,
+      "rr": 2
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl2_rr1.flac",
+      "sha1": "130c8f508c4b8b48a62eaf8d196d3057b1744bc5",
+      "bytes": 607476,
+      "velocity": 25,
+      "rr": 0
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl2_rr2.flac",
+      "sha1": "ea84ba6d384e5c9c4b71116e886cab554201ca57",
+      "bytes": 616181,
+      "velocity": 25,
+      "rr": 1
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl2_rr3.flac",
+      "sha1": "a2ea501a9fd12ee18595d198756ebfe9e2563b2e",
+      "bytes": 621358,
+      "velocity": 25,
+      "rr": 2
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl5_rr1.flac",
+      "sha1": "a391ebce33a7b18e871c3345839061707971826f",
+      "bytes": 641723,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl5_rr2.flac",
+      "sha1": "d3adfb025d44daf44dd0a6e85ce0038d260c6d90",
+      "bytes": 630546,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl5_rr3.flac",
+      "sha1": "1cfadc724b87c98f5523ad312f95cf5ce5413bdd",
+      "bytes": 638778,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl8_rr1.flac",
+      "sha1": "4bffbbdcf308a64eccd9d2e89dbe1aeb2b8a6c0d",
+      "bytes": 650845,
+      "velocity": 102,
+      "rr": 0
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl8_rr2.flac",
+      "sha1": "d8222f7fd237443f9a2c4b9b32cf2a0ab90ef01d",
+      "bytes": 652565,
+      "velocity": 102,
+      "rr": 1
+    },
+    {
+      "part": "rustyRide",
+      "basePart": "ride",
+      "path": "Samples/ride_22/rd/oh/rd_vl8_rr3.flac",
+      "sha1": "5240de8192a85c31e9f6ccebfd3deb17e67d8512",
+      "bytes": 647207,
+      "velocity": 102,
+      "rr": 2
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl1_rr1.flac",
+      "sha1": "f3e0d90d2b73a6f9f2ec354f6e17f26327df99a8",
+      "bytes": 386705,
+      "velocity": 32,
+      "rr": 0
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl1_rr2.flac",
+      "sha1": "10bec615f98f48508d076d286fb78f47a14c774f",
+      "bytes": 389078,
+      "velocity": 32,
+      "rr": 1
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl1_rr3.flac",
+      "sha1": "26544cf8912198c7f091901e1e6d435a6bcad5c3",
+      "bytes": 390775,
+      "velocity": 32,
+      "rr": 2
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl2_rr1.flac",
+      "sha1": "3719c722fc7618a0196bdf33ed986233d98b9db4",
+      "bytes": 404395,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl2_rr2.flac",
+      "sha1": "7550285595c3028acf9f10c4fb82c7d671570fec",
+      "bytes": 401092,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl2_rr3.flac",
+      "sha1": "d231f43d60160db9b2b26dfbb912487304ff2fb5",
+      "bytes": 404977,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl3_rr1.flac",
+      "sha1": "b3b2aac052226690e77f1d36d408fba3615d51ec",
+      "bytes": 412748,
+      "velocity": 95,
+      "rr": 0
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl3_rr2.flac",
+      "sha1": "b4b0e73b42e7beb3775f6051895d046f1459039d",
+      "bytes": 422408,
+      "velocity": 95,
+      "rr": 1
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl3_rr3.flac",
+      "sha1": "c4f3f120d3945d7f5ce1f4b030d3960e664927a2",
+      "bytes": 419158,
+      "velocity": 95,
+      "rr": 2
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl4_rr1.flac",
+      "sha1": "e9be15ea41a3dac98f6e0bab026403460c1bd7ab",
+      "bytes": 414020,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl4_rr2.flac",
+      "sha1": "f92e0123c89645cb4c8d8fa7cf57ce30becf076d",
+      "bytes": 418122,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyRideBell",
+      "basePart": "rideBell",
+      "path": "Samples/ride_22/bl/oh/rd_bl_vl4_rr3.flac",
+      "sha1": "eff438f7a6d5002691c6ac15777f2352c5f9a062",
+      "bytes": 419644,
+      "velocity": 127,
+      "rr": 2
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl1_rr1.flac",
+      "sha1": "98c9fe448c4bb333e7f7c5e37a6ce04a1faa5dd6",
+      "bytes": 84697,
+      "velocity": 16,
+      "rr": 0
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl1_rr2.flac",
+      "sha1": "600f70a09ef696f926076eff857ccfbb4e9195c9",
+      "bytes": 83222,
+      "velocity": 16,
+      "rr": 1
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl1_rr3.flac",
+      "sha1": "aa73541d5d997a3d8c1f17780a2a1bd9d5ac2cc5",
+      "bytes": 83894,
+      "velocity": 16,
+      "rr": 2
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl2_rr1.flac",
+      "sha1": "59aab1368730c03fca73f0dfed520e242ff0a643",
+      "bytes": 85959,
+      "velocity": 32,
+      "rr": 0
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl2_rr2.flac",
+      "sha1": "b27c6a78feedf3966d7e66112e567c0bde7b29c0",
+      "bytes": 85731,
+      "velocity": 32,
+      "rr": 1
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl2_rr3.flac",
+      "sha1": "39727a9746bf2c2b57984439c7734761ddc439cc",
+      "bytes": 85437,
+      "velocity": 32,
+      "rr": 2
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl4_rr1.flac",
+      "sha1": "2e2f83f321091a94e82f91790920f55c7dc8e135",
+      "bytes": 90893,
+      "velocity": 64,
+      "rr": 0
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl4_rr2.flac",
+      "sha1": "31766cb0433c9fab256e87aee07e4f4d3d2f8e67",
+      "bytes": 90831,
+      "velocity": 64,
+      "rr": 1
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl4_rr3.flac",
+      "sha1": "08f90919ca6a53d7823deed98a45541c440f44f8",
+      "bytes": 91839,
+      "velocity": 64,
+      "rr": 2
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl6_rr1.flac",
+      "sha1": "11a86238be77b7c19bc910ba7ff9b6b27d988458",
+      "bytes": 95542,
+      "velocity": 95,
+      "rr": 0
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl6_rr2.flac",
+      "sha1": "b70405b436772e0743854b37c74d341379030275",
+      "bytes": 94791,
+      "velocity": 95,
+      "rr": 1
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl6_rr3.flac",
+      "sha1": "5e6d7263fced4afd3137ab5238faf2fe481ed95a",
+      "bytes": 96751,
+      "velocity": 95,
+      "rr": 2
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl8_rr1.flac",
+      "sha1": "836628c2122cfbf11148e909fb193f87da73e209",
+      "bytes": 99874,
+      "velocity": 127,
+      "rr": 0
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl8_rr2.flac",
+      "sha1": "0cb3faee43c93ea1ac3437e1c9f1ddcad8de82df",
+      "bytes": 100423,
+      "velocity": 127,
+      "rr": 1
+    },
+    {
+      "part": "rustyTom",
+      "basePart": "tom",
+      "path": "Samples/tom_18/center/oh/t18_vl8_rr3.flac",
+      "sha1": "ebdbee5a829728f6fa2cea8f07998ad6f47ffeaf",
+      "bytes": 101392,
+      "velocity": 127,
+      "rr": 2
+    }
+  ]
+}

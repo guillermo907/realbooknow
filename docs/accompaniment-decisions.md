@@ -195,3 +195,173 @@ Prevent sidebar flex children from shrinking below playlist content, so the foot
 
 ### 2026-11-16 — sidebar and desktop tools
 Desktop song tools align to the top and use fit-content height rather than stretching with the score. Keep the wave texture and frame; mobile layout is unchanged.
+
+### Navigation and account diagnostics
+Quieter master panel toggle, compact Jazzbook wordmark and active panel underline; preserve mobile controls. Google callback exceptions now render a safe retry page and log a reference plus failing stage. The reported generic 503 alone does not establish the hosted root cause; hosting error logs are still required. No tokens or credentials are added to client output.
+
+### Reference navigation styling
+Apply bold uppercase system lettering, theme-colored circular brand backdrop, active panel accent rails and an angled paper Sign in ticket at the right edge. Keep the panel master toggle quiet and outlined. Mobile keeps compact controls; colors follow the active theme and reduced motion is respected.
+
+### 2026-11-19 — warmer Jazz Bass and second recorded kit
+- Jazz Bass Warm retains the original Jazz Bass recordings, dynamics, short notes and releases; a 2.2 kHz low-pass and modest fixed compensation soften the attack. It is labelled a tone variant, not another recorded instrument; the original bright sound remains selectable.
+- Add optional CC0 Big Rusty overhead acoustic kit alongside Virtuosity: nine engine articulations, 126 recordings, four/five touch layers and three variants. Ghost strokes use the softer snare layers with the existing frequency/level hierarchy. Kit selection appears in the Drums tab, persists and preloads through the shared live/export renderer. Playing switches queue on the next available bar; ringing voices are retained. Metronome remains the original rim. Fixed per-piece trim targets the existing 0.1 RMS calibration at a middle touch layer; no layer-by-layer normalization erases recorded dynamics.
+- Automatic Rock chooses Big Rusty; other styles retain Virtuosity. Same-style customization and the instrumentation lock preserve selected kits. No comping, drum rhythm, rest/dropout or timing rules changed. Update the optional manifest cache namespace so existing browsers discover the added recordings.
+- Yurt Rock jazz catalog and terms were inspected. Standard terms prohibit sample-library/website redistribution, including reformatted audio, and competing products. No Yurt Rock audio, demos, patterns or proprietary code was extracted. A separate license is needed before bundling those sounds; reverse engineering cannot grant that permission.
+- Source integrity, routing, migrations, lock behavior, boundary scheduling, unit tests and production packaging are verified. No subjective listening or interactive browser verification is claimed.
+
+### Signed-in navbar identity
+Keep the tilted Sign in ticket only while signed out. Signed-in accounts use a circular Google photo plus normal-case username; compact screens show the avatar alone. Missing/failed photos use initials and retain an accessible account label. Carry the Google userinfo picture in the server session and expose only HTTPS googleusercontent.com URLs, with no-referrer image requests. No database migration or credentials change; existing sessions acquire their photo on the next Google sign-in.
+
+### 2026-11-19 — global signed-in account tags
+Replace the conventional signed-in profile pill with four tilted horizontal tags matching the reference: tinted full photo, photo-color blocks, quiet outlined tag, and photo as vinyl label. Default is the tinted photo. Preserve the signed-out Sign in ticket. Names truncate with a full accessible label; missing/broken photos fall back to initials. Photo-color extraction is local canvas work with theme-color fallback when CORS or image access fails.
+Persist appearance.accountTagStyle in the existing revisioned public site document; validate the enum and nested fields on PHP. Publishing stays behind require_user(true), CSRF and optimistic revision checks. Admin Navigation style shows all four previews using the admin’s own profile. There is no per-device override. Open visible clients refresh site settings every minute and when focused; offline clients use their last cached site document. No SQL migration or account credential changes.
+Validation: shared styles/default, malformed/unknown server settings, palette fallbacks/contrast, existing tests and production export. Local Chrome headless rendering was unavailable, so no browser screenshot or end-to-end admin publishing is claimed. A component-based preview is provided separately.
+
+### Adaptive account name
+Every account-tag style measures the available label width with its actual font, letter spacing and uppercase treatment. Try the complete name, then first name plus last-token surname initial, then first/surname initials. ResizeObserver and font-load events recompute without changing the tag width; full name remains in the accessible label and tooltip. Single-word names fall back to their initial. No server or global preference changes.
+
+### Compact desktop navigation
+Remove the top-left navbar wordmark and use existing aria-labelled icon buttons at every desktop width. Remove panel scrolling by fitting the fixed icon group. Below 1100px, before the existing mobile navbar hide breakpoint, shrink the account ticket to initials only. Preserve all four global tag choices and the current mobile visibility rules.
+
+### Mobile menu account ticket
+Replace the compact-menu sidebar account text link with a footer using the shared AccountNavButton in both Navigation and Songs menus. Signed-out users see the same tilted Sign in ticket; signed-in users see the global admin-selected photo tag and adaptive username. Keep the narrow initials-only treatment limited to the desktop navbar. Footer controls have a 44px touch target and close the menu before opening the account dialog. Desktop sidebar behavior stays unchanged.
+
+### Correct adaptive navbar restoration
+Restore the full logo and text labels at widths where they fit. Measure a hidden inert copy of the actual header with its current fonts, account tag and CSS; try full, no logo, icons only, then compact initials. Resize/font/content observers reevaluate and restore details when space returns. Fixed intrinsic control widths prevent flex shrinking from disguising overflow, and there is no scrolling control strip. Preserve the mobile menu account ticket and existing navbar hide breakpoint.
+
+### Quiet panel visibility toggle
+Use a crossed-out eye for Hide panels and an open eye for Show panels. Remove the outlined border and reduce label weight while retaining theme-muted contrast and keyboard focus indication. Adaptive navbar layout, individual panel underlines and mobile menu ticket remain unchanged.
+
+### Preserve individual panel labels longer
+Insert a measured toggle-icon state after hiding the logo: shorten only Hide/Show panels to its eye icon while Navigation, Songs, Player and Mixer retain text. Only switch the remaining controls to icons if that still cannot fit. Widening restores the labels automatically. Keep the existing selected underlines, quiet master control and mobile account ticket.
+
+### Administration entry styling and access
+Confirm admin-site/admin-charts/publish require server-verified admin status; existing real-endpoint tests reject guests and ordinary accounts. Account and sidebar entry buttons require an online admin; guard the modal opening callback and render as well. Give both entries a shield and standard theme text, with a secondary unfilled account button rather than an accent-filled primary action. Server authorization remains authoritative.
+
+### Playlist-first public library administration
+Replace Public playlists/Global charts editors with one Playlists tab: import whole public playlists, preview names/counts, delete playlist entries and publish settings. No individual song listings or chart editor. Fetch shared chart records only when publishing imports to preserve content deduplication and reference IDs. Remove the Global catalog navigation option and its filter; legacy selection displays All songs. Keep shared chart storage/API internally because public playlists and personal references depend on it. Removing a public playlist removes its listing, not chart records or personal copies. Existing admin authorization, revision conflicts and public cache refresh remain in effect.
+
+### Equal account-tag name space
+The four visual treatments previously reserved different left padding and border widths, making photo/outline/vinyl tags shorten the same name at different points. Standardize every normal-size tag to 190px, with identical 48px art space, 12px right padding and a 14px chevron. Draw the outline inward without consuming label space. All variants now use the same actual font measurement and the same full-name → first-name/surname-initial → initials progression. Keep the explicitly requested narrow-navbar initials mode.
+
+### Global navbar appearance
+Administrators can publish floating placement, height (44–76 px), subtle waves/dots/record arcs with bounded strength, and optional shared colors. Theme colors remain the default. The draft preview shares navbar CSS and uses the current account tag; editing does not alter the public navbar until publishing. Settings travel in the existing revisioned site document with server validation and existing admin/CSRF checks. Desktop search/content offsets follow the chosen height and floating space; mobile menu behavior and adaptive text/underline controls remain intact. Reset affects only the navbar draft.
+
+### Install identity and launch backgrounds
+Replaced the old Vesper favicon with a compact JB mark using Jazzbook’s cream wordmark, purple disc and mint underline. Opaque Apple/Android icons (including a separate maskable declaration), a scoped static manifest, and explicit dark launch colors avoid platform-supplied white icon backing. Apple-specific portrait/landscape launch images cover common iPad and iPhone sizes; unsupported sizes remain OS-controlled. The client loading screen matches the dark launch color and browser theme-color follows the selected user theme after loading. No service worker or offline/cache behavior was introduced; account/PHP requests remain unchanged. Re-generate authored assets with the existing Next-supplied sharp package via scripts/generate-install-icons.mjs.
+
+### Selected-song playlist information and mobile player order
+The Selected song card now shows actual personal/public playlist names, with the active playlist first and distinct theme-section ink on a surface card. Membership matches IDs, never titles; an explicit sourceGlobalId can show the public source for an edited chart. Multiple memberships are retained, and charts without a known list show no invented attribution. “Show playlists in Selected song” in Make it your room → Chart defaults on and persists via the existing device settings flow. The sheet header is unchanged. Mobile order is chart → player → paired key/share controls; hidden-player and intentional-scroll thresholds remain unchanged.
+
+### Visible theme gradients
+Soft gradient retains its saved `gradient` value, with broader accent/section washes at 35%/24% opacity instead of the almost invisible 9% accent wash. A separate “Gradient” choice (`vivid-gradient`) blends the background through the current section and accent colors with much stronger stops. Both resolve from live theme variables, including custom themes; chart paper and control surfaces keep their original readable colors. Mobile paints the app background because the main wrapper has no box; solid/texture choices and print styling remain intact. The existing normalized device-settings storage saves both choices.
+
+### Responsive mobile song information
+Mobile now renders the same Selected song information and playlist visibility preference as desktop. Available height is measured against the natural full-width info card, paired key/tools cards and visible player, with 72 px breathing room. When the controls fit in that viewport, song info spans the full row below the tools. Otherwise the right-hand tools card becomes a two-page horizontal swipe deck (Song tools / Song info), with accessible buttons and a bounded, vertically scrollable info page for long playlist membership. Key controls stay alongside it. Measurement uses an inert hidden probe, responds to viewport/player/content/font changes and keeps no persistent layout override. The chart → player → controls order, desktop grid, tools visibility preference and deliberate vertical snap thresholds are preserved.
+
+### Compact mobile song information in the player
+Replaced the mobile full-width card/swipe deck with a single compact metadata row under the player’s existing title/status. Composer and first playlist share that row; a +N indicator signals additional lists. Tapping the playlist opens a bounded list popover, so long names/multiple memberships add no permanent height. The visibility preference still hides playlist metadata, and the row is present in both the ready-to-play placeholder and active player. Desktop retains Selected song unchanged. Removed the obsolete measurement component, responsive height planner, carousel CSS and planner-only tests. Mobile keeps chart → player → compact key/share controls.
+
+### Stock theme background defaults
+Each stock theme now publishes a validated backgroundStyle enum (solid, soft gradient, gradient, subtle grain) through the existing admin site document. Legacy themes default to solid. Selecting a theme follows its background default; Make it your room also offers “Theme default” plus explicit personal choices. New visitors follow theme defaults, and existing saved personal background choices are preserved until a theme is selected again or Theme default is chosen. Followers receive later published theme updates via SiteProvider refresh without repeatedly overwriting personal preferences. The shared choices module supplies both dropdowns; backend validation rejects unsupported values. No database migration is needed.
+
+The shared stop glyph is now a solid square matching the filled play symbol, including the cancel-loading state. Playback behavior and hit targets are unchanged.
+
+### Mobile playlist paper ticket
+The player’s compact playlist metadata now uses the reference’s tilted paper tag: a small FROM PLAYLIST heading, bold name, and a theme-accent offset shadow. Theme text/surface colors supply paper/ink, so light themes invert cleanly. Width is bounded, flex children can shrink, and long names ellipsize on one line. Truncated names expose the original text through a native title plus a positioned hover/keyboard-focus tooltip; tapping the tag still opens the full, wrapped and vertically bounded playlist list for touch devices. Composer, visibility preference and desktop Selected song remain unchanged.
+
+### Mobile navigation active-state colors
+Song controls, player, mixer and fullscreen quick actions expose their real pressed state. All controls uses a mixed state when only some controls are visible. Active buttons use a theme-accent tinted fill, border, inset stripe and status dot; mixed state has a lighter fill and dashed border. Selected library/playlist rows receive the same clear tinted surface and stripe inside mobile menus. One-shot actions such as Appearance remain neutral. No visibility preferences or desktop navigation styles were changed.
+
+### Global search appearance and sheet corners
+The active paper-canvas sheet now has a subtle 12 px radius in its fixed coordinate system; scaling and chord geometry are unchanged and printed sheets retain square corners. Administration → Navigation style adds five global search choices: Current, Poster sticker, On the staff, Vinyl groove, and Songs tag (the first four supplied examples, excluding editorial). SearchFrame shares the exact visual shell with desktop/mobile admin previews. Decorative tags are not fake filter controls; input text, clear, keyboard shortcuts, suggestions and mobile navigation remain functional. The validated searchStyle enum is saved through the existing revisioned admin site document; old installations default to Current and public clients refresh via SiteProvider. All variants use theme colors and shrinkable input columns.
+
+### Search refinement and collapsible administration
+Staff/vinyl fields now use clean inherited sans type. Search focus recolors the existing border to the theme highlight instead of adding an outer outline; selected search choices likewise avoid doubled inset borders. Added Color dots and Spectrum stripe to the validated global style choices and shared previews. Their decorative colors blend theme section/highlight/accent with restrained warm/pink tints to retain the supplied visual character without fixing the whole UI to a foreign palette. New native AdminSection disclosures group import/public playlists, individual stock themes, account tag, navbar, search and site content; appearance/theme groups start closed, and drafts stay mounted while collapsed. Publish remains explicit in the common footer.
+
+### Color-dots and spectrum geometry polish
+Color dots now uses an asymmetric 13-dot crescendo with varied sizes and warm/coral/pink spacing instead of a rigid grid. Shared theme-blended pink drives both the large magnifier label and matching dots, so the lens no longer uses a dull unrelated blend. The right shortcut/clear control has equal fixed width/height, zero padding and a 1:1 aspect ratio. Mobile scales the same composition without squeezing circles. Spectrum’s bottom band is clipped from one rounded full-size layer, eliminating straight/curved border joins; focus thickens that band internally instead of creating a second perimeter.
+
+### Search palette checkbox
+Administration → Navigation style → Search bar now has a global “Use theme colors” checkbox specifically for Color dots and Spectrum stripe. Off preserves the approved stock palette; on derives lively hues from each visitor’s current highlight, accent, background and section colors, increasing saturation and tuning lightness for light/dark surfaces. Nearby hues receive a small related shift; monochrome themes remain monochrome. The magnifier shares the final dot color and chooses readable ink. Both live search and previews use the same palette function. The boolean saves with the existing revision/CSRF/admin checks and defaults off for legacy settings. Changing a visitor theme updates the derived palette without changing the saved global checkbox.
+
+Spectrum focus now reveals a single 3 px rounded gradient perimeter using the same stock/theme gradient as its idle bottom stripe. The ring is drawn inside the existing dimensions, so focus neither adds a second outline nor shifts input layout.
+
+### Retired Selected song card
+Removed the redundant Selected song container and its styles/component. The existing paper playlist ticket is now a shared PlayerPlaylistBadge beside the desktop player heading and below the heading on phones, including the unloaded ready-to-play player. It retains long-name ellipsis, full-name hover/focus tooltip, +N memberships and click/tap disclosure. Disclosures open upward so they remain visible above the bottom desktop player. The existing showSongPlaylists preference is relabeled “Show playlist badge in player”; saved choices are preserved. No duplicate title/composer/style card remains, and hiding the player still collapses its space.
+
+### Global playlist information placement
+Removed the player playlist badge and its added player layout rules. Administration → Navigation style → Playlist information offers Original Selected song box, Small sign at the sheet corner, or Neither. The corner is the default: a small theme-section colored “Playlist / name” sign at the upper-right sheet edge with ellipsis, full-name tooltip and optional expanded names; it reserves a small header strip to avoid the title. The original box is restored only when selected. The existing visitor visibility preference can hide either presentation. The server validates the enum in the revisioned global appearance document; no account/schema migration is needed.
+
+On phones, Corner mode keeps the sign at the sheet edge. Box mode substitutes a short full-width jazz-sign strip after the player instead of repeating the tall song card. The strip contains only Playlist and the name, with theme-accent/section color and a small paper label; Neither hides both.
+
+### Replaced playlist placement with four sheet designs
+Removed the former Box/Corner/Neither control, restored info box and separate mobile banner. A single global playlistSign object now chooses Ribbon, Printed running head, Perforated ticket, or Rubber stamp (no index tab), plus enabled, a semantic theme/derived-palette color, and 30–100% opacity. Header artwork and live admin previews share one component on every viewport. Palette colors reuse the search theme-derived palette; solid tag ink is chosen against the composited color, while transparency affects decoration. Existing local hide preference remains supported. Long names ellipsize or shorten around the stamp ring, with full-name hover/focus tooltip and tap disclosure. Legacy playlistDisplay is ignored/removed on save; old sign settings default to Ribbon.
+
+### Display-only playlist signs
+All four playlist designs now render as static divs, with no native disclosure, click/tap/key actions, popover or focus stop. Removed pointer cursors and focus-control styling. Long-name ellipsis, the full accessible label, native title and passive hover tooltip remain. Admin controls still edit the sign normally.
+
+### Preserve published site state during transient failures
+The public site poll/focus path previously fell back to the bundled site JSON on every API failure and persisted that older snapshot. Imported playlist membership and appearance settings could therefore vanish after a refresh. SiteProvider now retains its last valid live/cached snapshot; the seed is only used on a first visit with no usable snapshot and is never persisted as live. Stale revisions cannot roll back saved admin settings, while successful equal/newer revisions still apply intentional deletions and sign disabling. Requests have a 10-second timeout and retain coalescing and periodic recovery. Regression tests reproduce sign membership loss, cached boot failure, invalid data, offline startup, newer admin updates and retry/coalescing. Production server logs were not available to confirm the trigger of any specific API failure.
+
+### Reduced background work and unified opacity
+Removed the public-site timer and focus/visibility fetches entirely. Load once on opening; explicit admin publish refreshes remain available. Other clients see new global settings on their next load. Sign opacity now applies once at the outer element, including lettering and icons, avoiding doubled background fading.
+
+### Plain playlist name below the author
+Removed all playlist sign artwork, components, previews and admin style/color/opacity controls. The author credit, including Jazzbook Lab, is preserved in its existing chart-header position. “Show playlist on chart” in Make it your room → Chart uses the existing persisted showSongPlaylists preference to add one plain text line immediately below the author. The active playlist is preferred; long names ellipsize and retain full names in the native title tooltip. There are no click actions, overlays, animation, timers or special mobile banners. Legacy server appearance keys are accepted only for old-client compatibility and omitted when publishing. No additional global toggle was introduced.
+
+### Chord engraving and notation (November 2026)
+Chart notation now offers only chord symbols and Roman numerals (degrees). Previous Nashville/solfège settings migrate to chord symbols. The prior serif and sans settings both actually rendered Arial; preserve that appearance, and migrate the platform-dependent handwritten setting to clean print. The second supported face is a real classic book serif. Compact, independently authored SVG marks give accidentals, major triangles and diminished symbols fixed bearings without relying on cursive or Unicode font fallback. Roots and suffixes share a baseline; slash bass stays beneath its own chord and contributes to its width. Beat slots retain their duration weights, and dense systems share a single font reduction instead of shrinking each measure's geometry independently. One ResizeObserver per system replaces per-measure observers; there is no polling. Audio, harmony, paper dimensions and whole-page scaling are unchanged.
+
+### Chart engraving and sidebar-free playlist search
+Chart notation exposes only chord symbols and Roman numerals (degrees). Legacy Nashville/solfège preferences fall back to symbols; the unreliable cursive face and the former serif alias migrate to Clean print. Classic book is an actual Georgia/Times serif alternative. Root accidentals and major/diminished marks use independently drawn inline vector glyphs with explicit widths; suffixes share a baseline and slash bass occupies a reserved-width second line. Beat slots keep their written proportions, and a single observer per system fits a dense row uniformly instead of scaling each bar and its chord positions independently. Roman notation respects written degree spelling, suppresses redundant minor m, and converts slash basses to degrees. Playback, source chord data and export harmony are unchanged.
+The search shortcut keycap is replaced by a theme-aware settings button in every search style (and admin previews); keyboard shortcuts still work. Its modal stores a personal entire-library/selected-playlists scope, unions public and private memberships without duplicates or trash, and keeps missing/deleted selections narrow rather than silently searching everything. Empty search can browse the selected scope with incremental results; selecting a song preserves its playlist context for next/previous playback and overrides. Closing or using the modal does not open sidebars. There is no polling, background playlist fetch, new dependency or backend change.
+
+Validation for chart/search update: 153 existing and targeted tests pass; HostGator static build/packages complete. Local production browser checks cover the two notation/font choices, actual Jazz 1400 → 26-2 membership, zero overflowing chord slots in symbols and Classic book Roman numerals at size 44, empty-query browsing, saved scope after reload, sidebar visibility preserved, and the playlist modal at 390×844. All seven style shells also pass SSR checks for the same accessible dialog trigger; distinct theme-aware filter treatments and the two-knob icon are shared with admin previews. No direct iReal Pro comparison or production login test was performed.
+
+### Uniform chord height and content-aware spacing
+Removed row-specific font scaling after the comparison showed visibly different chord sizes. Main chords, including source small flags, now keep the selected font height throughout the sheet. Systems distribute measure widths by natural chord widths, reserve fourteen paper pixels after each chord, and share extra space using written duration weights. Only systems too wide for the paper condense text horizontally, preserving its height; measure and playback-marker geometry follow the resulting slots. Alternate annotations remain intentionally smaller. The search-playlist modal gains a stationary accent/section theme gradient with readable inset list surfaces.
+
+Local production checks: Copper After Midnight and A Blossom Fell use one computed main chord font size (49.95px at the default 27 setting), with no overflowing slots; only paper scaling changes the screen size. The modal gradient was visually checked in the local browser. The reference is the supplied iReal Pro screenshot; no proprietary fonts or code were used.
+
+Validation: all 153 tests and the HostGator production build passed. Local production browser checks on Copper After Midnight and A Blossom Fell confirmed a single primary font size throughout each chart, positive spacing after every chord, and the modal gradient. Main chord heights do not vary with system density.
+
+### Restore equal bar columns
+Reverted content-dependent measure widths. Every row again uses the existing four equal CSS grid columns, including incomplete final rows. Duration weights position chords inside each fixed bar; fourteen paper pixels of end space are reserved per slot. Crowded bars condense glyph width only, preserving one main-chord font height across the whole chart. No changes to the playlist selector, its theme gradient, notation choices or saved preferences.
+
+Validation: 153 tests and HostGator production build passed. Local production browser checks of Copper After Midnight and 26-2 confirm matching bar-line positions across every row, equal bar widths (within subpixel rounding), a single primary font height, and no chord overflowing its slot.
+
+### Search dialog follows the homepage gradient
+Replaced the separate dialog palette with a reversed version of the homepage gradient. Shared Sass functions define the exact existing colors, blend ratios and stop positions once. Gradient uses 315° in the dialog versus 135° on the homepage; Soft gradient mirrors both radial origins. Solid/grain backgrounds use the reversed standard Gradient for the dialog. No extra animation, runtime work or settings.
+
+### Chords use written quarter-bar positions
+In 4/4, ordinary charts now resolve to four beat positions rather than treating incidental trailing text padding as fractional beats. Two-chord bars such as the original Copper sample resolve to beats 1 and 3 instead of 1 and 2.6. Explicit beat-2 and beat-4 positions are retained, with ordered distinct slots for up to four changes. Other meters and denser subdivisions retain fractional source timing. The chart uses absolute percentage positions for each event, and the same measureTiming helper feeds the existing live/export plan, so audio and highlighting agree. Equal bar widths and uniform main chord height remain; only a chord that exceeds its own slot condenses horizontally.
+
+Validation: 157 tests passed, including compact/two-chord padding, explicit beats 2/4, four changes, other meters, and chart/plan agreement. Production browser check confirms Copper bar 5 at exactly 0% and 50%, one main font height and no overflowing chord slots. Compiled CSS confirms unchanged homepage colors/stops and correctly reversed modal directions.
+
+### Reduce playlist-dialog gradient brightness
+Added a stationary 55% theme-surface overlay over the existing reversed homepage gradient. The colors and direction stay linked to the homepage; the overlay reduces brightness and saturation in dark themes and softens the gradient in light themes. Only the search-playlist dialog is affected.
+
+### Sheet corner radius
+The on-screen sheet defaults to 24 paper pixels (formerly 12). Make it your room → Chart offers an independent Sheet corner radius slider from 0 to 40, saved with the existing device preferences and normalized on restore. It changes only the sheet outline, not chord spacing or the general interface corner radius. Printing keeps square page corners.
+
+Validation: 157 tests, settings normalization/restore checks and HostGator production packaging passed. Local production browser check verified the Chart-tab slider updates the computed sheet radius immediately and retains 40px after reload.
+
+### Restrained playlist search dialog
+Replaced the full gradient background with var(--surface), exactly matching the search field. Color is limited to a stationary four-pixel top accent using the theme accent, section and highlight colors. The outline returns to the standard quiet border and selected rows retain the existing accent-soft highlight. No new preferences or runtime work.
+
+### Playlist dialog follows the selected search style
+The modal keeps the same surface as the search bar and now receives its selected style, theme, and stock/theme color switch. Color dots reuse the exact SearchDots component/pattern and palette; Spectrum uses the same gradient variable. Classic gets a simple accent line; Poster, Staff, Vinyl and Songs tag echo their matching motif along the upper edge. Decoration is static, aria-hidden and cannot intercept input; mobile reduces its size. No extra setting or background work.
+
+Validation: 157 tests and production build passed; SSR checks cover all seven designs and both palette modes, matching the actual search-field CSS variables. The shared Color dots motif was visually checked in a local rendered preview with separate, non-overlapping dots above the heading.
+
+### Reserve header space for search dots
+Moved the decorative dots from the absolute upper-right overlay into a dedicated header column between the title and the 44px Close button, aligned lower beside the title. On small viewports they occupy a separate row beneath the title and remain left of Close. Static grid layout prevents overlap without resize listeners or animation.
+
+Validation: 157 tests and style SSR checks passed. Browser geometry checks confirm dots are left of the Close control and lower beside the title on desktop; at 390px width they sit below the title and remain clear of Close.
+
+### Approved A/B modal bands
+Applied the approved comparison: Spectrum keeps the smooth top stripe (A); every other search style gets four equal flat color pieces with straight joins (B). All modal dots, staff, vinyl, sticker and tag motifs are removed. Both bands share the Spectrum palette and existing theme/stock color preference; explicit band-color variables keep the colors identical without blended joins in B. Modal surface, layout and controls are unchanged. No new setting, dependency or animation.
+
+### Approved A/B modal accents
+All Search your room styles now use only the approved full-width top band: smooth A for Spectrum, four flat equal solid-color pieces B for every other style. Removed header dots and the per-style motifs, including their extra header layout slot. Smooth and flat versions share the same palette variables, honor the theme/stock switch and stay on the standard search-field surface. 157 tests, all-style/palette SSR checks and production packaging passed; both variants were visually checked in a local rendered preview.

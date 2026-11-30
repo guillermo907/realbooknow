@@ -1,4 +1,28 @@
+// Homepage and playlist dialog share one palette and stop definition.
+@function room-vivid-gradient($direction) {
+ @return linear-gradient($direction,var(--bg) 0%,color-mix(in srgb,var(--bg) 35%,var(--section)) 48%,color-mix(in srgb,var(--bg) 20%,var(--accent)) 100%);
+}
+@function room-soft-gradient($accent-position,$section-position) {
+ @return radial-gradient(ellipse at $accent-position,color-mix(in srgb,var(--accent) 35%,transparent),transparent 76%),radial-gradient(ellipse at $section-position,color-mix(in srgb,var(--section) 24%,transparent),transparent 72%),linear-gradient(var(--bg),var(--bg));
+}
+:root { --room-gradient-reversed:#{room-vivid-gradient(315deg)}; }
 :root { --bg: #7649ca; --surface: #192423; --accent: #58bb8d; --chord: #eee9df; --section: #79a7ff; --highlight: #adee91; --text: #eee9df; --muted: #b6c1b9; --radius: 12px; --sidebar-width: 230px; --list-width: 310px; --border: color-mix(in srgb, var(--text) 9%, transparent); --border-strong: color-mix(in srgb, var(--text) 19%, transparent); --hover: color-mix(in srgb, var(--text) 5%, transparent); --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent); }
-:root[data-background='gradient'] .main { background: radial-gradient(ellipse at 75% 0, var(--accent-soft), transparent 65%), var(--bg); }
+// Keep the original saved value for Soft gradient; stronger color is a separate choice.
+:root[data-background='gradient'] {
+ --room-gradient:#{room-soft-gradient(90% 0%,5% 100%)};
+ --room-gradient-reversed:#{room-soft-gradient(10% 100%,95% 0%)};
+}
+:root[data-background='vivid-gradient'] {
+ --room-gradient:#{room-vivid-gradient(135deg)};
+}
+@media screen {
+ :root:is([data-background='gradient'],[data-background='vivid-gradient']) .main { background:var(--room-gradient); }
+}
+// Mobile flattens .main with display:contents, so paint the room behind its cards.
+@media screen and (max-width:760px), screen and (max-height:500px) and (pointer:coarse) {
+ :root:is([data-background='gradient'],[data-background='vivid-gradient']) .app { background:var(--room-gradient); }
+ :root:is([data-background='gradient'],[data-background='vivid-gradient']) .app .score-center .paper-viewport { background:transparent; }
+}
+
 :root[data-background='texture'] .main { background-color: var(--bg); background-image: repeating-linear-gradient(0deg, transparent 0 3px, var(--hover) 3px 4px); }
 @media (forced-colors: active) { .measure, .song-row, .button, .theme-card { border: 1px solid CanvasText !important; } .playback-highlight { outline: 3px solid Highlight; } }

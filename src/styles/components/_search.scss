@@ -2,7 +2,7 @@
 .song-search { position: relative; width: min(100%, 980px); margin: 0 auto; }
 .song-search-input { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 17px; background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius); color: var(--accent); box-shadow: 0 4px 20px #0002;
  &:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
- input { width: 100%; min-width: 0; padding: 12px 0; border: 0; background: transparent; font-size: 16px; color: var(--text); &:focus-visible { outline: 0; } }
+ input { width: 100%; min-width: 0; padding: 12px 0; border: 0; background: transparent; font-size: 16px; color: var(--text); &:focus,&:focus-visible { outline:0;box-shadow:none; } }
  kbd { flex-shrink: 0; }
 }
 .song-search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: min(440px, 55dvh); overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: 0 12px 35px #0005;
@@ -24,3 +24,81 @@
 .song-search-results button > span:first-child { min-width: 0; }
 .song-search-results strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .share-app-link { margin: 12px 0 20px; }
+
+// Search settings remain available with both sidebars closed.
+.song-search-input > .search-filter-button { position:relative; display:inline-flex; align-items:center; justify-content:center; flex:0 0 40px; width:40px; height:40px; padding:0; border:0; border-radius:10px; color:var(--accent); background:var(--accent-soft); }
+.song-search-input > .search-filter-button:hover { filter:brightness(1.15); }
+.song-search-input > .search-filter-button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.song-search-input > .search-clear { flex:0 0 28px; width:28px; min-width:28px; height:28px; padding:0; color:var(--muted); background:transparent; }
+.search-filter-dot { position:absolute; width:7px; height:7px; border-radius:50%; right:1px; top:1px; background:var(--highlight); box-shadow:0 0 0 2px var(--surface); }
+.song-search-input[data-search-style='poster'] > .search-filter-button { border-radius:0; transform:rotate(3deg); color:var(--surface); background:var(--text); }
+.song-search-input[data-search-style='dots'] > .search-filter-button { background:var(--text); color:var(--surface); }
+.song-search-input[data-search-style='spectrum'] > .search-filter-button { color:var(--dot-warm,var(--highlight)); background:transparent; }
+.search-load-more { color:var(--accent); font-weight:600; }
+.search-scope-dialog { padding:28px; width:min(640px,calc(100vw - 28px)); }
+.search-scope-intro { color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 22px; }
+.search-scope-all { display:flex; align-items:center; gap:14px; border:1px solid var(--border-strong); border-radius:14px; padding:17px; cursor:pointer; }
+.search-scope-all > svg { color:var(--accent); flex:none; }
+.search-scope-all > span { flex:1; min-width:0; }
+.search-scope-all strong,.search-scope-summary strong { display:block; font-size:15px; }
+.search-scope-all small,.search-scope-summary small { display:block; font-size:12px; color:var(--muted); margin-top:4px; }
+.search-scope-all b { font-size:14px; color:var(--accent); }
+.search-scope-all.is-selected,.search-scope-option.is-selected { border-color:var(--accent); background:var(--accent-soft); }
+.search-scope-dialog input[type='checkbox'] { width:18px; height:18px; flex:none; accent-color:var(--accent); }
+.search-scope-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:24px 0 12px; font-size:12px; color:var(--muted); }
+.search-scope-heading button { color:var(--accent); }
+.search-scope-find { display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--border-strong); border-radius:9px; color:var(--muted); }
+.search-scope-find:focus-within { border-color:var(--accent);box-shadow:0 0 0 1px var(--accent); }
+.search-scope-find input { width:100%; min-width:0; background:transparent; border:0; padding:0; font-size:14px; color:var(--text); outline:0; &:focus,&:focus-visible { outline:0;box-shadow:none; } }
+.search-scope-lists { max-height:min(340px,36dvh); overflow:auto; margin-top:18px; scrollbar-gutter:stable; }
+.search-scope-lists fieldset { border:0; padding:0; margin:0 0 16px; min-width:0; }
+.search-scope-lists legend { padding:0; margin-bottom:9px; color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+.search-scope-option { display:flex; align-items:center; gap:12px; border:1px solid transparent; border-radius:9px; min-height:48px; padding:10px 12px; cursor:pointer; }
+.search-scope-option:hover { background:var(--hover); }
+.search-scope-option > svg { flex:none; color:var(--accent); }
+.search-scope-option > span { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:14px; }
+.search-scope-option small { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.search-scope-dialog .dialog-footer { align-items:center; margin-top:18px; padding-top:18px; }
+.search-scope-dialog .dialog-footer > div { display:flex; gap:8px; flex:none; }
+@media (max-width:480px) { .search-scope-dialog { padding:20px 17px; } .search-scope-dialog .dialog-footer { flex-wrap:wrap; align-items:center; } .search-scope-dialog .dialog-footer > div { margin-left:auto; } .search-scope-lists { max-height:30dvh; } }
+
+// Each design shares the same filter action, with its own visual treatment.
+.song-search-input[data-search-style='staff'] > .search-filter-button { border-radius:8px; background:transparent; color:var(--accent); }
+.song-search-input[data-search-style='vinyl'] > .search-filter-button { border-radius:50%; background:var(--text); color:var(--surface); box-shadow:0 0 0 2px var(--surface),0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent); }
+.song-search-input[data-search-style='scope'] > .search-filter-button { border-radius:3px; background:var(--text); color:var(--surface); transform:rotate(3deg); box-shadow:2px 2px 0 color-mix(in srgb,var(--accent) 65%,var(--surface)); }
+.song-search-input[data-search-style='dots'] > .search-filter-button { border-radius:50%; }
+.song-search-input[data-search-style='spectrum'] > .search-filter-button { border-radius:50%; }
+.search-scope-dialog[open] { display:flex; flex-direction:column; overflow:hidden; }
+.search-scope-dialog > :not(.search-scope-lists) { flex-shrink:0; }
+.search-scope-dialog .search-scope-lists { flex:1 1 auto; min-height:48px; }
+@media (max-height:540px) { .search-scope-dialog[open] { overflow:auto; } .search-scope-dialog .search-scope-lists { flex:none; max-height:180px; } }
+
+@media screen and (max-width:420px) {
+ .app .song-search-input { gap:9px; padding-inline:10px; }
+ .app .song-search-input[data-search-style='dots'] .search-design-dots { flex-basis:48px; width:48px; --dot-scale:.6; }
+ .app .song-search-input[data-search-style='dots'] .search-design-magnifier { width:34px; height:34px; }
+}
+
+// Match the search field surface; confine the color to a quiet top accent.
+.search-scope-dialog {
+ position:relative; isolation:isolate; background:var(--surface); border-color:var(--border-strong);
+}
+.search-scope-dialog .search-scope-all,.search-scope-dialog .search-scope-find { background:transparent; }
+.search-scope-dialog .search-scope-all.is-selected,.search-scope-dialog .search-scope-option.is-selected { background:var(--accent-soft); }
+.search-scope-dialog .search-scope-lists { border-radius:10px; background:transparent; padding:10px; }
+.search-scope-dialog .button.primary { background:var(--text); color:var(--surface); }
+
+// Approved accents: smooth Spectrum stripe; four solid pieces for every other style.
+.search-scope-band { position:absolute; inset:0 0 auto; height:5px; display:flex; overflow:hidden; pointer-events:none; }
+.search-scope-band > i { display:block; flex:1; }
+.search-scope-band > i:nth-child(1) { background:var(--search-band-one); }
+.search-scope-band > i:nth-child(2) { background:var(--search-band-two); }
+.search-scope-band > i:nth-child(3) { background:var(--search-band-three); }
+.search-scope-band > i:nth-child(4) { background:var(--search-band-four); }
+.search-scope-dialog[data-search-style='spectrum'] .search-scope-band { background:var(--search-spectrum); }
+.search-scope-dialog[data-search-style='spectrum'] .search-scope-band > i { display:none; }
+
+// System high-contrast modes may suppress shadows; keep the outer focus edge.
+@media (forced-colors:active) {
+ .search-field:focus-within,.search-scope-find:focus-within { outline:2px solid Highlight;outline-offset:2px; }
+}

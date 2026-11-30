@@ -16,7 +16,15 @@
 .library { flex: 0 0 var(--list-width); display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 38%, var(--bg)); }
 .library-heading { padding: 33px 24px 21px; .heading-line { margin-top: 12px; } h2 { font-family: v.$serif; font-size: 25px; letter-spacing: -.04em; font-weight: 400; } p { color: var(--muted); font-size: 10px; margin-top: 6px; } }
 .library-tools { padding: 0 19px 11px; border-bottom: 1px solid var(--border); }
-.search-field { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border-strong); background: var(--bg); padding: 9px 10px; border-radius: 6px; color: var(--muted); input { border: 0; background: transparent; padding: 0; min-width: 0; width: 100%; font-size: 10px; &:focus-visible { outline-offset: 3px; } } kbd { font-size: 9px; padding: 1px 4px; } }
+.search-field {
+ display:flex;align-items:center;gap:8px;border:1px solid var(--border-strong);background:var(--bg);padding:9px 10px;border-radius:6px;color:var(--muted);
+ // The complete field owns the focus edge, including its icon and shortcut.
+ &:focus-within { border-color:var(--accent);box-shadow:0 0 0 1px var(--accent); }
+ input { border:0;background:transparent;padding:0;min-width:0;width:100%;font-size:10px;
+  &:focus,&:focus-visible { outline:0;box-shadow:none; }
+ }
+ kbd { font-size:9px;padding:1px 4px; }
+}
 .library-sort { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; >select { border: 0; background: transparent; font-size: 10px; padding: 4px 0; color: var(--muted); } >button { width: 26px; height: 26px; } }
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 0; select { padding: 7px; font-size: 10px; width: 100%; } }
 .song-list { flex: 1; min-height: 0; overflow-y: auto; position: relative; @include m.scrollbar; }
@@ -61,7 +69,7 @@
 }
 .panel-controls-divider { width: 1px; height: 22px; background: var(--border-strong); flex-shrink: 0; margin: 0 3px; }
 @media (max-width: 760px) {
-  .panel-controls { gap: 4px; padding-inline: 6px; button { padding-inline: 8px; } button:not(.panel-toggle-all) span { display: none; } }
+  .panel-controls { gap: 4px; padding-inline: 6px; button { padding-inline: 8px; } button:not(.panel-toggle-all) span:not(.playback-nav-equalizer) { display: none; } }
   .app.panels-hidden .main { display: flex; }
 }
 @media print { .app { padding-top: 0 !important; } .panel-controls { display: none !important; } }
@@ -75,3 +83,12 @@
 .sidebar > * { flex-shrink: 0; }
 .sidebar .playlists { min-height: max-content; flex-shrink: 0; }
 .sidebar .nav-item { flex-shrink: 0; }
+
+// Small internal back controls keep panel visibility available at every width.
+.sidebar,.library-heading { position:relative; }
+.sidebar:has(> .navigation-back) { padding-top:36px; }
+.panel-back.icon-button { width:28px;height:28px;min-height:28px;flex:none;border:0;background:transparent;color:var(--muted);border-radius:6px; }
+.panel-back.icon-button:hover { color:var(--accent);background:var(--hover); }
+.navigation-back { position:absolute;top:3px;right:8px; }
+.library-back { position:absolute;top:3px;right:16px; }
+.library-heading:has(.library-back) { padding-top:36px; }

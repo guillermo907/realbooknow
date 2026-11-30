@@ -1,8 +1,19 @@
+import spanish from './locales/control-help-es.json' with {type:'json'};
+import french from './locales/control-help-fr.json' with {type:'json'};
+import german from './locales/control-help-de.json' with {type:'json'};
+const translations={es:spanish,fr:french,de:german};
 export const CONTROL_HELP={
+ pianoAttack:'50% is normal touch, with occasional firmer accents when the band intensifies. Lower values soften the pianist; higher values make short stabs and rhythmic pushes more aggressive. Held support, inner voices and ornaments stay softer. Changes enter on the next unscheduled bar.',
+ pianoReverb:'Adds room ambience to the selected piano only. At 0%, no extra piano reverb is added. It is independent of Drum room reverb in Levels, preserves the dry attack, and changes live without replanning the music.',
+ pianoChorus:'Adds gentle stereo width using two slowly modulated, short delays mixed behind the dry piano. Start low for a subtle effect; high settings sound more obviously processed. At 0% chorus is off. Notes, phrasing and the original dry pitch are preserved.',
+ drumKit:'Selects a separately recorded acoustic drum kit. Virtuosity keeps the original jazz studio sound; Big Rusty uses overhead recordings of a larger acoustic kit. Rhythm, ghosts, accents and breaks still follow the style. Changes preload and enter on a bar boundary.',
  pianoVolume:'Balances the comping instrument against bass and drums. This does not change how many notes it plays.',
- pianoSound:'Chooses the recorded instrument: Splendid, Yamaha C5 or Steinway B acoustic grand, Wurlitzer reed piano or Hohner Pianet T. Warm and Bright below are tone colors, not different recordings.',
- tone:'Warm softens the upper harmonics; Bright opens the tone filter. The selected instrument and its performance stay the same.',
- bassTone:'Chooses a real recorded bass: upright, Jazz Bass fingerstyle, vintage picked Fender P-bass, Blue solidbody pick or Black hollowbody. Jazz Bass has four touch layers and alternate plucks; P-bass has one recorded touch. Ghost plucks are shared recordings.',
+ pianoSound:'Selects the recorded acoustic grand: Yamaha C5, Steinway B or the Acoustic grand library. The tone knob changes its color while preserving the selected recordings.',
+ tone:'Piano tone is adjusted with the amp-style knob: center is the standard sound, left darker and fuller, right brighter and leaner.',
+ bassTone:'Selects the recorded instrument: Jazz Bass fingerstyle, upright bass, Black hollowbody fingerstyle or Blue solidbody picked. The separate Bass tone dial moves from warm to bright.',
+ bassColor:'Amp-style bass tone. Center (5) is the normal sound. Turn left for softer treble and a little more low end; right for brighter treble and less low end. Changes are immediate. Drag up or right to increase, use arrow keys, or double-click to reset.',
+ pianoColor:'Amp-style piano tone. Center (5) is the normal sound of the selected piano. Left is darker and fuller; right is brighter and leaner. Changes are immediate. Drag, use arrow keys, or double-click to reset.',
+ drumsColor:'Amp-style drum tone. Center (5) keeps the normal kit sound. Left softens cymbals and adds a little body; right adds brightness and reduces low end. The selected kit and its recorded dynamics stay the same. Drag, use arrow keys, or double-click to reset.',
  bassActivity:'Changes the density of the bass part. Lower favors space and two-feel; higher allows pickups. Forced Walk keeps its quarter-note foundation.',
  pianoActivity:'Changes how often the piano answers and fills space. Lower leaves room for your solo; higher adds more comping attacks.',
  drumsActivity:'Changes the amount of drum support, skips and conversation. The main groove remains recognizable.',
@@ -12,10 +23,10 @@ export const CONTROL_HELP={
  bassExpression:'Shapes bass accents over a phrase. It changes strike dynamics, not mixer volume or the number of ghost notes.',
  pianoExpression:'Shapes the piano’s phrase dynamics; individual upper-voice accents and short/held touch remain part of the performance.',
  drumsExpression:'Shapes rises and releases across the drum phrase. Ghosts remain softer than full strokes and backbeats.',
- bassGhosts:'How often a muted pickup is placed in a suitable gap. Use Ghost level to make those plucks more audible without adding more of them.',
+ bassGhosts:'How often the bassist adds a muted phrase in a suitable gap: single pickups, subdivided doubles, triplet bursts or syncopated replies. The style and available space shape each phrase. Ghost level changes their loudness.',
+ bassGhostVariety:'How often an eligible ghost phrase uses doubles or a short subdivided burst instead of a single muted note. 0% keeps singles; the default favors singles with occasional doubles. Higher values use more subdivisions when the tempo and available space allow them. Ghost frequency and level remain independent.',
  bassGhostLevel:'Changes only the loudness of bass ghost plucks. It does not change their frequency or the normal bass level.',
- drumsGhosts:'How often soft snare ghost strokes appear in the drummer’s conversation. Zero removes them while keeping the main pulse.',
- drumsGhostLevel:'Changes only ghost-stroke loudness. Normal strokes, backbeats and mixer volume are independent.',
+ drumsCrashes:'How often the drummer uses crash cymbals (platillazos). Zero removes crashes. The default keeps sparse section accents; higher settings add phrase lifts and fill resolutions, favoring more intense passages. The groove and mixer level stay the same.',
  drumsBreaks:'Zero keeps time continuously. Higher values permit deliberate one- or two-bar breaks, with a cooldown between them.',
  keepBandInstruments:'Locks the selected bass source, piano instrument and tone colors across style changes. Rhythm, swing and arrangement still follow the style. Turning it off applies the current style’s band once.',
  rhythmSectionOnly:'Mutes rhythmic piano and the held chord guide while retaining their saved levels for later.',
@@ -46,7 +57,9 @@ export const CONTROL_HELP={
  'render.compressorThreshold':'Level where master compression begins. A lower threshold compresses more of the band’s peaks.',
  'render.compressorRatio':'How strongly the master compressor reduces peaks above its threshold. Higher is denser and less dynamic.'
 };
-export function controlHelp(key){
+export function controlHelp(key,locale='en'){
+ const localized=translations[locale];
+ if(localized){if(localized[key])return localized[key];if(key.startsWith('swingCurve.'))return localized.swingCurve;if(/^human\.(bass|comp|drums)Ms$/.test(key))return localized.humanTiming;}
  if(CONTROL_HELP[key])return CONTROL_HELP[key];
  if(key.startsWith('swingCurve.'))return 'Long/short eighth-note ratio at this tempo. Values between curve points interpolate smoothly; straight styles remain straight.';
  if(/^human\.(bass|comp|drums)Ms$/.test(key))return 'Maximum small timing variation for this instrument, scaled by Looseness. It does not alter tempo or scheduler stability.';

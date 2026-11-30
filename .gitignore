@@ -1,5 +1,28 @@
+# Dependencies and generated application/release output
 node_modules/
 .next/
 out/
 release/
+
+# Original recording downloads and temporary audio preparation
+/recording-source-cache/
+/.recording-source-cache/
+/public/audio/.recording-expansion-*/
+/public/audio/.upright-*/
+
+# Local installer snapshots and generated source archives
+/backups/
+/archives/
+/*-backup-*/
+/*.zip
+/*.tar
+/*.tar.gz
+/*.tgz
+
+# Python-generated cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS metadata
 .DS_Store

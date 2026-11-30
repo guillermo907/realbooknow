@@ -364,7 +364,25 @@
       "minimumLengthBeats": 0.06
     },
     "statementSoftening": 4,
-    "answerAccent": 6
+    "answerAccent": 6,
+    "attack": {
+      "ornament": -10,
+      "percussive": 22,
+      "support": -7,
+      "push": 10,
+      "comp": 3,
+      "offbeatAccent": 4,
+      "backbeatAccent": 3,
+      "innerOffset": -4,
+      "leftOffset": -3,
+      "contrastBase": 0.55,
+      "contrastRange": 0.9,
+      "hardnessRange": 24,
+      "minimum": 24,
+      "maximum": 124,
+      "ornamentCeiling": 75,
+      "supportCeiling": 82
+    }
   },
   "gates": {
     "walkQuarterShare": 0.97,
@@ -557,9 +575,9 @@
     "ghostPluckSeconds": 0.065,
     "ghostPluckAttack": 0.001,
     "ghostPluckDecay": 0.012,
-    "ghostPluckHighpassHz": 180,
-    "ghostPluckLowpassHz": 3200,
-    "ghostPluckGain": 2.4
+    "ghostPluckHighpassHz": 80,
+    "ghostPluckLowpassHz": 1400,
+    "ghostPluckGain": 1
   },
   "balladBand": {
     "dynamicRange": 14,
@@ -579,5 +597,17 @@
     "slapMaxVelocity": 96,
     "slapTransientSeconds": 0.035,
     "slapTransientLevel": 0.12
+  },
+  "drumArticulation": {
+    "jazzGhostEdgeChance": 0.7,
+    "ghostEdgeChance": 0.4,
+    "rimshotChance": 0.65,
+    "rimshotMinVelocity": 82,
+    "jazzEdgeChance": 0.3,
+    "jazzEdgeMaxVelocity": 70,
+    "looseHatChance": 0.18,
+    "looseHatMinEnergy": 0.55,
+    "crashChance": 0.25,
+    "crashMinEnergy": 0.5
   }
 }

@@ -22,7 +22,7 @@
   .app .score-workspace { grid-template-columns: 112px minmax(0, 1fr) 60px; gap: 6px; padding-inline: 8px; }
   .score-side .song-actions .button span { display: none; }
   .score-side .song-actions .button { padding-inline: 8px; }
-  .current-song-card h2 { font-size: 18px; }
+  
   .key-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; }
   .key-value { grid-column: 1 / -1; grid-row: 1; }
   .key-step { grid-row: 2; }
@@ -35,7 +35,7 @@
     gap: 8px; padding: 8px 8px 0;
   }
   .score-side { max-height: 160px; gap: 8px; padding: 0; }
-  .current-song-card { display: none; }
+  
   .key-card { padding: 8px; gap: 5px; border-radius: 14px; }
   .key-label { font-size: 12px; }
   .key-stepper { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 4px; }

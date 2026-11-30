@@ -1,0 +1,94 @@
+// One palette for both the search field and its playlist dialog.
+.song-search-input,.search-scope-dialog {
+ --dot-warm:color-mix(in oklab,#ffbd50 75%,var(--highlight));
+ --dot-orange:color-mix(in oklab,#f78c50 75%,var(--highlight));
+ --dot-coral:color-mix(in oklab,#f47f80 75%,var(--section));
+ --dot-pink:color-mix(in oklab,#ef65a8 80%,var(--section));
+ --search-band-one:var(--accent);
+ --search-band-two:var(--section);
+ --search-band-three:color-mix(in srgb,var(--section) 60%,#ee6aa7);
+ --search-band-four:color-mix(in srgb,var(--highlight) 55%,#f38b55);
+ --search-spectrum:linear-gradient(90deg,var(--search-band-one),var(--search-band-two) 35%,var(--search-band-three) 65%,var(--search-band-four));
+}
+// Shared styles preserve input semantics, navigation, keyboard search and result overlay.
+.song-search-input { isolation:isolate; min-width:0; }
+.search-design-tag { display:none; }
+.search-design-magnifier { display:flex; align-items:center; justify-content:center; flex:none; color:var(--accent); }
+.song-search-input input { text-overflow:ellipsis; }
+.song-search-input > input { order:2; flex:1 1 0; }
+.song-search-input > .mobile-navigation-toggle { order:0; flex:none; }
+.search-design-magnifier { order:1; }
+.song-search-input > kbd,.song-search-input > .search-filter-button,.song-search-input > button:not(.mobile-navigation-toggle) { order:4; flex:none; }
+.song-search-input[data-search-style='poster'] { border-color:var(--text); border-radius:20px; gap:14px; padding-inline:12px; }
+[data-search-style='poster'] .search-design-magnifier { width:42px; height:42px; border-radius:12px; background:var(--accent); color:var(--surface); transform:rotate(-5deg); box-shadow:3px 3px 0 color-mix(in srgb,var(--accent) 45%,var(--surface)); }
+.song-search-input[data-search-style='poster'] input { font-weight:800; letter-spacing:.03em; }
+.song-search-input[data-search-style='poster'] > kbd { background:var(--text); color:var(--surface); border:0; transform:rotate(4deg); border-radius:0; padding:5px 9px; }
+.song-search-input[data-search-style='staff'] { border-color:transparent; border-radius:17px; box-shadow:none; background:var(--surface); position:relative; }
+.song-search-input[data-search-style='staff']::before { content:''; position:absolute; inset:9px 16px 9px 58px; z-index:-1; opacity:.16; background:repeating-linear-gradient(to bottom,var(--accent) 0 1px,transparent 1px 9px); pointer-events:none; }
+.song-search-input[data-search-style='staff'] input { font-family:inherit; font-style:normal; font-weight:500; }
+.song-search-input[data-search-style='vinyl'] { border-radius:40px; border-color:color-mix(in srgb,var(--text) 20%,var(--surface)); gap:13px; padding-right:11px; }
+[data-search-style='vinyl'] .search-design-magnifier { order:3; position:relative; isolation:isolate; width:42px; height:42px; border:7px solid var(--surface); border-radius:50%; background:var(--accent); color:var(--surface); box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,var(--surface)),0 0 0 5px color-mix(in srgb,var(--accent) 8%,var(--surface)),0 0 0 6px color-mix(in srgb,var(--accent) 25%,var(--surface)); }
+[data-search-style='vinyl'] .search-design-magnifier svg { width:21px; height:21px; flex:none; }
+.song-search-input[data-search-style='vinyl'] input { font-family:inherit; font-style:normal; font-weight:500; }
+.song-search-input[data-search-style='scope'] { border-radius:20px; }
+[data-search-style='scope'] .search-design-tag { display:block; order:1; flex:none; max-width:25%; padding:6px 10px; background:var(--text); color:var(--surface); box-shadow:3px 3px 0 color-mix(in srgb,var(--accent) 65%,var(--surface)); transform:rotate(-3deg); font:900 11px/1.3 system-ui,sans-serif; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+[data-search-style='scope'] .search-design-magnifier { order:3; }
+.search-style-options { display:grid; gap:18px; min-width:0; border:0; padding:0; margin:0; }
+.search-style-options > legend { margin-bottom:12px; }
+.search-style-choice { min-width:0; padding:16px; border:1px solid var(--border-strong); border-radius:16px; background:var(--bg); }
+.search-style-choice:has(input[type='radio']:checked) { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,var(--bg)); }
+.search-style-choice-heading { display:flex; align-items:center; gap:10px; }
+.search-style-choice-heading input { width:16px; min-height:0; flex:none; }
+.search-style-preview { display:block; min-width:0; margin-top:12px; pointer-events:none; }
+.search-style-preview .song-search-input { min-height:58px; }
+.search-style-preview-mobile { width:min(100%,350px); }
+.search-preview-mobile-caption { display:block; margin:0 0 6px; color:var(--muted); font-size:10px; }
+.search-style-preview-mobile .song-search-input { min-height:52px; padding-inline:10px; gap:8px; }
+.search-style-preview-mobile .mobile-navigation-toggle { display:inline-flex; }
+.search-style-preview-mobile .search-design-magnifier { width:30px; height:30px; }
+.search-style-preview-mobile [data-search-style='classic'] .search-design-magnifier { display:none; }
+.search-style-preview-mobile .song-search-input input { font-size:16px; padding-block:10px; }
+@media screen and (max-width:760px), screen and (max-height:500px) and (pointer:coarse) {
+ .app .song-search-input[data-search-style] { gap:8px; padding-inline:10px; min-height:52px; }
+ .app [data-search-style='classic'] .search-design-magnifier { display:none; }
+ .app .song-search-input[data-search-style] input { font-size:16px; }
+ .app .song-search-input[data-search-style] .search-design-magnifier { width:30px; height:30px; }
+ .app [data-search-style='poster'] .search-design-magnifier { border-radius:9px; box-shadow:2px 2px 0 color-mix(in srgb,var(--accent) 45%,var(--surface)); }
+ .app [data-search-style='scope'] .search-design-tag { padding:5px 7px; font-size:10px; }
+ .app .song-search-input[data-search-style='staff']::before { left:54px; }
+}
+@media print { .search-appearance { display:none!important; } }
+
+// Focus changes the existing edge instead of stacking an outline around it.
+.song-search-input[data-search-style]:focus-within { outline:0; border-color:var(--highlight); box-shadow:0 3px 14px #0002; }
+.search-design-dots { display:none; }
+.song-search-input[data-search-style='dots'] {
+ border-color:transparent; border-radius:19px; box-shadow:none;
+}
+[data-search-style='dots'] .search-design-magnifier { width:40px; height:40px; aspect-ratio:1; flex:none; border-radius:50%; background:var(--dot-pink); color:var(--search-lens-ink,var(--surface)); }
+[data-search-style='dots'] .search-design-dots { --dot-scale:1; display:block; position:relative; order:3; flex:0 0 108px; width:108px; height:40px; margin-inline:5px; }
+.search-design-dots i { display:block; position:absolute; left:var(--dot-x); top:var(--dot-y); width:calc(var(--dot-size)*var(--dot-scale)); height:calc(var(--dot-size)*var(--dot-scale)); aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); }
+.search-design-dots i[data-tone='warm'] { background:var(--dot-warm); }
+.search-design-dots i[data-tone='orange'] { background:var(--dot-orange); }
+.search-design-dots i[data-tone='coral'] { background:var(--dot-coral); }
+.search-design-dots i[data-tone='pink'] { background:var(--dot-pink); }
+// Fixed square metrics avoid the narrow '/' keycap becoming an oval.
+.song-search-input[data-search-style='dots'] > :is(kbd,.search-filter-button) { display:inline-flex; align-items:center; justify-content:center; flex:0 0 36px; width:36px; min-width:36px; max-width:36px; height:36px; min-height:36px; max-height:36px; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--text); color:var(--surface); box-sizing:border-box; line-height:1; }
+.song-search-input[data-search-style='spectrum'] { position:relative; overflow:hidden; border:0; border-radius:18px; box-shadow:none; }
+// Cut a band from one rounded layer, rather than joining a straight line to curved borders.
+.song-search-input[data-search-style='spectrum']::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; clip-path:inset(calc(100% - 4px) 0 0); background:var(--search-spectrum,linear-gradient(90deg,var(--accent),var(--section) 35%,color-mix(in srgb,var(--section) 60%,#ee6aa7) 65%,color-mix(in srgb,var(--highlight) 55%,#f38b55))); }
+.song-search-input[data-search-style='spectrum']:focus-within { border:0; }
+.song-search-input[data-search-style='spectrum']:focus-within::after {
+ clip-path:none; padding:3px; box-sizing:border-box;
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude;
+}
+.song-search-input[data-search-style='spectrum'] input { font-weight:500; }
+.search-style-preview-mobile [data-search-style='dots'] .search-design-dots { --dot-scale:.7; flex-basis:64px; width:64px; height:32px; margin:0; }
+
+@media screen and (max-width:760px), screen and (max-height:500px) and (pointer:coarse) {
+ .app [data-search-style='dots'] .search-design-dots { --dot-scale:.7; flex-basis:64px; width:64px; height:32px; margin:0; }
+
+}

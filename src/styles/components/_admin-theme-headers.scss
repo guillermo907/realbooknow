@@ -1,0 +1,18 @@
+@use '../themes/themes' as theme;
+
+// Only the summary adopts the edited theme; form controls keep the admin theme.
+.admin-room .admin-theme-section {
+ overflow:hidden;
+}
+.admin-room .admin-theme-section > summary {
+ background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 80%,transparent) 32%,transparent 74%),theme.room-vivid-gradient(135deg);
+ color:var(--text);min-height:58px;border-radius:13px;background-clip:padding-box;
+ h3 { color:inherit;font-weight:500; }
+ > svg { color:inherit;opacity:.85; }
+ &:hover { filter:brightness(1.06); }
+ &:focus-visible { outline-color:var(--text); }
+}
+.admin-room .admin-theme-section[open] > summary {
+ border-radius:13px 13px 0 0;margin-bottom:14px;
+ > svg { color:inherit;opacity:1; }
+}

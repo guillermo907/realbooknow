@@ -37,3 +37,6 @@ kbd { font: 10px v.$sans; border: 1px solid var(--border-strong); border-radius:
 .loading-overlay { position: fixed; inset: 45% auto auto 45%; padding: 20px; z-index: 100; @include m.panel; }
 .fatal { padding: 10vw; line-height: 2; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+// Opaque first paint while the client studio and saved theme load.
+.app-boot { min-height:100dvh; display:grid; place-items:center; background:#192423; color:#eee9df; font:600 18px/1.5 system-ui,sans-serif; }

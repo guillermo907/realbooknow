@@ -3,6 +3,7 @@ declare(strict_types=1);
 require __DIR__.'/bootstrap.php';
 require __DIR__.'/site.php';
 header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');
+$loginStage='initialization';
 try {
  $action=$_GET['action']??'session';if(!is_string($action))fail(400,'Invalid action.');
  if(!config()){if($action==='session')answer(['available'=>false,'user'=>null]);fail(503,'Server setup is not complete.');}
@@ -33,12 +34,16 @@ try {
   $o=$_SESSION['oauth']??null;unset($_SESSION['oauth']);if(!$o||$o['expires']<time()||!is_string($_GET['state']??null)||!hash_equals($o['state'],$_GET['state']))fail(400,'Invalid or expired sign-in state. Start sign-in again.');
   if(isset($_GET['error'])){header('Location: '.base_url().'/?auth=cancelled',true,303);exit;}
   $code=bounded_string($_GET['code']??null,4096,'authorization code',true);
+  $loginStage='google-token';
   $tokens=google_json('https://oauth2.googleapis.com/token',['client_id'=>config()['google_client_id'],'client_secret'=>config()['google_client_secret'],'code'=>$code,'code_verifier'=>$o['verifier'],'grant_type'=>'authorization_code','redirect_uri'=>base_url().'/api/index.php?action=callback']);
+  if(!is_string($tokens['access_token']??null)||$tokens['access_token']==='')throw new RuntimeException('Google returned no access token.');
+  $loginStage='google-profile';
   $identity=google_json('https://openidconnect.googleapis.com/v1/userinfo',null,$tokens['access_token']);
   if(($identity['email_verified']??false)!==true)fail(403,'A verified Google email is required.');
   $sub=bounded_string($identity['sub']??null,255,'Google identity',true);$email=bounded_string($identity['email']??null,320,'email',true);$name=bounded_string($identity['name']??'',200,'name');
+  $loginStage='account-database';
   $db=database();$q=$db->prepare('INSERT INTO jazzbook_users (google_sub,email,display_name) VALUES (?,?,?) ON DUPLICATE KEY UPDATE email=VALUES(email),display_name=VALUES(display_name),last_login=CURRENT_TIMESTAMP');$q->execute([$sub,$email,$name]);
-  $q=$db->prepare('SELECT id FROM jazzbook_users WHERE google_sub=?');$q->execute([$sub]);$id=(int)$q->fetchColumn();session_regenerate_id(true);$_SESSION=['user_id'=>$id,'csrf'=>bin2hex(random_bytes(32)),'expires'=>time()+(config()['session_seconds']??604800)];
+  $q=$db->prepare('SELECT id FROM jazzbook_users WHERE google_sub=?');$q->execute([$sub]);$id=(int)$q->fetchColumn();session_regenerate_id(true);$_SESSION=['user_id'=>$id,'google_picture'=>google_picture($identity['picture']??''),'csrf'=>bin2hex(random_bytes(32)),'expires'=>time()+(config()['session_seconds']??604800)];
   header('Location: '.base_url().'/',true,303);exit;
  }
  if($action==='logout'){write_request('POST');$_SESSION=[];$cookie=session_get_cookie_params();unset($cookie['lifetime']);setcookie(session_name(),'',array_merge($cookie,['expires'=>time()-3600]));session_destroy();answer(['ok'=>true]);}
@@ -57,5 +62,14 @@ try {
  }
  fail(404,'Unknown API action.');
 } catch (Throwable $e) {
- if(isset($db)&&$db->inTransaction())$db->rollBack();error_log('Jazzbook API: '.$e->getMessage());fail(503,'The account service is temporarily unavailable. Your device copy is safe.');
+ if(isset($db)&&$db->inTransaction())$db->rollBack();
+ $reference=bin2hex(random_bytes(6));
+ error_log('Jazzbook API ['.$reference.'] stage='.$loginStage.' type='.get_class($e).' code='.$e->getCode().' '.$e->getMessage());
+ if(($action??'')==='callback'){
+  http_response_code(503);header('Content-Type: text/html; charset=utf-8');
+  header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
+  $back='./index.php?action=login';
+  echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jazzbook sign-in</title><style>body{margin:0;background:#182321;color:#eee9df;font:17px/1.6 system-ui;display:grid;min-height:100dvh;place-items:center}main{max-width:32rem;padding:32px}a{color:#79d4aa}small{opacity:.7}</style><main><h1>Sign-in could not finish</h1><p>Your charts and device library are safe. The account server could not complete this sign-in.</p><p><a href="'.$back.'">Try Google sign-in again</a> · <a href="../">Back to Jazzbook</a></p><small>Support reference: '.$reference.'</small></main></html>';exit;
+ }
+ fail(503,'The account service is temporarily unavailable. Your device copy is safe. Reference: '.$reference);
 }

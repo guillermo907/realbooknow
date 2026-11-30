@@ -1,16 +1,28 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-import json,os
+import json,os,stat
 root=Path(__file__).resolve().parent.parent
 out=root/'out';release=root/'release';release.mkdir(exist_ok=True)
 if not (out/'index.html').is_file():raise SystemExit('Build the static app first')
+def public_file(z,path,name):
+ z.write(path,name)
+ # Staged recordings can inherit NamedTemporaryFile's owner-only mode.
+ # HostGator must be able to serve every authored public deployment file.
+ z.getinfo(str(name)).external_attr=(stat.S_IFREG|0o644)<<16
+
 # Only authored public server files; never package a local secret config.
 with ZipFile(release/'jazzbook-hostgator-web.zip','w',ZIP_DEFLATED) as z:
  for f in sorted(out.rglob('*')):
-  if f.is_file() and f.relative_to(out).as_posix()!='.htaccess':z.write(f,f.relative_to(out))
- for name in ['index.php','bootstrap.php','shared-config.php','site.php','.htaccess']:z.write(root/'server/api'/name,'api/'+name)
- z.write(root/'server/web.htaccess','.htaccess')
+  name=f.relative_to(out).as_posix()
+  if f.is_dir():
+   z.write(f,name+'/');z.getinfo(name+'/').external_attr=((stat.S_IFDIR|0o755)<<16)|0x10
+  elif f.is_file() and name!='.htaccess':public_file(z,f,name)
+ if 'api/' not in z.namelist():
+  z.writestr('api/','');z.getinfo('api/').external_attr=((stat.S_IFDIR|0o755)<<16)|0x10
+ for name in ['index.php','bootstrap.php','shared-config.php','site.php','.htaccess']:public_file(z,root/'server/api'/name,'api/'+name)
+ public_file(z,root/'server/web.htaccess','.htaccess')
  z.writestr('deployment.json',json.dumps({'app':'Jazzbook','backend':'PHP 8.2+ / MySQL','basePath':os.environ.get('NEXT_PUBLIC_BASE_PATH',''),'schema':2})+'\n')
+ z.getinfo('deployment.json').external_attr=(stat.S_IFREG|0o644)<<16
 with ZipFile(release/'jazzbook-hostgator-setup.zip','w',ZIP_DEFLATED) as z:
  for rel in ['server/private/config.example.php','server/private/config-path.example.php','server/sql/001_accounts_catalog.sql','server/sql/002_site_admin.sql','docs/hostgator-rollout.md']:
   p=root/rel

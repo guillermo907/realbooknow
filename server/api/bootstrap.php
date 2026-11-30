@@ -45,11 +45,16 @@ function start_session(): void {
     if (isset($_SESSION['expires']) && $_SESSION['expires']<time()) {$_SESSION=[];session_regenerate_id(true);}
     $_SESSION['csrf']??=bin2hex(random_bytes(32));
 }
+function google_picture(mixed $value): string {
+    if(!is_string($value)||strlen($value)>2048||!filter_var($value,FILTER_VALIDATE_URL))return '';
+    $parts=parse_url($value);$host=strtolower($parts['host']??'');
+    return ($parts['scheme']??'')==='https'&&!isset($parts['user'])&&!isset($parts['pass'])&&($host==='googleusercontent.com'||str_ends_with($host,'.googleusercontent.com'))?$value:'';
+}
 function user(): ?array {
     if (!isset($_SESSION['user_id'])) return null;
     $q=database()->prepare('SELECT id,google_sub,email,display_name FROM jazzbook_users WHERE id=?');$q->execute([$_SESSION['user_id']]);$row=$q->fetch(PDO::FETCH_ASSOC);if (!$row)return null;
     $c=config();$admin=in_array($row['google_sub'],$c['admin_subjects']??[],true)||in_array(strtolower($row['email']),array_map('strtolower',$c['admin_emails']??[]),true);
-    return ['id'=>(int)$row['id'],'cacheKey'=>hash('sha256',$row['google_sub']),'name'=>$row['display_name'],'email'=>$row['email'],'admin'=>$admin];
+    return ['id'=>(int)$row['id'],'cacheKey'=>hash('sha256',$row['google_sub']),'name'=>$row['display_name'],'email'=>$row['email'],'admin'=>$admin,'picture'=>google_picture($_SESSION['google_picture']??'')];
 }
 function require_user(bool $admin=false): array { $u=user();if (!$u)fail(401,'Sign in with Google first.');if($admin&&!$u['admin'])fail(403,'Only an administrator can publish global charts.');return $u; }
 function write_request(string $method): void {

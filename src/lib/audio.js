@@ -7,7 +7,7 @@ import {bandConfig} from './band-config.js';
 import {pitch} from './chords.js';
 
 const EMPTY={state:'stopped',measure:-1,chord:-1,beat:0,chorus:0,tempo:120,transpose:0,progress:0,error:null,loaded:0,total:0};
-const musicalKeys=['choruses','practiceTempo','practiceTranspose','takeSeed','bandTuning','looseness','intensity','bassFeel','swingOverride','bandVersion','metronome','countIn','performanceMode','phraseSeeds','aliveness','rhythmSectionOnly','bassActivity','pianoActivity','drumsActivity','bassVariation','pianoVariation','drumsVariation','drumsBreaks','bassGhosts','bassExpression','pianoExpression','drumsExpression','bassTone','keepBandInstruments','drumsGhosts'];
+const musicalKeys=['choruses','practiceTempo','practiceTranspose','takeSeed','bandTuning','looseness','intensity','bassFeel','swingOverride','bandVersion','metronome','countIn','performanceMode','phraseSeeds','aliveness','rhythmSectionOnly','bassActivity','pianoActivity','drumsActivity','bassVariation','pianoVariation','drumsVariation','drumsBreaks','bassGhosts','bassGhostVariety','bassExpression','pianoExpression','pianoAttack','drumsExpression','bassTone','keepBandInstruments','drumsCrashes'];
 export class PracticeEngine {
  constructor(){this.snapshot=EMPTY;this.listeners=new Set();this.settings={};this.timeline=[];this.queue=[];this.cursor=0;this.timer=null;this.generation=0;this.cache=new Map();this.diagnostics={scheduled:0,maxLateMs:0};}
  subscribe=fn=>{this.listeners.add(fn);return()=>this.listeners.delete(fn);};getSnapshot=()=>this.snapshot;
@@ -21,9 +21,9 @@ export class PracticeEngine {
   if(this.synth){
    if(this.timer){
     const old=this.synth.settings||this.settings;
-    this.synth.update({...this.settings,bassTone:old.bassTone,tone:old.tone,pianoSound:old.pianoSound});
-    if(['bassTone','tone','pianoSound'].some(key=>old[key]!==this.settings[key])){
-     const queue=()=>{if(revision!==this.instrumentRevision||!this.timer)return;const offset=this.planOffset||0,b=this.performance?.bars.find(b=>b.seconds+offset+this.epoch>this.ctx.currentTime+this.config.scheduler.lookaheadSeconds);if(b)this.soundChange={time:b.seconds+offset,bassTone:this.settings.bassTone,tone:this.settings.tone,pianoSound:this.settings.pianoSound};};
+    this.synth.update({...this.settings,bassTone:old.bassTone,tone:old.tone,pianoSound:old.pianoSound,drumKit:old.drumKit});
+    if(['bassTone','tone','pianoSound','drumKit'].some(key=>old[key]!==this.settings[key])){
+     const queue=()=>{if(revision!==this.instrumentRevision||!this.timer)return;const offset=this.planOffset||0,b=this.performance?.bars.find(b=>b.seconds+offset+this.epoch>this.ctx.currentTime+this.config.scheduler.lookaheadSeconds);if(b)this.soundChange={time:b.seconds+offset,bassTone:this.settings.bassTone,tone:this.settings.tone,pianoSound:this.settings.pianoSound,drumKit:this.settings.drumKit};};
      this.soundChange=null;
      if(instrumentsReady(this.synth.bank,this.settings))queue();
      else loadInstrumentParts(this.ctx,this.synth.bank,this.settings).then(queue).catch(error=>{if(revision===this.instrumentRevision)this.emit({error:'Selected instrument could not load; the current sound is kept. '+error.message});});
@@ -49,7 +49,7 @@ export class PracticeEngine {
   // A fully prepared replacement is swapped only at a future bar boundary.
   if(this.pending){const offset=this.planOffset||0,boundary=this.pending.boundary!==undefined?this.performance.bars[this.pending.boundary]:this.performance.bars.find(b=>b.seconds+offset+this.epoch>horizon);if(boundary){const replacement=this.pending.plan.bars.find(b=>b.id===boundary.id);if(replacement){const oldEpoch=this.epoch;this.queue=this.queue.filter((x,i)=>i<this.cursor||x.time<boundary.seconds+offset);const fresh=this.pending.queue.filter(x=>x.time>=replacement.seconds);const shift=boundary.seconds+offset-replacement.seconds;this.queue.push(...fresh.map(x=>({...x,time:x.time+shift})));this.performance=this.pending.plan;if(this.pending.session)this.session=this.pending.session;this.synth?.setMatchGain?.(this.abLevels?.[this.settings.bandVersion||'new']??1);this.plan=this.performance.bars;this.planOffset=shift;this.epoch=oldEpoch;}}this.pending=null;}
   while(this.cursor<this.queue.length&&this.queue[this.cursor].time+this.epoch<horizon&&safety++<c.scheduler.safetyEvents){const item=this.queue[this.cursor++],time=item.time+this.epoch;this.nextTime=time;
-   if(this.soundChange&&item.time>=this.soundChange.time){const {bassTone,tone,pianoSound}=this.soundChange;this.synth.update({...this.synth.settings,bassTone,tone,pianoSound},this.epoch+this.soundChange.time);this.soundChange=null;}
+   if(this.soundChange&&item.time>=this.soundChange.time){const {bassTone,tone,pianoSound,drumKit}=this.soundChange;this.synth.update({...this.synth.settings,bassTone,tone,pianoSound,drumKit},this.epoch+this.soundChange.time);this.soundChange=null;}
    if(item.event){const late=Math.max(0,(now-time)*1000);this.diagnostics.maxLateMs=Math.max(this.diagnostics.maxLateMs,late);this.diagnostics.scheduled++;if(late>c.scheduler.lateSeconds*1000){this.pause();this.emit({error:'Playback paused after a browser timing interruption.'});return;}renderEvent(this.synth,item.event,time);}
    if(item.highlight?.beat===0&&this.gainPending!==undefined){this.synth?.setMatchGain?.(this.gainPending,time);this.gainPending=undefined;}
    if(item.highlight)this.timeline.push({time,...item.highlight,state:'playing'});

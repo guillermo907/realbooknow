@@ -1,7 +1,7 @@
 import {clamp,rngFor} from './band-config.js';
 // One phrase arc scales the player's roles. It never removes pulse anchors.
 export function shapeDrums(plan,bar,options,c){
- const amount=clamp(options.drumsGhosts??.65,0,1),r=rngFor(bar.roleSeeds?.drums??bar.phraseSeed,'ghost-conversation',bar.absolute);
+ const amount=.65,r=rngFor(bar.roleSeeds?.drums??bar.phraseSeed,'ghost-conversation',bar.absolute);
  const events=plan.events.filter(e=>e.intent!=='ghost'||r()<Math.min(1,amount/.65)).map(e=>({...e}));
  const electric=['funk','rock','shuffle'].includes(bar.family),activity=bar.activity?.drums??.5;
  if(electric&&bar.phraseBar%2===1&&r()<amount*(.5+activity)){

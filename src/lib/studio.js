@@ -1,8 +1,15 @@
+import {PianoEffects} from './piano-effects.js';
+import {uprightGhostBuffer} from './upright-ghost.js';
+import {instrumentTone} from './instrument-tone.js';
+import {loadSampleBuffer} from './sample-loading.js';
+import {RecordedTakeSelector} from './sample-selection.js';
+import {DRUM_EXTRAS} from './drum-articulations.js';
+import {drumSound} from './drum-sounds.js';
 import {mixerGain} from './mixer-balance.js';
 import {pianoSound} from './piano-sounds.js';
-import {instrumentParts} from './instrument-library.js';
+import {requiredInstrumentParts,optionalInstrumentParts} from './instrument-library.js';
 import {bassSound} from './bass-sounds.js';
-import {bandConfig,clamp,rngFor} from './band-config.js';
+import {bandConfig,clamp} from './band-config.js';
 import {SAMPLE_MAP} from './sample-map.js';
 import calibration from './sample-calibration.json' with {type:'json'};
 // Recorded instruments, hosted with the app. See /audio/studio-v1/CREDITS.md.
@@ -10,10 +17,9 @@ const BASE=(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/audio/studio-v1/';
 let bankPromise,extraManifestPromise;
 const extraLoads=new Map();
 const EXTRA_BASE=(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/audio/studio-v2/';
-const progressListeners=new Set();
-let progress={loaded:0,total:0};
-function report(){for(const listener of progressListeners)listener(progress);}
 async function responseFor(url,cache){
+ // Refresh manifests so an installed recording upgrade is visible on reload.
+ if(url.endsWith('manifest.json')){try{const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(45000)});if(!response.ok)throw Error(`Instrument download failed (${response.status}).`);if(cache)try{await cache.put(url,response.clone());}catch{}return response;}catch(error){const saved=await cache?.match(url);if(saved)return saved;throw error;}}
  const hit=await cache?.match(url);if(hit)return hit;
  const response=await fetch(url,{signal:AbortSignal.timeout(45000)});
  if(!response.ok)throw Error(`Instrument download failed (${response.status}). Please retry playback.`);
@@ -21,36 +27,40 @@ async function responseFor(url,cache){
  if(cache)try{await cache.put(url,response.clone());}catch{}
  return response;
 }
-export async function loadStudio(context,onProgress,settings={}){
- if(onProgress){progressListeners.add(onProgress);onProgress(progress);}
- if(!bankPromise)bankPromise=(async()=>{
-  let cache;try{cache=await globalThis.caches?.open('jazzbook-studio-v2-band');}catch{}
-  const manifest=await (await responseFor(BASE+'manifest.json',cache)).json();
-  const regions=Object.values(manifest.instruments).flat(),buffers=new Map();
-  progress={loaded:0,total:regions.length};report();
-  let cursor=0,failed;
-  await Promise.all(Array.from({length:6},async()=>{
-   while(cursor<regions.length&&!failed){const region=regions[cursor++];try{
-    const bytes=await (await responseFor(BASE+region.file,cache)).arrayBuffer();
-    buffers.set(region.file,await context.decodeAudioData(bytes));progress={...progress,loaded:progress.loaded+1};report();
-   }catch(error){failed=error;}}
-  }));
-  if(failed)throw Error('Could not load the studio instruments. Check your connection and try again. '+failed.message);
-  return {...manifest,buffers};
- })().catch(error=>{bankPromise=undefined;throw error;});
- try{const bank=await bankPromise;await loadInstrumentParts(context,bank,settings,onProgress);return bank;}finally{if(onProgress)progressListeners.delete(onProgress);}
+async function readInstrumentManifest(url,cache){
+ try{const manifest=await(await responseFor(url,cache)).json();if(!manifest?.instruments||typeof manifest.instruments!=='object')throw Error('Invalid instrument list');return manifest;}
+ catch(error){throw Error('Instrument list failed: '+url+' — '+error.message);}
 }
-// Optional recordings load only when selected. The shared bank retains decoded
-// voices so a later sound switch never discards or truncates a ringing note.
+export async function loadStudio(context,onProgress,settings={}){
+ if(!bankPromise)bankPromise=(async()=>{
+  let cache;try{cache=await globalThis.caches?.open('jazzbook-studio-dynamics-20261125');}catch{}
+  const manifest=await readInstrumentManifest(BASE+'manifest.json',cache);
+  return {...manifest,buffers:new Map(),origins:Object.fromEntries(Object.keys(manifest.instruments).map(part=>[part,BASE]))};
+ })().catch(error=>{bankPromise=undefined;throw error;});
+ const bank=await bankPromise;
+ await loadInstrumentParts(context,bank,settings,onProgress);return bank;
+}
+// Only the selected sounds are decoded. Kit switches preload before changing
+// at a bar boundary; recordings already ringing retain their buffers.
 export async function loadInstrumentParts(context,bank,settings,onProgress){
- const parts=instrumentParts(settings);if(!parts.length)return bank;
- let cache;try{cache=await globalThis.caches?.open('jazzbook-studio-v2-real-20261116');}catch{}
- if(!extraManifestPromise)extraManifestPromise=(async()=>{const response=await responseFor(EXTRA_BASE+'manifest.json',cache);return response.json();})().catch(error=>{extraManifestPromise=undefined;throw error;});
+ const parts=requiredInstrumentParts(settings),optional=optionalInstrumentParts(settings);
+ let cache;try{cache=await globalThis.caches?.open('jazzbook-palette-dynamics-20261125');}catch{}
+ if(!extraManifestPromise)extraManifestPromise=readInstrumentManifest(EXTRA_BASE+'manifest.json',cache).catch(error=>{extraManifestPromise=undefined;throw error;});
  const manifest=await extraManifestPromise;
- for(const part of parts){if(!manifest.instruments[part]?.length)throw Error('Missing recorded instrument '+part);bank.instruments[part]=manifest.instruments[part];}
- const regions=[...new Map(parts.flatMap(part=>bank.instruments[part]).map(r=>[r.file,r])).values()],missing=regions.filter(r=>!bank.buffers.has(r.file));let cursor=0,loaded=progress.total;
- onProgress?.({loaded,total:progress.total+missing.length});
- await Promise.all(Array.from({length:4},async()=>{while(cursor<missing.length){const region=missing[cursor++];let pending=extraLoads.get(region.file);if(!pending){pending=(async()=>{const bytes=await(await responseFor(EXTRA_BASE+region.file,cache)).arrayBuffer(),buffer=await context.decodeAudioData(bytes);bank.buffers.set(region.file,buffer);})().catch(error=>{extraLoads.delete(region.file);throw error;});extraLoads.set(region.file,pending);}await pending;onProgress?.({loaded:++loaded,total:progress.total+missing.length});}}));
+ bank.origins??=Object.fromEntries(Object.keys(bank.instruments).map(part=>[part,BASE]));
+ for(const part of [...parts,...optional])if(manifest.instruments[part]?.length){bank.instruments[part]=manifest.instruments[part];bank.origins[part]=EXTRA_BASE;}
+ for(const part of optional)if(bank.instruments[part]?.length)parts.push(part);
+ for(const part of parts)if(!bank.instruments[part]?.length)throw Error('Missing recorded instrument '+part);
+ const regions=[...new Map(parts.flatMap(part=>bank.instruments[part].map(region=>({region,base:bank.origins[part]}))).map(x=>[x.region.file,x])).values()];
+ const missing=regions.filter(x=>!bank.buffers.has(x.region.file));let cursor=0,loaded=0;
+ onProgress?.({loaded,total:missing.length});
+ await Promise.all(Array.from({length:4},async()=>{
+  while(cursor<missing.length){
+   const {region,base}=missing[cursor++];let pending=extraLoads.get(base+region.file);
+   if(!pending){pending=loadSampleBuffer(context,base+region.file,region,cache).catch(error=>{extraLoads.delete(base+region.file);throw error;});extraLoads.set(base+region.file,pending);}
+   bank.buffers.set(region.file,await pending);onProgress?.({loaded:++loaded,total:missing.length});
+  }
+ }));
  return bank;
 }
 export function chooseRegion(regions,midi,velocity,sequence=0,lastFile=null){
@@ -61,21 +71,21 @@ export function chooseRegion(regions,midi,velocity,sequence=0,lastFile=null){
 }
 export const velocityGain=velocity=>(clamp(velocity,1,127)/100)**bandConfig().render.velocityExponent;
 export class StudioTrio {
- constructor(ctx,settings,bank){this.ctx=ctx;this.bank=bank;this.settings=settings;this.voices=new Set();this.sustainTails=new WeakMap();this.sequence={};this.lastFiles={};this.groups=new Map();this.master=ctx.createGain();this.compressor=ctx.createDynamicsCompressor();this.limiter=ctx.createDynamicsCompressor();this.master.connect(this.compressor);this.compressor.connect(this.limiter);this.matchGain=ctx.createGain();this.limiter.connect(this.matchGain);this.matchGain.connect(ctx.destination);this.output=this.matchGain;this.parts={};this.pans={};this.filters={};
-  for(const part of ['bass','chords','drums','harmony']){const gain=ctx.createGain(),filter=ctx.createBiquadFilter(),pan=ctx.createStereoPanner();filter.type='lowpass';pan.pan.value={bass:-.08,chords:.12,drums:-.12,harmony:.18}[part];filter.connect(gain);gain.connect(pan);pan.connect(this.master);this.parts[part]=gain;this.pans[part]=pan;this.filters[part]=filter;}
-  this.verb=ctx.createConvolver();this.wet=ctx.createGain();for(const p of ['chords','drums'])this.parts[p].connect(this.verb);this.verb.connect(this.wet);this.wet.connect(this.master);this.update(settings);
+ constructor(ctx,settings,bank){this.ctx=ctx;this.bank=bank;this.settings=settings;this.voices=new Set();this.sustainTails=new WeakMap();this.sequence={};this.lastFiles={};this.takeSelector=new RecordedTakeSelector(settings.takeSeed??1783);this.groups=new Map();this.master=ctx.createGain();this.compressor=ctx.createDynamicsCompressor();this.limiter=ctx.createDynamicsCompressor();this.master.connect(this.compressor);this.compressor.connect(this.limiter);this.matchGain=ctx.createGain();this.limiter.connect(this.matchGain);this.matchGain.connect(ctx.destination);this.output=this.matchGain;this.parts={};this.pans={};this.filters={};this.toneFilters={};
+  for(const part of ['bass','chords','drums','harmony']){const gain=ctx.createGain(),filter=ctx.createBiquadFilter(),pan=ctx.createStereoPanner();filter.type='lowpass';pan.pan.value={bass:-.08,chords:.12,drums:-.12,harmony:.18}[part];const low=ctx.createBiquadFilter(),high=ctx.createBiquadFilter();low.type='lowshelf';high.type='highshelf';filter.Q.value=.707;filter.connect(low);low.connect(high);high.connect(gain);this.toneFilters[part]={low,high};gain.connect(pan);pan.connect(this.master);this.parts[part]=gain;this.pans[part]=pan;this.filters[part]=filter;}
+  this.verb=ctx.createConvolver();this.wet=ctx.createGain();this.parts.drums.connect(this.verb);this.pianoEffects=new PianoEffects(ctx,this.parts.chords,this.master);this.verb.connect(this.wet);this.wet.connect(this.master);this.update(settings);
  }
  setMatchGain(value,time=this.ctx.currentTime){this.matchGain.gain.setTargetAtTime(clamp(value,0,1),Math.max(time,this.ctx.currentTime),this.config.render.mixRampSeconds);}
- update(settings,time=this.ctx.currentTime){this.settings=settings;this.config=bandConfig(settings.bandTuning);const c=this.config.render,t=Math.max(time,this.ctx.currentTime);
+ update(settings,time=this.ctx.currentTime){if(this.takeSelector&&this.takeSelector.seed!==(settings.takeSeed??1783))this.takeSelector=new RecordedTakeSelector(settings.takeSeed??1783);this.settings=settings;this.config=bandConfig(settings.bandTuning);const c=this.config.render,t=Math.max(time,this.ctx.currentTime);this.pianoEffects.update(settings,c,t);
   this.master.gain.setTargetAtTime((settings.master??.65)*c.masterHeadroom,t,c.mixRampSeconds);for(const part of Object.keys(this.parts))this.parts[part].gain.setTargetAtTime(mixerGain(part,settings),t,c.mixRampSeconds);
   this.compressor.threshold.value=c.compressorThreshold;this.compressor.knee.value=c.compressorKnee;this.compressor.ratio.value=c.compressorRatio;this.compressor.attack.value=c.compressorAttack;this.compressor.release.value=c.compressorRelease;
   this.limiter.threshold.value=c.ceilingThreshold;this.limiter.knee.value=0;this.limiter.ratio.value=20;this.limiter.attack.value=.001;this.limiter.release.value=.08;
-  this.wet.gain.setTargetAtTime((settings.reverb??c.reverb)*c.wetGain,t,c.mixRampSeconds);this.filters.chords.frequency.setTargetAtTime(settings.tone==='bright'?c.keysBrightHz:c.keysWarmHz,t,c.mixRampSeconds);this.filters.harmony.frequency.value=c.keysWarmHz;this.filters.bass.frequency.setTargetAtTime(bassSound(settings.bassTone).cutoff,t,c.mixRampSeconds);this.filters.drums.frequency.value=c.drumToneHz;
+  this.wet.gain.setTargetAtTime((settings.reverb??c.reverb)*c.wetGain,t,c.mixRampSeconds);for(const part of ['bass','chords','drums','harmony']){const role=part==='chords'?'piano':part,shape=instrumentTone(role,settings,c),eq=this.toneFilters[part],ceiling=this.ctx.sampleRate*.49;this.filters[part].frequency.setTargetAtTime(Math.min(ceiling,shape.cutoff),t,c.mixRampSeconds);eq.low.frequency.value=Math.min(ceiling,shape.lowHz);eq.high.frequency.value=Math.min(ceiling,shape.highHz);eq.low.gain.setTargetAtTime(shape.lowGain,t,c.mixRampSeconds);eq.high.gain.setTargetAtTime(shape.highGain,t,c.mixRampSeconds);}
   if(this.roomKey!==[c.roomSeconds,c.roomDecay,c.roomAmplitude].join()){this.roomKey=[c.roomSeconds,c.roomDecay,c.roomAmplitude].join();const impulse=this.ctx.createBuffer(2,Math.ceil(this.ctx.sampleRate*c.roomSeconds),this.ctx.sampleRate);let seed=1783;for(let k=0;k<2;k++){const d=impulse.getChannelData(k);for(let i=0;i<d.length;i++){seed=seed*16807%2147483647;d[i]=(seed/1073741824-1)*Math.exp(-i/(this.ctx.sampleRate*c.roomDecay))*c.roomAmplitude;}}this.verb.buffer=impulse;}
  }
- sample(instrument,midi,velocity,time,duration,level,output,release){if(time<this.ctx.currentTime-.05||level<=0)return;const map=SAMPLE_MAP[instrument];if(!map)throw Error('Unknown instrument '+instrument);const part=this.bank.instruments[map.sample]?map.sample:map.fallback,c=this.config.render,sequence=this.sequence[part]||0;this.sequence[part]=sequence+1;const region=chooseRegion(this.bank.instruments[part],midi,velocity,sequence,this.lastFiles[part+':'+midi]);this.lastFiles[part+':'+midi]=region.file;
+ sample(instrument,midi,velocity,time,duration,level,output,release){if(time<this.ctx.currentTime-.05||level<=0)return;const map=SAMPLE_MAP[instrument];if(!map)throw Error('Unknown instrument '+instrument);const part=this.bank.instruments[map.sample]?map.sample:map.fallback,c=this.config.render,sequence=this.sequence[part]||0;this.sequence[part]=sequence+1;this.takeSelector??=new RecordedTakeSelector(this.settings.takeSeed??1783);const region=this.takeSelector.next(part,this.bank.instruments[part],midi,velocity);this.lastFiles[part+':'+midi]=region.file;
   const bass=map.family==='bass'||part==='bass',keys=map.family==='keys'||part==='piano',ctx=this.ctx,source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=this.bank.buffers.get(region.file);if(!source.buffer)throw Error('Undecoded sample '+region.file);source.playbackRate.value=region.unpitched?1:2**((midi-region.root+(region.tune||0)/100)/12)*(keys||bass?(this.settings.tuning||440)/440:1);
-  const measured=calibration.instruments[part]?.[region.velocity];const normalization=measured?.gain??1;level*=Math.min(c.sampleGainCap,normalization)*(region.gain??1)*(clamp(velocity,1,127)/100)**c.velocityExponent;
+  const measured=calibration.instruments[part]?.[region.velocity];const normalization=region.calibrated?1:measured?.gain??1;level*=Math.min(c.sampleGainCap,normalization)*(region.gain??1)*(clamp(velocity,1,127)/100)**c.velocityExponent;
   const start=Math.max(time,ctx.currentTime),natural=source.buffer.duration/source.playbackRate.value,extend=keys&&!region.naturalDecay&&duration>Math.min(natural,(c.sustainLoopStart+c.sustainLoopWindow)/source.playbackRate.value),hold=extend?duration:Math.min(duration,natural),end=Math.max(.008,extend?hold+release:Math.min(hold+release,natural));if(extend){const buffer=source.buffer;let tail=this.sustainTails.get(buffer);if(!tail){const begin=Math.min(buffer.duration*.5,c.sustainLoopStart),finish=Math.min(buffer.duration-.02,begin+c.sustainLoopWindow),fade=Math.min(c.sustainCrossfade,(finish-begin)/4),n=Math.floor(finish*buffer.sampleRate),size=Math.max(1,Math.floor(fade*buffer.sampleRate)),first=Math.floor(begin*buffer.sampleRate);if(n>first+size*2){const copy=ctx.createBuffer(buffer.numberOfChannels,n,buffer.sampleRate);for(let channel=0;channel<copy.numberOfChannels;channel++){const d=copy.getChannelData(channel),raw=buffer.getChannelData(channel);d.set(raw.subarray(0,n));for(let i=0;i<size;i++){const w=(i+1)/size;d[n-size+i]=raw[n-size+i]*(1-w)+raw[first+i]*w;}}tail={buffer:copy,start:(first+size)/buffer.sampleRate,end:n/buffer.sampleRate};this.sustainTails.set(buffer,tail);}}if(tail){source.buffer=tail.buffer;source.loop=true;source.loopStart=tail.start;source.loopEnd=tail.end;}}
   gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(level,start+.001);if(extend&&source.loop)gain.gain.exponentialRampToValueAtTime(Math.max(.00001,level*Math.exp(-c.sustainDecay*hold)),start+Math.max(.002,hold));else gain.gain.setValueAtTime(level,start+Math.max(.002,hold));gain.gain.linearRampToValueAtTime(0,start+end);
   const group=bass?'bass':keys?(output===this.filters.harmony?'harmony:':'piano:')+midi:map.choke; if(group){const previous=this.groups.get(group);if(previous){const fade=bass?Math.max(this.ctx.currentTime,start-c.bassRelease):start;previous.gain.gain.cancelScheduledValues(fade);previous.gain.gain.setTargetAtTime(0,fade,bass?c.bassRelease/3:keys?c.pianoRetriggerRelease:c.hatChokeSeconds);try{previous.source.stop(bass?start:start+(keys?c.pianoRetriggerRelease:c.hatChokeSeconds)*3);}catch{}}this.groups.set(group,{source,gain});}
@@ -84,24 +94,31 @@ export class StudioTrio {
  tone(midi,time,duration,part='chords',level=1,velocity=70,release,articulation){
   if(this.settings.rhythmSectionOnly===true&&['chords','harmony'].includes(part))return;
   const bass=part==='bass',c=this.config.render,sound=bassSound(articulation?.bassSound??this.settings.bassTone),keys=pianoSound(this.settings.pianoSound);
-  if(bass&&articulation?.ghost){if(sound.ghost){this.sample(sound.ghost,midi,velocity,time,.065,level*c.bassLevel*(this.settings.bassGhostLevel??.75)/.75,this.filters.bass,.012);return;}this.bassDeadNote(time,level,velocity);return;}
+  if(bass&&articulation?.ghost){if(sound.ghost){this.sample(sound.ghost,midi,velocity,time,.065,level*c.bassLevel*(this.settings.bassGhostLevel??.75)/.75,this.filters.bass,.012);return;}this.bassDeadNote(midi,time,level,velocity);return;}
   if(bass){duration*=sound.length??1;level*=sound.gain;}
   const instrument=bass?(duration<.24&&sound.short?sound.short:sound.sample||'bass'):keys.sample;
   this.sample(instrument,midi,velocity,time,duration,level*(bass?c.bassLevel:c.pianoLevel),this.filters[part],bass?sound.release:release??c.pianoRelease);
   const tail=bass?sound.releaseSample:keys.releaseSample;
   if(tail)this.sample(tail,midi,Math.min(80,velocity),time+duration,.065,level*(bass?c.bassLevel*.12:c.pianoLevel*.25),this.filters[part],.02);
  }
- // A damped string pluck is broadband percussion, not a quieter pitched bass sample.
- bassDeadNote(time,level,velocity){const ctx=this.ctx;if(time<ctx.currentTime-.05||level<=0||this.settings.bass===0)return;const c=this.config.expression,start=Math.max(time,ctx.currentTime),end=start+c.ghostPluckSeconds,source=ctx.createBufferSource(),gain=ctx.createGain(),high=ctx.createBiquadFilter(),low=ctx.createBiquadFilter(),buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*c.ghostPluckSeconds),ctx.sampleRate),data=buffer.getChannelData(0),sequence=this.sequence.deadBass||0,r=rngFor(1783,'dead-bass',sequence);this.sequence.deadBass=sequence+1;
- for(let i=0;i<data.length;i++)data[i]=r()*2-1;source.buffer=buffer;high.type='highpass';high.frequency.value=c.ghostPluckHighpassHz;low.type='lowpass';low.frequency.value=c.ghostPluckLowpassHz;
+ // Reuse real upright attacks and their alternate takes, with a separate
+ // selector cycle so ghost notes never consume the next pitched note's take.
+ bassDeadNote(midi,time,level,velocity){const ctx=this.ctx;if(time<ctx.currentTime-.05||level<=0||this.settings.bass===0||(this.settings.bassGhostLevel??.75)===0)return;const c=this.config.expression,start=Math.max(time,ctx.currentTime),end=start+c.ghostPluckSeconds,source=ctx.createBufferSource(),gain=ctx.createGain();
+ const region=this.takeSelector.next('upright-ghost',this.bank.instruments.bass,midi,38),recording=this.bank.buffers.get(region.file);
+ if(!recording)throw Error('Undecoded upright recording '+region.file);
+ const key=[c.ghostPluckSeconds,c.ghostPluckAttack,c.ghostPluckDecay,c.ghostPluckHighpassHz,c.ghostPluckLowpassHz].join();
+ if(this.uprightGhostKey!==key){this.uprightGhostKey=key;this.uprightGhosts=new WeakMap();}let buffer=this.uprightGhosts.get(recording);
+ if(!buffer){buffer=uprightGhostBuffer(ctx,recording,region.root,c);this.uprightGhosts.set(recording,buffer);}source.buffer=buffer;
  const amplitude=level*c.ghostPluckGain*(this.settings.bassGhostLevel??.75)/.75*this.config.render.bassLevel*(clamp(velocity,1,127)/100)**this.config.render.velocityExponent;
- gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(amplitude,start+c.ghostPluckAttack);gain.gain.setTargetAtTime(0,start+c.ghostPluckAttack,c.ghostPluckDecay);gain.gain.setValueAtTime(0,end);
+ // The buffer already has its damping envelope; applying it twice would turn
+ // the wooden/string attack into a tiny click.
+ gain.gain.setValueAtTime(amplitude,start);gain.gain.setValueAtTime(amplitude,end-.008);gain.gain.linearRampToValueAtTime(0,end);
  const prior=this.groups.get('bass');if(prior){prior.gain.gain.cancelScheduledValues(start);prior.gain.gain.setTargetAtTime(0,start,c.ghostRelease/3);try{prior.source.stop(start+c.ghostRelease);}catch{}}this.groups.set('bass',{source,gain});
- source.connect(high);high.connect(low);low.connect(gain);gain.connect(this.parts.bass);this.voices.add(source);source.onended=()=>{this.voices.delete(source);source.disconnect();high.disconnect();low.disconnect();gain.disconnect();};source.start(start);source.stop(end);
+ source.connect(gain);gain.connect(this.filters.bass);this.voices.add(source);source.onended=()=>{this.voices.delete(source);source.disconnect();gain.disconnect();};source.start(start);source.stop(end);
  }
- drum(kind,time,level=1,velocity=75){if(kind==='click'||kind==='keynote'){if(kind==='click'){this.sample('rim',0,velocity,time,.08,level,this.master,.01);return;}const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.frequency.value=this.settings.keynoteFrequency||440;g.gain.setValueAtTime(.08*level,time);g.gain.exponentialRampToValueAtTime(.0001,time+.1);o.connect(g);g.connect(this.master);this.voices.add(o);o.onended=()=>{this.voices.delete(o);o.disconnect();g.disconnect();};o.start(time);o.stop(time+.12);return;}
-  const c=this.config.render;this.sample(kind,0,velocity,time,kind.startsWith('ride')||kind==='openHat'?c.cymbalSeconds:c.drumSeconds,level*c.drumLevel,this.filters.drums,.02);
+ drum(kind,time,level=1,velocity=75,event={}){if(kind==='click'||kind==='keynote'){if(kind==='click'){this.sample('rim',0,velocity,time,.08,level,this.master,.01);return;}const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.frequency.value=this.settings.keynoteFrequency||440;g.gain.setValueAtTime(.08*level,time);g.gain.exponentialRampToValueAtTime(.0001,time+.1);o.connect(g);g.connect(this.master);this.voices.add(o);o.onended=()=>{this.voices.delete(o);o.disconnect();g.disconnect();};o.start(time);o.stop(time+.12);return;}
+  const c=this.config.render,kit=this.settings.drumKit||'virtuosity',extra=DRUM_EXTRAS[kit]?.[event.articulation],part=extra&&this.bank?.instruments?.[extra]?.length?extra:drumSound(kit).samples[kind]||kind,cymbal=part===extra&&event.articulation==='crash'||kind.startsWith('ride')||kind==='openHat';this.sample(part,0,velocity,time,cymbal?c.cymbalSeconds:c.drumSeconds,level*c.drumLevel,this.filters.drums,.02);
  }
- silence(){for(const v of this.voices)try{v.stop();}catch{}this.voices.clear();this.groups.clear();this.sequence={};this.lastFiles={};}
- disconnect(){this.silence();for(const n of [...Object.values(this.parts),...Object.values(this.pans),...Object.values(this.filters),this.verb,this.wet,this.master,this.compressor,this.limiter,this.matchGain])n.disconnect();}
+ silence(){for(const v of this.voices)try{v.stop();}catch{}this.voices.clear();this.groups.clear();this.sequence={};this.lastFiles={};this.takeSelector?.reset();}
+ disconnect(){this.silence();this.pianoEffects.disconnect();for(const n of [...Object.values(this.parts),...Object.values(this.pans),...Object.values(this.filters),...Object.values(this.toneFilters).flatMap(eq=>[eq.low,eq.high]),this.verb,this.wet,this.master,this.compressor,this.limiter,this.matchGain])n.disconnect();}
 }

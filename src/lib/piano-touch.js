@@ -5,7 +5,7 @@ export function pianoTouch(notes,item,context){
  const leftCount=split?t.leftVoices:0,rhythmSplit=split&&rng()<t.splitChance,shared={role:'comp',instrument:'piano',at:item.at,length,intent:anticipation?'anticipation':hold?'hold':length<=t.stabBeats?'stab':'comp',gesture,shape:split?'left-shell-right-answer':answer?'right-hand-answer':'statement',attackId,harmony:span.symbol,guidePcs:guides,voicingKind:kind,release:hold?t.holdRelease:length<=t.stabBeats?t.shortRelease:t.mediumRelease};
  for(let i=0;i<notes.length;i++){
   const upper=i>=leftCount,top=i===notes.length-1,stagger=split&&upper?t.handDelayMs:0,noteLength=answer&&!top?Math.min(length,t.answerInnerLength):length;
-  const offset=rhythmSplit&&upper?t.splitDelayBeats:0;events.push({...shared,midi:notes[i],at:item.at+offset,length:Math.max(t.minimumLengthBeats,noteLength-offset),attackId:attackId+(offset?':right':''),velocity:velocity+(top?c.piano.topAccent:split&&!upper?-t.leftSoftening:-t.innerSoftening)+(offset?t.splitVelocityOffset:0)+(rng()*2-1)*t.voiceSpread,rollOffsetMs:stagger+roll*i/Math.max(1,notes.length-1)});
+  const offset=rhythmSplit&&upper?t.splitDelayBeats:0;events.push({...shared,pianoVoice:top?'top':split&&!upper?'left':'inner',midi:notes[i],at:item.at+offset,length:Math.max(t.minimumLengthBeats,noteLength-offset),attackId:attackId+(offset?':right':''),velocity:velocity+(top?c.piano.topAccent:split&&!upper?-t.leftSoftening:-t.innerSoftening)+(offset?t.splitVelocityOffset:0)+(rng()*2-1)*t.voiceSpread,rollOffsetMs:stagger+roll*i/Math.max(1,notes.length-1)});
  }
  return events;
 }

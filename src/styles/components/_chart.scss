@@ -1,7 +1,7 @@
 @use '../abstracts/variables' as v;
 @use '../abstracts/mixins' as m;
 .chart-scroll { flex: 1; overflow: auto; padding: 0 32px 32px; position: relative; @include m.scrollbar; }
-.chart-sheet { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-sizing: border-box; width: 210mm; min-width: 210mm; min-height: 297mm; margin-inline: auto; padding: 14mm 12mm 10mm; box-shadow: 0 12px 55px #00000012; }
+.chart-sheet { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--sheet-radius,24px); box-sizing: border-box; width: 210mm; min-width: 210mm; min-height: 297mm; margin-inline: auto; padding: 14mm 12mm 10mm; box-shadow: 0 12px 55px #00000012; }
 .chart-kicker { display: flex; justify-content: space-between; align-items: center; gap: 15px; color: var(--muted); font-size: 7px; letter-spacing: .14em; span:last-child { font-family: v.$serif; font-style: italic; font-size: 12px; letter-spacing: 0; } }
 .chart-title h1 { font-family: v.$serif; font-size: 38px; letter-spacing: -.055em; line-height: 1.14; font-weight: 400; text-align: center; padding: 30px 0 13px; color: var(--chord); }
 .chart-subtitle { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-family: v.$serif; font-size: 10px; font-style: italic; span:last-child { font-family: v.$sans; font-size: 8px; font-style: normal; } span span { margin: 0 5px; } }
@@ -12,10 +12,7 @@
 .section-marker { position: absolute; top: -28px; left: -1px; color: var(--section); border: 1px solid var(--section); padding: 2px 5px; min-width: 18px; height: 20px; line-height: 14px; border-radius: 2px; font-family: v.$sans; font-weight: 550; font-size: 11px; z-index: 1; }
 .section-marker+.measure-number { left: 26px; }
 .measure-chords { display: flex; align-items: center; gap: 5px; width: 100%; position: relative; }
-.chord-cell { position: relative; min-width: 0; white-space: nowrap; display: flex; align-items: center; .chord { display: inline-flex; align-items: baseline; letter-spacing: normal; font-size: var(--chord-size); color: var(--chord); line-height: 1.1; >sup { font-size: .48em; align-self: flex-start; line-height: 1.2; padding: 1px 0 0 1px; letter-spacing: normal; } .slash-bass { font-size: .65em; align-self: flex-end; margin-left: 1px; } } &.small .chord { font-size: calc(var(--chord-size)*.8); } .chord.alternate { position: absolute; bottom: 100%; left: 0; font-size: calc(var(--chord-size)*.55); opacity: .9; } }
-.font-serif .chord { font-family: v.$serif; }
-.font-sans .chord { font-family: v.$sans; font-weight: 500; }
-.font-hand .chord { font-family: 'Bradley Hand','Segoe Print','Comic Sans MS',cursive; }
+// Chord glyph and suffix layout is defined once below.
 .repeat-symbol { font-family: v.$serif; font-size: calc(var(--chord-size)*.8); color: var(--chord); }
 .time-signature { font-family: v.$serif; font-size: 12px; line-height: 1.05; position: absolute; left: -15px; top: 25px; color: var(--muted); }
 .ending { position: absolute; top: -7px; left: 0; right: 0; border-top: 1px solid var(--muted); font-size: 9px; font-family: v.$serif; padding: 2px; text-align: left; }
@@ -30,7 +27,7 @@
 .grid-minimal .measure::after { color:var(--muted); }
 .playback-highlight { position:absolute; left:0; top:0; pointer-events:none; border:2px solid var(--highlight); border-radius:3px; background:color-mix(in srgb,var(--highlight) 9%,transparent); opacity:0; z-index:2; will-change:transform; >span { position:absolute; top:7px; bottom:7px; left:var(--chord-left,0); border-left:3px solid var(--highlight); } }
 .loop-selection { margin: 15px auto 0; display:flex; align-items:center; justify-content:center; gap:10px; font-size:11px; color:var(--accent); button { text-decoration:underline; } }
-.chord-cell .chord .slash-bass { position: absolute; top: 80%; right: 1px; font-size: .6em; }
+
 .diagrams { @include m.panel; margin-top:20px; padding:20px; h3 { font-family:v.$serif; font-weight:400; font-size:20px; } select { font-size:11px; } }
 .diagram-options { display:flex; align-items:center; gap:15px; margin:20px 0; font-size:11px; label { display:flex; gap:7px; align-items:center; } }
 .piano-diagram,.fret-diagram { width:100%; max-height:130px; }
@@ -48,12 +45,6 @@
 .paper-frame { position: relative; width: 100%; }
 .paper-canvas { width: 210mm; transform-origin: top left; }
 .paper-canvas .chart-sheet { margin: 0; }
-.measure-chords { gap: 18px; transform-origin: left center; }
-.chord-cell { flex-basis: 0; min-width: max-content; padding-right: 3px; }
-.chord-cell .chord { letter-spacing: normal; white-space: nowrap; }
-.chord-root { display: inline-flex; align-items: baseline; }
-.chord-root .root-accidental { font-size: .82em; margin-left: -.08em; letter-spacing: -.08em; }
-.chord-cell .chord > sup { padding-left: 2px; letter-spacing: normal; }
 @media print {
   .paper-viewport, .paper-frame { width: 100% !important; height: auto !important; }
   .paper-canvas { width: 100% !important; transform: none !important; }
@@ -74,7 +65,7 @@
 }
 
 // Compact practice score: metadata above, musical systems fill the paper.
-.paper-canvas .chart-sheet { padding: 18px 20px 24px; border-radius: 0; display: flex; flex-direction: column; }
+.paper-canvas .chart-sheet { padding: 18px 20px 24px; border-radius: var(--sheet-radius,24px); display: flex; flex-direction: column; }
 .chart-kicker, .chart-footnote { display: none; }
 .chart-title h1 { font-family: Arial, Helvetica, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0; padding: 0 0 4px; line-height: 1.15; }
 .chart-subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-style: normal; flex-direction: row-reverse; align-items: baseline; }
@@ -83,13 +74,44 @@
 .chart-row { flex: 1; min-height: 102px; margin-top: 0; padding: 20px 0 10px; align-items: stretch; }
 .measure { height: 100%; min-height: 72px; padding: 0 8px; }
 .grid-lined .measure { border-bottom: 0; }
-.font-serif .chord, .font-sans .chord { font-family: Arial, Helvetica, sans-serif; font-weight: 400; }
-.chord-cell .chord { font-size: calc(var(--chord-size) * 1.85); line-height: 1; }
-.chord-cell.small .chord { font-size: calc(var(--chord-size) * 1.48); }
-.chord-cell .chord > sup { align-self: flex-end; font-size: .55em; line-height: 1; padding-bottom: .03em; }
-.chord-root .root-accidental { align-self: flex-start; font-size: .65em; margin-left: -.05em; transform: translateY(-.18em); }
 .section-marker { top: -22px; height: 23px; font: 700 19px/21px Arial, Helvetica, sans-serif; padding: 0 3px; border: 0; border-radius: 0; background: var(--section); color: var(--surface); }
 .measure-number { top: -12px; font-size: 7px; }
 .section-marker + .measure-number { left: 27px; }
 .time-signature { font: 700 26px/1 Arial, Helvetica, sans-serif; left: -19px; top: 5px; }
 @media print { .chart-grid { min-height: 240mm; } }
+
+@media print { .paper-canvas .chart-sheet { border-radius:0!important; } }
+
+// Plain source metadata shares the existing author column; no positioned artwork.
+.chart-subtitle > .chart-credits { display:flex; flex-direction:column; gap:3px; min-width:0; max-width:45%; text-align:right; }
+.chart-subtitle .chart-credits > .chart-author { display:block; width:100%; min-width:0; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:inherit; }
+.chart-subtitle .chart-credits > .chart-playlist { display:block; width:100%; min-width:0; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:500 13px/1.35 Arial,Helvetica,sans-serif; color:var(--muted); }
+.chart-title > .chart-subtitle { align-items:flex-start; }
+
+// Four equal bars, explicit beat positions, one chord height.
+.measure-chords { display:block; position:relative; height:calc(var(--chord-size) * 1.85); width:100%; min-width:0; }
+.chord-cell { position:absolute; top:0; height:100%; display:flex; align-items:center; min-width:0; padding-right:14px; white-space:nowrap; }
+.chart-sheet { --chart-chord-font:Arial,Helvetica,sans-serif; }
+.font-book { --chart-chord-font:Georgia,'Times New Roman',serif; }
+.chord-cell .chord {
+ display:inline-grid; grid-template-rows:1em 0; flex-shrink:0; position:relative;
+ font-family:var(--chart-chord-font); font-size:calc(var(--chord-size) * 1.85);
+ transform:scaleX(var(--chord-width-scale,1)); transform-origin:left center;
+ font-weight:400; font-style:normal; font-kerning:normal; letter-spacing:0; line-height:1; color:var(--chord); white-space:nowrap;
+}
+.chord-main { display:inline-flex; align-items:baseline; min-width:max-content; }
+.chord-root { display:inline-flex; align-items:baseline; }
+.chord-quality { display:inline-flex; align-items:baseline; gap:0; margin-left:.045em; font-size:.55em; line-height:1; }
+.chord-mark { display:inline-block; overflow:visible; flex:none; width:.8em; height:1em; vertical-align:baseline; }
+.mark-major { width:.8em; margin-right:-.02em; }
+.mark-flat { width:.5em; }
+.mark-sharp { width:.7em; }
+.mark-dim { width:.6em; }
+.root-accidental { display:inline-flex; position:relative; top:-.38em; font-size:.66em; margin-left:.01em; }
+.degree-accidental { display:inline-flex; font-size:.66em; margin-right:.035em; }
+.chord-quality .mark-flat,.chord-quality .mark-sharp { position:relative; top:-.08em; }
+.chord-cell .chord .slash-bass { display:inline-flex; align-items:baseline; justify-self:end; align-self:start; position:static; height:0; margin:0; padding-top:.06em; font-size:.5em; line-height:1; }
+.bass-only { font-size:.65em; }
+.chord-cell.small .chord { font-size:calc(var(--chord-size) * 1.85); }
+.chord-cell .chord.alternate { position:absolute; bottom:100%; left:0; font-size:calc(var(--chord-size) * 1.02); opacity:.9; }
+.repeat-symbol { transform:scaleX(var(--chord-width-scale,1)); transform-origin:left center; flex-shrink:0; font-family:var(--chart-chord-font); font-size:calc(var(--chord-size) * 1.48); }
