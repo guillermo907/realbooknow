@@ -1,0 +1,81 @@
+"""Verify actual exported HTML, not just metadata configuration."""
+from html.parser import HTMLParser
+from pathlib import Path
+import json
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'out'
+ORIGIN = 'https://jazzbook.guillermolopez-music.com'
+
+class Page(HTMLParser):
+    def __init__(self, text):
+        super().__init__(); self.lang=None; self.links=[]; self.meta=[]; self.h1=0; self.text=[]; self.scripts=[]; self.script=None; self.feed(text)
+    def handle_starttag(self, tag, attrs):
+        attrs=dict(attrs)
+        if tag=='html': self.lang=attrs.get('lang')
+        if tag=='link': self.links.append(attrs)
+        if tag=='meta': self.meta.append(attrs)
+        if tag=='h1': self.h1+=1
+        if tag=='script': self.script={'type':attrs.get('type'), 'text':''}
+    def handle_endtag(self, tag):
+        if tag=='script' and self.script is not None: self.scripts.append(self.script); self.script=None
+    def handle_data(self, data):
+        if self.script is not None: self.script['text']+=data
+        else: self.text.append(data)
+
+class SEOExportTests(unittest.TestCase):
+    def test_public_pages_have_real_localized_content_and_metadata(self):
+        for locale in ['en','es','fr','de']:
+            for about in [False, True]:
+                stem=('' if locale=='en' else locale+'/')+('about/' if about else '')
+                p=Page((OUT / stem / 'index.html').read_text())
+                self.assertEqual(p.lang,locale); self.assertEqual(p.h1,1)
+                self.assertGreater(len(' '.join(p.text)),500)
+                self.assertEqual([x['href'] for x in p.links if x.get('rel')=='canonical'],[ORIGIN+'/'+stem])
+                alternate={x['hreflang']:x['href'] for x in p.links if x.get('rel')=='alternate'}
+                self.assertEqual(set(alternate),{'en','es','fr','de','x-default'})
+                self.assertEqual(alternate[locale],ORIGIN+'/'+stem)
+                self.assertTrue(any(x.get('name')=='description' and len(x.get('content',''))>60 for x in p.meta))
+                self.assertFalse(any('noindex' in x.get('content','') for x in p.meta if x.get('name')=='robots'))
+                schemas=[json.loads(x['text']) for x in p.scripts if x['type']=='application/ld+json']
+                self.assertTrue(any(x.get('@type')=='WebSite' and x['inLanguage']==locale for x in schemas))
+                if about: self.assertTrue(any(x.get('@type')=='AboutPage' for x in schemas))
+                self.assertFalse(any('aggregateRating' in x or 'offers' in x for x in schemas))
+        for suffix in ['','about/']:
+            p=Page((OUT / 'en' / suffix / 'index.html').read_text())
+            self.assertEqual([x['href'] for x in p.links if x.get('rel')=='canonical'],[ORIGIN+'/'+suffix])
+
+    def test_sitemap_lists_only_stable_public_canonicals_and_translations(self):
+        root=ET.parse(OUT/'sitemap.xml').getroot()
+        ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
+        slugs=json.loads((OUT/'data/song-slugs.json').read_text())
+        seed=json.loads((OUT/'data/global-songs.json').read_text())['songs']
+        hidden=json.loads((OUT/'data/site.json').read_text()).get('hiddenCharts',[])
+        songs={ORIGIN+'/songs/'+slugs[s['id']] for s in seed if s['id'] not in hidden}
+        urls=root.findall('s:url',ns); self.assertEqual(len(urls),12+len(songs))
+        locations={u.find('s:loc',ns).text for u in urls}; self.assertEqual(len(locations),len(urls))
+        self.assertEqual(songs,{url for url in locations if '/songs/' in url})
+        for u in urls:
+            self.assertIsNone(u.find('s:lastmod',ns))
+            loc=u.find('s:loc',ns).text; self.assertNotIn('?',loc); self.assertNotIn('/api/',loc)
+            links=u.findall('x:link',ns); self.assertEqual(len(links),0 if loc in songs else 5)
+            self.assertTrue(all(x.attrib['href'] in locations for x in links))
+        robots=(OUT/'robots.txt').read_text(); self.assertIn('Allow: /',robots); self.assertIn(ORIGIN+'/sitemap.xml',robots); self.assertNotIn('Disallow: /_next',robots)
+
+    def test_error_page_is_distinct_and_noindex(self):
+        p=Page((OUT/'404.html').read_text());self.assertTrue(any('noindex' in x.get('content','') for x in p.meta if x.get('name')=='robots'))
+        self.assertIn('Page not found',' '.join(p.text));self.assertFalse(any(x.get('rel')=='canonical' for x in p.links))
+
+    def test_legal_pages_are_static_and_do_not_claim_complete_privacy_compliance(self):
+        for locale in ['en','es','fr','de']:
+            stem=('' if locale=='en' else locale+'/')+'legal/'
+            p=Page((OUT/stem/'index.html').read_text())
+            self.assertEqual(p.lang,locale);self.assertEqual(p.h1,1)
+            text=' '.join(p.text)
+            self.assertIn('Guillermo López',text);self.assertIn('guillermolopezdev@gmail.com',text)
+            self.assertIn('PolyForm Noncommercial',text)
+            self.assertEqual([x['href'] for x in p.links if x.get('rel')=='canonical'],[ORIGIN+'/'+stem])
+
+if __name__=='__main__': unittest.main()

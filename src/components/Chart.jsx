@@ -1,37 +1,117 @@
+import {harmonyAnnotationLayout} from '../lib/harmony-settings.js';
+import {foldablePaperScale} from '../lib/foldable-viewport.js';
 import {useI18n} from '../store/LanguageProvider.jsx';
 import ChordSymbol from './ChordSymbol.jsx';
-import {fitChordWidth} from '../lib/chart-notation.js';
+import {fitChordWidth,fittedPaperScale,needsBottomInsightsFlow} from '../lib/chart-notation.js';
 import {measureTiming} from '../lib/measure-timing.js';
 import ChartCredits from './ChartCredits.jsx';
-import React,{memo,useMemo,useRef,useEffect,useState,useSyncExternalStore,useLayoutEffect} from 'react';
+import React,{lazy,Suspense,useCallback,memo,useMemo,useRef,useEffect,useState,useSyncExternalStore,useLayoutEffect} from 'react';
 import {parseChart} from '../lib/parser.js';
 import {parseChord,intervals,diagramVoicings,transposeChord,voiceChord} from '../lib/chords.js';
 import Icon from './Icon.jsx';
+const HarmonyInsights=lazy(()=>import('./HarmonyInsights.jsx'));
 export const Chord=ChordSymbol;
-function ChartRow({children,settings,offset,keyName,contentKey}){const {tr}=useI18n();
- const ref=useRef();
+// One observer per chart. Measure the complete grid before changing any
+// scale so a row cannot force layout again for every subsequent row.
+function useChordFit(ref,parsed,settings,offset,keyName){
  useLayoutEffect(()=>{
-  const row=ref.current;let live=true;
+  const grid=ref.current;
+  if(!grid)return;
+  let live=true;
   const fit=()=>{
-   if(!live||!row.clientWidth)return;
-   for(const cell of row.querySelectorAll('.chord-cell')){
+   if(!live||!grid.clientWidth)return;
+   const widths=[...grid.querySelectorAll('.chord-cell')].map(cell=>{
     const natural=Math.max(0,...[...cell.querySelectorAll(':scope > .chord, :scope > .repeat-symbol')].map(symbol=>symbol.offsetWidth));
-    cell.style.setProperty('--chord-width-scale',String(fitChordWidth(cell.clientWidth,natural)));
+    return [cell,String(fitChordWidth(cell.clientWidth,natural))];
+   });
+   for(const [cell,scale] of widths){
+    if(cell.style.getPropertyValue('--chord-width-scale')!==scale)cell.style.setProperty('--chord-width-scale',scale);
    }
   };
-  const observer=new ResizeObserver(fit);observer.observe(row);fit();document.fonts?.ready.then(fit);
+  const observer=new ResizeObserver(fit);
+  observer.observe(grid);
+  fit();
+  if(document.fonts?.status==='loading')document.fonts.ready.then(fit);
   return()=>{live=false;observer.disconnect();};
- },[contentKey,settings.fontSize,settings.font,settings.notation,settings.spelling,settings.minorSymbol,offset,keyName]);
- return <div ref={ref} role="row" className="chart-row">{children}</div>;
+ },[ref,parsed,settings.fontSize,settings.font,settings.notation,settings.spelling,settings.minorSymbol,settings.grid,offset,keyName]);
 }
 const Measure=memo(function Measure({measure,index,settings,keyName,offset,selected,onSelect,meter}){const {tr}=useI18n();return <button role="gridcell" className={'measure '+(selected?'measure-selected ':'')+(measure.left==='{'?'repeat-start ':'')+(measure.right==='}'?'repeat-end ':'')+(measure.right==='Z'?'final-bar ':'')+(measure.right===']'?'double-bar ':'')} data-measure={index} tabIndex={0} aria-label={tr("Measure {0}{1}, {2}{3}",{0:index,1:1,2:measure.section?measure.section+', ':'',3:measure.events.map(e=>e.symbol||e.type).join(', ')})} onClick={e=>onSelect(index,e)} onKeyDown={e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();e.stopPropagation();const next=index+({ArrowRight:1,ArrowLeft:-1,ArrowDown:4,ArrowUp:-4}[e.key]);document.querySelector('[data-measure="'+next+'"]')?.focus();}}}>
  {measure.section&&settings.showSections&&<span className="section-marker">{measure.section}</span>}{settings.showNumbers&&<span className="measure-number">{index+1}</span>}{measure.ending!=null&&<span className="ending">{measure.ending||''}.</span>}{measure.meter&&<span className="time-signature">{measure.meter[0]}<br/>{measure.meter[1]}</span>}{measure.segno&&<span className="navigation-sign">𝄋</span>}{measure.coda&&<span className="navigation-sign">𝄌</span>}
  <span className="measure-chords">{measureTiming(measure,meter).map((e,j)=><span className={'chord-cell '+(e.small?'small':'')} key={j} data-cell={j} style={{left:(e.startFraction*100)+'%',width:(e.durationFraction*100)+'%'}}>{e.alternate&&<Chord symbol={e.alternate} alternate settings={settings} keyName={keyName} offset={offset}/>}{e.type==='chord'?<Chord symbol={e.symbol} settings={settings} keyName={keyName} offset={offset}/>:<span className="repeat-symbol">{{repeat1:'%',repeat2:'𝄎',nc:'N.C.',hold:'⁄'}[e.type]}</span>}</span>)}</span>{measure.fermata&&<span className="fermata">𝄐</span>}{measure.comments.length>0&&<span className="staff-text">{measure.comments.map(c=>c.text).join(' · ')}</span>}
  </button>;});
-function PlaybackOverlay({engine,container,follow,marker,onPosition}){const {tr}=useI18n();const pos=useSyncExternalStore(engine.subscribe,engine.getSnapshot);const ref=useRef();useEffect(()=>{const el=container.current?.querySelector('[data-measure="'+pos.measure+'"]');const overlay=ref.current;if(!el||pos.state==='stopped'||pos.state==='completed'){if(overlay)overlay.style.opacity=0;return;}const cell=el.querySelector('[data-cell="'+pos.chord+'"]');if(overlay){overlay.style.opacity=marker?'1':'0';overlay.style.transform='translate('+el.offsetLeft+'px,'+el.offsetTop+'px)';overlay.style.width=el.offsetWidth+'px';overlay.style.height=el.offsetHeight+'px';overlay.style.setProperty('--chord-left',((cell?.offsetLeft||0)/el.offsetWidth*100)+'%');}if(follow!=='off'&&pos.beat===0&&!window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').matches){const root=container.current.closest('.chart-scroll'),r=el.getBoundingClientRect(),view=root?.getBoundingClientRect();if(view&&(r.bottom>view.bottom-32||r.top<view.top+40))el.scrollIntoView({block:follow==='page'?'start':'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}onPosition?.(pos);},[pos,follow,marker]);return <div ref={ref} className="playback-highlight" aria-hidden="true"><span/></div>;}
-function Paper({children}){const {tr}=useI18n();const viewport=useRef(),paper=useRef();const [size,setSize]=useState({scale:1,width:794,height:1123});useLayoutEffect(()=>{const host=viewport.current,el=paper.current;let live=true;const update=()=>{if(!live)return;const width=el.offsetWidth,height=el.offsetHeight;const box=getComputedStyle(host),availableWidth=host.clientWidth-(parseFloat(box.paddingLeft)||0)-(parseFloat(box.paddingRight)||0),availableHeight=(window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').matches?Math.max(1,window.innerHeight-(document.querySelector('.song-search-bar')?.offsetHeight||0)):host.clientHeight)-(parseFloat(box.paddingTop)||0)-(parseFloat(box.paddingBottom)||0);const scale=Math.min(availableWidth/Math.max(width,1),availableHeight/Math.max(height,1));if(scale<=0)return;setSize(prev=>Math.abs(prev.scale-scale)<.001&&prev.height===height&&prev.width===width?prev:{scale,width,height});};const observer=new ResizeObserver(update);observer.observe(host);observer.observe(el);window.addEventListener('resize',update);update();document.fonts?.ready.then(update);return()=>{live=false;window.removeEventListener('resize',update);observer.disconnect();};},[]);return <div className="paper-viewport" ref={viewport}><div className="paper-frame" style={{width:size.width*size.scale,height:size.height*size.scale}}><div ref={paper} className="paper-canvas" style={{transform:`scale(${size.scale})`}}>{children}</div></div></div>;}
-export default memo(function Chart({song,playlistNames=[],showPlaylistInfo=true,settings,transpose,range,setRange,setStart,engine,diagram}){const {tr}=useI18n();const parsed=useMemo(()=>{const result=parseChart(song.chart);let meter=song.meter||[4,4];return {...result,measures:result.measures.map(m=>{if(m.meter)meter=m.meter;return {...m,effectiveMeter:meter};})};},[song.chart,song.meter]);const ref=useRef();const [practiceShift,setPracticeShift]=useState(0);useEffect(()=>{setPracticeShift(0);if(!engine)return;return engine.subscribe(()=>{const p=engine.getSnapshot();setPracticeShift(p.state==='playing'?p.transpose-transpose:0);});},[engine,transpose]);const offset=transpose+practiceShift+Number(settings.instrument||0);const sections=parsed.measures.filter(m=>m.section).map(m=>m.section);function select(i,e){if(e.shiftKey)setRange(r=>[Math.min(r?.[0]??i,i),Math.max(r?.[0]??i,i)]);else if(e.altKey)setRange([i,i]);else{setStart(i);setRange(null);}if(e.detail===2&&engine){engine.play({...song,transpose},settings,{start:i}).catch(console.error);}}
- return <div className="chart-scroll"><Paper><article className={'chart-sheet grid-'+settings.grid+' font-'+settings.font} style={{'--sheet-radius':(settings.sheetRadius??24)+'px','--chord-size':settings.fontSize+'px','--chart-leading':settings.lineHeight}} aria-label={tr("Chord chart")}><header className="chart-title"><div className="chart-kicker"><span>{song.composer==='Jazzbook Lab'?tr("JAZZBOOK ORIGINAL"):tr("YOUR CHART")}{tr(" No. ")}{song.id.slice(0,3).toUpperCase()}</span><span>{tr(song.style)}</span></div><h1>{song.title}</h1><div className="chart-subtitle"><ChartCredits song={song} playlists={playlistNames} showPlaylist={showPlaylistInfo}/><span>{settings.instrument!==0?tr("Transposed instrument part"):tr("Concert pitch")} <span>·</span> {parsed.measures.length}{tr(" bars ")}<span>·</span> {sections.join(' / ')||tr("Through composed")}</span></div></header><div className="chart-grid" ref={ref} role="grid" aria-label={tr("{0} changes",{0:song.title})}>{Array.from({length:Math.ceil(parsed.measures.length/4)},(_,r)=><ChartRow key={r} contentKey={song.chart+':'+(song.meter||[4,4]).join('/')} settings={settings} offset={offset} keyName={song.key}>{parsed.measures.slice(r*4,r*4+4).map((m,j)=><Measure key={m.id} meter={m.effectiveMeter} measure={m} index={r*4+j} settings={settings} keyName={song.key} offset={offset} selected={!!range&&r*4+j>=range[0]&&r*4+j<=range[1]} onSelect={select}/>)}</ChartRow>)}{engine&&<PlaybackOverlay engine={engine} container={ref} follow={settings.follow} marker={settings.marker}/>}</div>{parsed.warnings.length>0&&<p className="warning">{parsed.warnings.map(w=>tr(w)).join('; ')}</p>}<footer className="chart-footnote"><span>{tr("MAKE SPACE. LISTEN. PLAY.")}</span><span>{tr("Jazzbook ")}<span className="tiny-mark">∨</span></span></footer></article></Paper>{range&&<div className="loop-selection"><Icon name="repeat" size={17}/>{tr(" Loop bars ")}{range[0]+1}–{range[1]+1}<button onClick={()=>setRange(null)}>{tr("Clear")}</button></div>}{diagram&&<Diagrams song={song} settings={settings} transpose={transpose} engine={engine}/>}<div className="chart-hint"><span className="status-dot"/>{tr(" Your space to find something new. ")}<span>{tr("Shift + click to loop a passage")}</span></div></div>;
+function PlaybackOverlay({engine,container,follow,marker,onPosition}){const {tr}=useI18n();const pos=useSyncExternalStore(engine.subscribe,engine.getMarker||engine.getSnapshot);const ref=useRef();useEffect(()=>{const el=container.current?.querySelector('[data-measure="'+pos.measure+'"]');const overlay=ref.current;if(!el||pos.state==='stopped'||pos.state==='completed'){if(overlay)overlay.style.opacity=0;return;}const cell=el.querySelector('[data-cell="'+pos.chord+'"]');if(overlay){
+ const left=el.offsetLeft,top=el.offsetTop,width=el.offsetWidth,height=el.offsetHeight,chordLeft=cell?.offsetLeft||0;
+ overlay.style.opacity=marker?'1':'0';
+ overlay.style.transform='translate('+left+'px,'+top+'px)';
+ overlay.style.width=width+'px';overlay.style.height=height+'px';
+ overlay.style.setProperty('--chord-left',(chordLeft/(width||1)*100)+'%');
+ }if(follow!=='off'&&pos.beat===0&&(document.documentElement.dataset.foldLayout==='book'||document.documentElement.dataset.foldLayout==='tabletop'||!window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').matches)){const root=container.current.closest('[data-insights-bottom]')?.closest('.main')||container.current.closest('.chart-scroll'),r=el.getBoundingClientRect(),view=root?.getBoundingClientRect();if(view&&(r.bottom>view.bottom-32||r.top<view.top+40))el.scrollIntoView({block:follow==='page'?'start':'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}onPosition?.(pos);},[pos,follow,marker]);return <div ref={ref} className="playback-highlight" aria-hidden="true"><span/></div>;}
+function Paper({children,scrollDown=false}){
+ const {tr}=useI18n(),viewport=useRef(),paper=useRef();
+ const [size,setSize]=useState({scale:1,width:794,height:1123});
+ useLayoutEffect(()=>{
+  const host=viewport.current,el=paper.current,workspace=host.closest('.score-workspace');
+  let live=true,observedTransport=null,observedRail=null;
+  const update=()=>{
+   if(!live)return;
+   const width=el.offsetWidth,height=el.offsetHeight,box=getComputedStyle(host);
+   const segmented=['book','tabletop','single'].includes(document.documentElement.dataset.foldLayout);
+   const compact=!segmented&&window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').matches;
+   const availableWidth=host.clientWidth-(parseFloat(box.paddingLeft)||0)-(parseFloat(box.paddingRight)||0);
+   const main=workspace?.closest('.main'),notice=workspace?.querySelector('.insight-allowance-status');
+   const rail=workspace?.querySelector('.harmony-progression-rail'),transport=workspace?.querySelector('.transport');
+   const tabletLandscape=window.matchMedia('(orientation: landscape) and (any-pointer: coarse) and (min-width: 761px) and (max-width: 1440px) and (min-height: 501px)').matches;
+   const continuousBottom=scrollDown&&!compact&&!segmented&&(tabletLandscape||needsBottomInsightsFlow(main?.clientHeight||0,height,(rail?.offsetHeight||0)+(transport?.offsetHeight||0)+(notice?.offsetHeight||0)+64));
+   if(workspace){if(continuousBottom)workspace.dataset.insightsTight='true';else delete workspace.dataset.insightsTight;}
+   if(rail!==observedRail){if(observedRail)observer.unobserve(observedRail);observedRail=rail;if(rail)observer.observe(rail);}
+   if(continuousBottom&&main){
+    // In landscape the paper owns the first screen. Measure the actual header,
+    // including wrapped notices and warnings, before the scrolling rows below.
+    const inset=tabletLandscape?host.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop+40:(notice?.offsetHeight||0)+67;
+    host.style.height=Math.max(1,main.clientHeight-inset)+'px';
+   }else host.style.height='';
+   const availableHeight=(compact?Math.max(1,window.innerHeight-(document.querySelector('.song-search-bar')?.offsetHeight||0)):host.clientHeight)-(parseFloat(box.paddingTop)||0)-(parseFloat(box.paddingBottom)||0);
+   if(workspace){
+    workspace.style.setProperty('--paper-height-fit-width',Math.round(width*availableHeight/Math.max(height,1))+'px');
+    const transport=workspace.querySelector('.transport');
+    if(transport!==observedTransport){
+     if(observedTransport)observer.unobserve(observedTransport);
+     observedTransport=transport;
+     if(transport)observer.observe(transport);
+    }
+    const playerBox=transport?getComputedStyle(transport):null;
+    const playerHeight=transport?.offsetHeight?transport.offsetHeight+(parseFloat(playerBox.marginTop)||0)+(parseFloat(playerBox.marginBottom)||0):0;
+    workspace.style.setProperty('--score-player-height',playerHeight+'px');
+   }
+   const scale=segmented?foldablePaperScale(width,height,availableWidth,availableHeight):fittedPaperScale(width,height,availableWidth,availableHeight);
+   if(scale<=0)return;
+   setSize(prev=>Math.abs(prev.scale-scale)<.001&&prev.height===height&&prev.width===width?prev:{scale,width,height});
+  };
+  const observer=new ResizeObserver(update);
+  observer.observe(host);observer.observe(el);if(workspace?.closest('.main'))observer.observe(workspace.closest('.main'));
+  // Lazy player replacement changes its element, while normal beat text does not.
+  const playerSlot=workspace?.querySelector('.player-slot'),playerObserver=new MutationObserver(update);
+  if(playerSlot)playerObserver.observe(playerSlot,{childList:true});
+  if(host.parentElement)playerObserver.observe(host.parentElement,{childList:true});
+  window.addEventListener('resize',update);update();document.fonts?.ready.then(update);
+  return()=>{live=false;host.style.height='';if(workspace)delete workspace.dataset.insightsTight;window.removeEventListener('resize',update);observer.disconnect();playerObserver.disconnect();};
+ },[scrollDown]);
+ return <div className="paper-viewport" ref={viewport}><div className="paper-frame" style={{width:size.width*size.scale,height:size.height*size.scale}}><div ref={paper} className="paper-canvas" style={{transform:`scale(${size.scale})`}}>{children}</div></div></div>;
+}
+
+export default memo(function Chart({song,playlistNames=[],showPlaylistInfo=true,settings,theme,transpose,range,setRange,setStart,start=0,onHarmonyPosition,onHarmonyFollow,engine,diagram}){const {tr}=useI18n();const parsed=useMemo(()=>{const result=parseChart(song.chart);let meter=song.meter||[4,4];return {...result,measures:result.measures.map(m=>{if(m.meter)meter=m.meter;return {...m,effectiveMeter:meter};})};},[song.chart,song.meter]);const ref=useRef();const [barPick,setBarPick]=useState(0);const [practiceShift,setPracticeShift]=useState(0);useEffect(()=>{
+  let last=0;
+  setPracticeShift(0);
+  if(!engine)return;
+  const update=()=>{
+   const p=engine.getSnapshot();
+   const shift=p.state==='playing'&&Number.isFinite(p.transpose)?p.transpose-transpose:0;
+   if(shift!==last){last=shift;setPracticeShift(shift);}
+  };
+  update();
+  return engine.subscribe(update);
+ },[engine,transpose]);const offset=transpose+practiceShift+Number(settings.instrument||0);useChordFit(ref,parsed,settings,offset,song.key);const sections=parsed.measures.filter(m=>m.section).map(m=>m.section);const select=useCallback((i,e)=>{if(e.shiftKey)setRange(r=>[Math.min(r?.[0]??i,i),Math.max(r?.[0]??i,i)]);else if(e.altKey)setRange([i,i]);else{setStart(i);setRange(null);if(settings.harmonyInsights)setBarPick(n=>n+1);}if(e.detail===2&&engine){engine.play({...song,transpose},settings,{start:i}).catch(console.error);}},[engine,song,transpose,settings,setRange,setStart]);
+ return <div className="chart-scroll" data-insights-position={settings.harmonyPanelPosition||'bottom'}><Paper scrollDown={settings.harmonyInsights&&(settings.harmonyPanelPosition||'bottom')==='bottom'}><article className={'chart-sheet grid-'+settings.grid+' font-'+settings.font+(settings.harmonyInsights?' harmony-enabled':'')} style={{'--sheet-radius':(settings.sheetRadius??24)+'px','--chord-size':settings.fontSize+'px','--chart-leading':settings.lineHeight,'--harmony-row-padding':harmonyAnnotationLayout(settings).rowPadding+'px'}} aria-label={tr("Chord chart")}><header className="chart-title"><div className="chart-kicker"><span>{song.composer==='Jazzbook Lab'?tr("JAZZBOOK ORIGINAL"):tr("YOUR CHART")}{tr(" No. ")}{song.id.slice(0,3).toUpperCase()}</span><span>{tr(song.style)}</span></div><h1>{song.title.replace(/\s*\(DGM\)/ig,' · Alternate chart')}</h1><div className="chart-subtitle"><ChartCredits song={song} playlists={playlistNames} showPlaylist={showPlaylistInfo}/><span>{settings.instrument!==0?tr("Transposed instrument part"):tr("Concert pitch")} <span>·</span> {parsed.measures.length}{tr(" bars ")}<span>·</span> {sections.join(' / ')||tr("Through composed")}</span></div></header><div className="chart-grid" ref={ref} role="grid" aria-label={tr("{0} changes",{0:song.title})}>{Array.from({length:Math.ceil(parsed.measures.length/4)},(_,r)=><div role="row" className="chart-row" key={r}>{parsed.measures.slice(r*4,r*4+4).map((m,j)=><Measure key={m.id} meter={m.effectiveMeter} measure={m} index={r*4+j} settings={settings} keyName={song.key} offset={offset} selected={!!range&&r*4+j>=range[0]&&r*4+j<=range[1]} onSelect={select}/>)}</div>)}{engine&&<PlaybackOverlay engine={engine} container={ref} follow={settings.follow} marker={settings.marker}/>}</div>{parsed.warnings.length>0&&<p className="warning">{parsed.warnings.map(w=>tr(w)).join('; ')}</p>}<footer className="chart-footnote"><span>{tr("MAKE SPACE. LISTEN. PLAY.")}</span><span>{tr("Jazzbook ")}<span className="tiny-mark">∨</span></span></footer></article></Paper>{settings.harmonyInsights&&<Suspense fallback={null}><HarmonyInsights barPick={barPick} song={song} settings={settings} theme={theme} offset={offset} container={ref} engine={engine} range={range} start={start} onPosition={onHarmonyPosition} onFollow={onHarmonyFollow}/></Suspense>}{range&&<div className="loop-selection"><Icon name="repeat" size={17}/>{tr(" Loop bars ")}{range[0]+1}–{range[1]+1}<button onClick={()=>setRange(null)}>{tr("Clear")}</button></div>}{diagram&&<Diagrams song={song} settings={settings} transpose={transpose} engine={engine}/>}<div className="chart-hint"><span className="status-dot"/>{tr(" Your space to find something new. ")}<span>{tr("Shift + click to loop a passage")}</span></div></div>;
 });
 const noSubscribe=()=>()=>{};
 export function Diagrams({song,settings,transpose,engine}){const {tr}=useI18n();

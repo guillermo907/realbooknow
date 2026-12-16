@@ -1,0 +1,92 @@
+// Reserve at most one row of transport controls before fitting the paper.
+// Additional rows remain accessible by scrolling the workspace.
+@media screen and (orientation: landscape) and (any-pointer: coarse) and (min-width: 761px) and (max-width: 1440px) and (min-height: 501px) {
+  html[data-fold-layout='off'] .app {
+    padding-top: calc(var(--navbar-space, 48px) + 52px);
+    > .song-search-bar { height: 52px; padding: 3px 12px; }
+    .song-search-input { min-height: 46px; }
+    .song-search-input input { padding-block: 5px; }
+    .search-design-magnifier { width: 36px; height: 36px; }
+    > .sidebar { flex-basis: min(var(--sidebar-width), 23vw); }
+  }
+  html[data-fold-layout='off'] .app > .library {
+    flex-basis: min(var(--list-width), clamp(220px, 23vw, 280px));
+  }
+  html[data-fold-layout='off'] .app .score-workspace {
+    --deck-space: min(60px, var(--score-player-height, 60px));
+    padding: 3px 6px 0;
+    gap: 6px;
+    .transport {
+      margin: 0 0 2px;
+      padding: 4px 8px;
+      gap: 8px;
+      min-height: 0;
+      flex-shrink: 0;
+      .play-button { width: 44px; height: 44px; }
+      .tempo-control { padding: 1px 6px; }
+      .tempo-control > div { margin-top: 0; }
+      .tempo-control input, .chorus-control input { font-size: 20px; }
+      .chorus-control, .transport-style { gap: 2px; }
+    }
+    &[data-insights-side] .transport { flex-basis: 100%; max-width: 100%; }
+    .transport-main { flex-basis: 100px; gap: 6px; }
+    .transport-song { display: none; }
+    &[data-insights-side] :is(.score-center, .score-side) {
+      height: calc(100% - var(--deck-space) - 6px);
+    }
+    .transport-style { flex-basis: 116px; }
+    .style-note { display: none; }
+    .mixer-trigger span { display: none; }
+    .key-card, .song-tools-card { padding: 8px; gap: 6px; }
+    .key-root { font-size: clamp(24px, 32cqi, 34px); }
+    .score-side { gap: 8px; }
+    .chart-scroll { padding: 0 3px 2px; }
+
+    &:not([data-insights-bottom]) {
+      overflow: auto;
+      .score-center { min-height: calc(100% - var(--deck-space) - 6px); }
+    }
+    &:not([data-insights-bottom]):not([data-insights-side]) {
+      grid-template-rows: minmax(calc(100% - var(--deck-space) - 6px), 1fr) max-content;
+    }
+    // A portrait page needs about 71% of its height in width. Only keep
+    // the two tool columns alongside it when the remaining workspace fits.
+    @container score-area (width >= calc(71dvh + 270px)) {
+      &:not([data-insights-side]):not([data-tools-hidden]) {
+        grid-template-columns: 164px minmax(0,1fr) 150px;
+        grid-template-areas: 'song sheet actions' 'player player player';
+        &.score-workspace[data-insights-bottom] {
+          grid-template-areas: 'song sheet actions' 'insights insights insights' 'player player player';
+          grid-template-rows: auto auto auto;
+        }
+        .song-tools-card { height: auto; }
+        .song-tools-card .song-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .song-actions .button span { display: inline; }
+      }
+    }
+    @container score-area (width < calc(71dvh + 270px)) {
+      &[data-insights-bottom]:not([data-tools-hidden]) {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-areas: 'sheet sheet' 'song actions' 'insights insights' 'player player';
+        grid-template-rows: auto auto auto auto;
+      }
+      &:not([data-insights-side]):not([data-tools-hidden]):not([data-insights-bottom]) {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-areas: 'sheet sheet' 'song actions' 'player player';
+        grid-template-rows: calc(100% - 6px) max-content max-content;
+        .score-side { max-height: none; }
+      }
+    }
+    @container score-area (width < calc(71dvh + 210px)) {
+      &[data-insights-side] {
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: calc(100% - 6px) max-content max-content;
+        &[data-insights-side='left'] { grid-template-areas: 'sheet' 'song' 'player'; }
+        &[data-insights-side='right'] { grid-template-areas: 'sheet' 'actions' 'player'; }
+        :is(.score-center,.score-side) { height: auto; max-height: none; }
+        .paper-viewport { justify-content: center; }
+      }
+    }
+  }
+}

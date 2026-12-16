@@ -32,3 +32,47 @@
 @use 'components/mixer-colors';
 
 @use 'components/admin-theme-headers';
+
+@use 'layout/foldable';
+
+@use 'components/notebook';
+
+@use 'components/harmony-insights';
+
+@use 'components/users';
+
+@use 'components/public-overview';
+
+@use 'components/legal';
+@use 'components/membership';
+@use 'components/studio-details';
+@use 'components/practice-settings';
+@use 'layout/landscape-tablet';
+
+.starter-songs {
+ display:flex;align-items:center;justify-content:center;gap:12px;height:25px;
+ font-size:12px;white-space:nowrap;color:var(--muted);
+ .starter-dismiss{display:grid;place-items:center;flex:none;width:28px;height:24px;border-radius:12px;color:var(--text);}
+ .starter-dismiss:hover,.starter-dismiss:focus-visible{background:color-mix(in srgb,currentColor 12%,transparent);}
+ .starter-song{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:600;min-height:24px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent);}
+}
+@media screen and (min-width:761px) and (min-height:501px){
+ html[data-fold-layout='off'] .app:has(.starter-songs){
+  padding-top:calc(var(--navbar-space,48px) + 100px);
+  >.song-search-bar{height:100px;}
+ }
+}
+@media screen and (max-width:760px),screen and (max-height:500px) and (pointer:coarse){
+ .app .song-search-bar:has(.starter-songs){height:calc(var(--mobile-search-height) + 24px);}
+ .starter-songs{gap:8px;font-size:11px;padding-inline:6px;
+  .starter-song:nth-of-type(n+3){display:none;}
+  @media(max-width:460px){.starter-song:nth-of-type(n+2){display:none;}}
+ }
+}
+@media screen and (orientation:landscape) and (any-pointer:coarse) and (min-width:761px) and (max-width:1440px) and (min-height:501px){
+ html[data-fold-layout='off'] .app:has(.starter-songs){
+  padding-top:calc(var(--navbar-space,48px) + 76px);
+  >.song-search-bar{height:76px;}
+ }
+}
+@media print {.starter-songs{display:none!important;}}

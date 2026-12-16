@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useEffect,useRef} from 'react';
 import {useI18n} from '../store/LanguageProvider.jsx';
 import {LANGUAGE_OPTIONS} from '../lib/i18n.js';
 
@@ -7,8 +7,17 @@ function LanguageIcon({region}){
  const image=FLAG_REGIONS.has(region)?`/flags/${region.toLowerCase()}.svg`:null;
  return <span className="language-picker-symbol" data-flag={Boolean(image)} aria-hidden="true">{image?<img className="language-picker-flag" src={image} width="19" height="19" alt=""/>:<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>}</span>;
 }
+export function bindLanguagePickerDismissal(details){
+ const doc=details.ownerDocument;
+ const outside=event=>{if(details.open&&!details.contains(event.target))details.open=false;};
+ doc.addEventListener('pointerdown',outside,true);
+ doc.addEventListener('click',outside,true);
+ return ()=>{doc.removeEventListener('pointerdown',outside,true);doc.removeEventListener('click',outside,true);};
+}
 export default function LanguageSwitch(){
  const {locale,tr,setLanguage,region,regionForLanguage}=useI18n();
+ const picker=useRef(null);
+ useEffect(()=>bindLanguagePickerDismissal(picker.current),[]);
  const iconRegion=code=>regionForLanguage?regionForLanguage(code):code===locale?region:null;
  function keyboard(event){
   event.stopPropagation();
@@ -21,7 +30,9 @@ export default function LanguageSwitch(){
    items[index]?.focus();
   }
  }
- return <details className="language-picker" onKeyDown={keyboard} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))event.currentTarget.open=false;}}>
+ // Safari may blur the summary with no focus destination before a touch click.
+ // Keep the menu alive for that click; explicit focus exits and outside taps dismiss it.
+ return <details ref={picker} className="language-picker" onKeyDown={keyboard} onBlur={event=>{if(event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget))event.currentTarget.open=false;}}>
   <summary className="language-picker-trigger" aria-label={tr('Choose language')} aria-haspopup="menu" title={tr('Language')}>
    <LanguageIcon region={iconRegion(locale)}/><span className="language-picker-code" aria-hidden="true">{locale.toUpperCase()}</span>
    <svg className="language-picker-chevron" aria-hidden="true" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m2 4 4 4 4-4"/></svg>

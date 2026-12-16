@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {SEO_LANGUAGES,seoCopy,seoMetadata,publicURL,languageAlternates,siteSchema} from '../src/lib/seo.js';
+test('public metadata is localized and declares reciprocal canonical language alternatives without private chart URLs',()=>{
+ for(const about of [false,true])for(const locale of SEO_LANGUAGES){const metadata=seoMetadata(locale,about);assert.equal(metadata.alternates.canonical,publicURL(locale,about));assert.deepEqual(metadata.alternates.languages,languageAlternates(about));assert.equal(metadata.description,seoCopy[locale].description);assert.equal(metadata.openGraph.url,metadata.alternates.canonical);assert.ok(metadata.title.includes('Jazzbook'));assert.ok(metadata.robots.index);assert.ok(!metadata.alternates.canonical.includes('?'));const schema=siteSchema(locale,about);assert.equal(schema.inLanguage,locale);assert.ok(!schema.aggregateRating);assert.ok(!schema.offers);}
+});
+test('SEO supports a configured deployment subdirectory and rejects malformed origins',()=>{
+ const script="import {publicURL,seoMetadata} from './src/lib/seo.js';console.log(JSON.stringify([publicURL('es',true),seoMetadata().openGraph.images[0].url]));";
+ const r=spawnSync(process.execPath,['--input-type=module','-e',script],{encoding:'utf8',env:{...process.env,NEXT_PUBLIC_SITE_URL:'https://music.example.test',NEXT_PUBLIC_BASE_PATH:'/jazzbook'}});assert.equal(r.status,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),['https://music.example.test/jazzbook/es/about/','https://music.example.test/jazzbook/icons/jazzbook-512.png']);
+ for(const url of ['http://insecure.example','https://example.test/path','https://user:password@example.test','https://example.test/?q=1']){const bad=spawnSync(process.execPath,['--input-type=module','-e',script],{encoding:'utf8',env:{...process.env,NEXT_PUBLIC_SITE_URL:url}});assert.notEqual(bad.status,0);}
+});
+
+test('client language changes preserve descriptive metadata and update the canonical instead of leaving the previous language behind',async()=>{
+ const {updateDocumentSEO}=await import('../src/lib/seo.js');const elements=new Map(),document={title:'Jazzbook',querySelector:selector=>{if(!elements.has(selector))elements.set(selector,{setAttribute(key,value){this[key]=value;}});return elements.get(selector);}};
+ updateDocumentSEO(document,'es');assert.equal(document.title,seoCopy.es.title);assert.equal(elements.get('link[rel="canonical"]').href,publicURL('es'));assert.equal(elements.get('meta[name="description"]').content,seoCopy.es.description);assert.equal(JSON.parse(elements.get('#jazzbook-site-schema').textContent).inLanguage,'es');
+ updateDocumentSEO(document,'fr','Practice Lab');assert.match(document.title,/Practice Lab/);assert.equal(elements.get('link[rel="canonical"]').href,publicURL('fr'));assert.equal(elements.get('meta[property="og:url"]').content,publicURL('fr'));
+});

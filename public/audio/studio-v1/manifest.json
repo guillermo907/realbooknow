@@ -8,7 +8,14 @@
         "rr": 0,
         "file": "piano-40-32-0.m4a",
         "sha256": "8ead4ef2380ae9f56390639031ef1e3f7c58eee5d00b26594396d3ba867fce61",
-        "bytes": 153116
+        "bytes": 153116,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 0,
+          "bytes": 153116,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 43,
@@ -16,7 +23,14 @@
         "rr": 0,
         "file": "piano-43-32-0.m4a",
         "sha256": "3565bb0c8fce8ee5602e41cf4d5226a4ade9bee34c1dbae4e0461cb33f9755c2",
-        "bytes": 103960
+        "bytes": 103960,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 153116,
+          "bytes": 103960,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 45,
@@ -24,7 +38,14 @@
         "rr": 0,
         "file": "piano-45-32-0.m4a",
         "sha256": "20dfeb4a6026b6c60a1bd6a46a99c7acd2d64e456f2c3f04ad3186f93280a973",
-        "bytes": 121615
+        "bytes": 121615,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 257076,
+          "bytes": 121615,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 48,
@@ -32,7 +53,14 @@
         "rr": 0,
         "file": "piano-48-32-0.m4a",
         "sha256": "4e087e9bc304c80ef37df89e0846412fb8aa99c3271d4897b00eabbf689e4c42",
-        "bytes": 120494
+        "bytes": 120494,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 378691,
+          "bytes": 120494,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 52,
@@ -40,7 +68,14 @@
         "rr": 0,
         "file": "piano-52-32-0.m4a",
         "sha256": "14c9151e70284bdd1122f8126667f6ab1638a8a00eb8e4bb654ec74e014e1fd3",
-        "bytes": 98945
+        "bytes": 98945,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 499185,
+          "bytes": 98945,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 55,
@@ -48,7 +83,14 @@
         "rr": 0,
         "file": "piano-55-32-0.m4a",
         "sha256": "4fe63ca532b01458a6ad938bfd468221a7368735440f78cab5a1283640b45c12",
-        "bytes": 111764
+        "bytes": 111764,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 598130,
+          "bytes": 111764,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 58,
@@ -56,7 +98,14 @@
         "rr": 0,
         "file": "piano-58-32-0.m4a",
         "sha256": "72b7443fa2e4e60e7c2f153f377bf9565d85f94f57bd8e100a1f4889b81977c0",
-        "bytes": 81049
+        "bytes": 81049,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 709894,
+          "bytes": 81049,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 60,
@@ -64,7 +113,14 @@
         "rr": 0,
         "file": "piano-60-32-0.m4a",
         "sha256": "78bb4ff62019ecd3f490af26d5d4ac71eeaa4f673ea848f7d715ec6698b1cc29",
-        "bytes": 83229
+        "bytes": 83229,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 790943,
+          "bytes": 83229,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 64,
@@ -72,7 +128,14 @@
         "rr": 0,
         "file": "piano-64-32-0.m4a",
         "sha256": "3eaf109443be68be4e57941dee18ab343f01dc3b61fd865a0419e5fb0881f15d",
-        "bytes": 92267
+        "bytes": 92267,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 874172,
+          "bytes": 92267,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 67,
@@ -80,7 +143,14 @@
         "rr": 0,
         "file": "piano-67-32-0.m4a",
         "sha256": "62a46f709c8e0505d5c62a7c09b9260d10071eb2c550379fc31125e3aefc274a",
-        "bytes": 88792
+        "bytes": 88792,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 966439,
+          "bytes": 88792,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 69,
@@ -88,7 +158,14 @@
         "rr": 0,
         "file": "piano-69-32-0.m4a",
         "sha256": "b8f29d3e00b70e925a55944d887cd5a2b1fad1eb012807e042405ca6e5386526",
-        "bytes": 94564
+        "bytes": 94564,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1055231,
+          "bytes": 94564,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 72,
@@ -96,7 +173,14 @@
         "rr": 0,
         "file": "piano-72-32-0.m4a",
         "sha256": "eda43f897e51e6ca6ac642faa319abbb76dec0921f6a730cb65e1ee8f3b7e27a",
-        "bytes": 68116
+        "bytes": 68116,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1149795,
+          "bytes": 68116,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 76,
@@ -104,7 +188,14 @@
         "rr": 0,
         "file": "piano-76-32-0.m4a",
         "sha256": "75e68894a3edc32deaa40d6e9b8e7545e8f6b7ee9229f11b0666a5a3f9c497b9",
-        "bytes": 68848
+        "bytes": 68848,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1217911,
+          "bytes": 68848,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 79,
@@ -112,7 +203,14 @@
         "rr": 0,
         "file": "piano-79-32-0.m4a",
         "sha256": "29e4604920e9a914347ba6d42cc7cbfc1bc34081691c51186de9518ca4e0245a",
-        "bytes": 61471
+        "bytes": 61471,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1286759,
+          "bytes": 61471,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 82,
@@ -120,7 +218,14 @@
         "rr": 0,
         "file": "piano-82-32-0.m4a",
         "sha256": "1260eb579f7b66ae328de0fe334e63bc1ffcc4d31a383ad1cdb9d2d13bb85aad",
-        "bytes": 40734
+        "bytes": 40734,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1348230,
+          "bytes": 40734,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 85,
@@ -128,7 +233,14 @@
         "rr": 0,
         "file": "piano-85-32-0.m4a",
         "sha256": "2f52f23ffe2f0d740c88f0b26ae9d4d8cb233c4436de010e8220b9267165cf9a",
-        "bytes": 45308
+        "bytes": 45308,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1388964,
+          "bytes": 45308,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 87,
@@ -136,7 +248,14 @@
         "rr": 0,
         "file": "piano-87-32-0.m4a",
         "sha256": "ace003483f298a06f38ac26f3161a8dc4b3cf351a2604d3a882a986f575442f8",
-        "bytes": 36993
+        "bytes": 36993,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1434272,
+          "bytes": 36993,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 40,
@@ -144,7 +263,14 @@
         "rr": 0,
         "file": "piano-40-60-0.m4a",
         "sha256": "9d9a7a797c1d0b897b39388bde61842d45400798d3ab45666365e8ad85ab69e5",
-        "bytes": 201055
+        "bytes": 201055,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1471265,
+          "bytes": 201055,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 43,
@@ -152,7 +278,14 @@
         "rr": 0,
         "file": "piano-43-60-0.m4a",
         "sha256": "ff707099a4d9a4b95950d27af4cb5caef9210b76b26dab5237dd8e5f181d1812",
-        "bytes": 157312
+        "bytes": 157312,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1672320,
+          "bytes": 157312,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 45,
@@ -160,7 +293,14 @@
         "rr": 0,
         "file": "piano-45-60-0.m4a",
         "sha256": "40a5111bedbee8261a1b5d68ac9e4e51a1ff1c7b86d026ea6c13980411419966",
-        "bytes": 194894
+        "bytes": 194894,
+        "pack": {
+          "file": "packs/f01f3baeb1afd3e143495454.bin",
+          "offset": 1829632,
+          "bytes": 194894,
+          "total": 2024526,
+          "sha256": "f01f3baeb1afd3e14349545435cb98cb1208484d4f0ca484477c50e9d0abdcb4"
+        }
       },
       {
         "root": 48,
@@ -168,7 +308,14 @@
         "rr": 0,
         "file": "piano-48-60-0.m4a",
         "sha256": "b768d12e83424a8c322ebe93d03ae28b2a7b2baffcb6fb4f7106587a1d954f52",
-        "bytes": 148633
+        "bytes": 148633,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 0,
+          "bytes": 148633,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 52,
@@ -176,7 +323,14 @@
         "rr": 0,
         "file": "piano-52-60-0.m4a",
         "sha256": "8bbff570781e9e2098f81959f6a815bc50ac97af92e6911b65d718e11eca19fe",
-        "bytes": 151294
+        "bytes": 151294,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 148633,
+          "bytes": 151294,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 55,
@@ -184,7 +338,14 @@
         "rr": 0,
         "file": "piano-55-60-0.m4a",
         "sha256": "070b017ae471eab35865abe754dd19df15966260ca26456acfa7fbe2682104a8",
-        "bytes": 155169
+        "bytes": 155169,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 299927,
+          "bytes": 155169,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 58,
@@ -192,7 +353,14 @@
         "rr": 0,
         "file": "piano-58-60-0.m4a",
         "sha256": "96762e0d551c476bd6525b8d54df3327c50d1d00c9cbff92e9a3eeaa4cf84efa",
-        "bytes": 166064
+        "bytes": 166064,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 455096,
+          "bytes": 166064,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 60,
@@ -200,7 +368,14 @@
         "rr": 0,
         "file": "piano-60-60-0.m4a",
         "sha256": "2d45d6a09cb4cf57cf040264beff9a926c08e3fe2516671d06b1d185b9d91cbd",
-        "bytes": 130734
+        "bytes": 130734,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 621160,
+          "bytes": 130734,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 64,
@@ -208,7 +383,14 @@
         "rr": 0,
         "file": "piano-64-60-0.m4a",
         "sha256": "a820f38506bda8a1169e23400d27192d4e98bc3fd3ee9bd8e398153b29cfcf03",
-        "bytes": 123105
+        "bytes": 123105,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 751894,
+          "bytes": 123105,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 67,
@@ -216,7 +398,14 @@
         "rr": 0,
         "file": "piano-67-60-0.m4a",
         "sha256": "2fd5bb0aed0662240d46955284cabbf6e2235e24ad7d55bb517af31dbc92e2f5",
-        "bytes": 97582
+        "bytes": 97582,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 874999,
+          "bytes": 97582,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 69,
@@ -224,7 +413,14 @@
         "rr": 0,
         "file": "piano-69-60-0.m4a",
         "sha256": "1a6890dbfc05b642fc60118569ece07a959d1342171e321ad05721402a3b251f",
-        "bytes": 103563
+        "bytes": 103563,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 972581,
+          "bytes": 103563,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 72,
@@ -232,7 +428,14 @@
         "rr": 0,
         "file": "piano-72-60-0.m4a",
         "sha256": "ecc288a15b0f36e2cf6c52c5a25dab56768d5d1028f9648d004b209ccbb2aaf8",
-        "bytes": 64165
+        "bytes": 64165,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1076144,
+          "bytes": 64165,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 76,
@@ -240,7 +443,14 @@
         "rr": 0,
         "file": "piano-76-60-0.m4a",
         "sha256": "c01c8fc81d6934e637bc83b7fe485e5d5765616c588162126ccdb1fe34b73ec6",
-        "bytes": 97280
+        "bytes": 97280,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1140309,
+          "bytes": 97280,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 79,
@@ -248,7 +458,14 @@
         "rr": 0,
         "file": "piano-79-60-0.m4a",
         "sha256": "15f25e6f4d034325ce6092ea861cd19d7ccb7fc733814bc850c1571e610aa796",
-        "bytes": 78856
+        "bytes": 78856,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1237589,
+          "bytes": 78856,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 82,
@@ -256,7 +473,14 @@
         "rr": 0,
         "file": "piano-82-60-0.m4a",
         "sha256": "ed864a5589f5a3ebb7e9cfe93482bcbd3233d6e1db361e49763e7faec99d496b",
-        "bytes": 66009
+        "bytes": 66009,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1316445,
+          "bytes": 66009,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 85,
@@ -264,7 +488,14 @@
         "rr": 0,
         "file": "piano-85-60-0.m4a",
         "sha256": "3a3dc979eeda21945c5e975e12baab9c7723d53053912054c1b87bc6fa368042",
-        "bytes": 57139
+        "bytes": 57139,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1382454,
+          "bytes": 57139,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 88,
@@ -272,7 +503,14 @@
         "rr": 0,
         "file": "piano-88-60-0.m4a",
         "sha256": "bf79b7899aa05562bff55428975355bd23c36abb4513b9e1beac130e2ae1d218",
-        "bytes": 54018
+        "bytes": 54018,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1439593,
+          "bytes": 54018,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 40,
@@ -280,7 +518,14 @@
         "rr": 0,
         "file": "piano-40-87-0.m4a",
         "sha256": "3e7a1ce0302842cd1a774eb20a4a5a3e8725bfa20c48afac5c2ed23da19929b3",
-        "bytes": 211182
+        "bytes": 211182,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1493611,
+          "bytes": 211182,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 43,
@@ -288,7 +533,14 @@
         "rr": 0,
         "file": "piano-43-87-0.m4a",
         "sha256": "617b8a9667c36e4fb92125e1336bbced645856b664357a43245ba9d552dc3058",
-        "bytes": 213792
+        "bytes": 213792,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1704793,
+          "bytes": 213792,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 45,
@@ -296,7 +548,14 @@
         "rr": 0,
         "file": "piano-45-87-0.m4a",
         "sha256": "a243d5e9de3ebbc24e5e9e0ddb1b16a72dcb7029ef440898423871c633efb085",
-        "bytes": 171184
+        "bytes": 171184,
+        "pack": {
+          "file": "packs/b1b6aaec1ea8759b70021bbc.bin",
+          "offset": 1918585,
+          "bytes": 171184,
+          "total": 2089769,
+          "sha256": "b1b6aaec1ea8759b70021bbcf976797b22a4ea7fb7064d915eea8f83dba8cd46"
+        }
       },
       {
         "root": 48,
@@ -304,7 +563,14 @@
         "rr": 0,
         "file": "piano-48-87-0.m4a",
         "sha256": "f83ca5a58610cfdd0628b08dcfb07897e843500b7fec9d69126001a62ef3a5be",
-        "bytes": 184936
+        "bytes": 184936,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 0,
+          "bytes": 184936,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 52,
@@ -312,7 +578,14 @@
         "rr": 0,
         "file": "piano-52-87-0.m4a",
         "sha256": "7c6b0e013a0921e8aee7917f17aca9b8c108d8de2c428f3aa1f93d9b592cf942",
-        "bytes": 168614
+        "bytes": 168614,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 184936,
+          "bytes": 168614,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 55,
@@ -320,7 +593,14 @@
         "rr": 0,
         "file": "piano-55-87-0.m4a",
         "sha256": "19d5bafde1c37d715f1ffb5a7a5e2ac44172c2895b25b3ee71980137a5985597",
-        "bytes": 175409
+        "bytes": 175409,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 353550,
+          "bytes": 175409,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 58,
@@ -328,7 +608,14 @@
         "rr": 0,
         "file": "piano-58-87-0.m4a",
         "sha256": "902a18334458b5738f81cca17091c2e260b64e7adde0e8b7aaae78dac435bade",
-        "bytes": 154309
+        "bytes": 154309,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 528959,
+          "bytes": 154309,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 60,
@@ -336,7 +623,14 @@
         "rr": 0,
         "file": "piano-60-87-0.m4a",
         "sha256": "42d4d5dcf205f54e18b92481749ec21290ce1f5fcd6c228d3c90a0ff54a1df73",
-        "bytes": 119106
+        "bytes": 119106,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 683268,
+          "bytes": 119106,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 64,
@@ -344,7 +638,14 @@
         "rr": 0,
         "file": "piano-64-87-0.m4a",
         "sha256": "f1c8dc8e12419f861eb84d7b17c07e9dd3586155fbc6d7bf3e4c04f6001b8709",
-        "bytes": 137283
+        "bytes": 137283,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 802374,
+          "bytes": 137283,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 67,
@@ -352,7 +653,14 @@
         "rr": 0,
         "file": "piano-67-87-0.m4a",
         "sha256": "f91f7d17836330e3d850b9ca7847864920f934f10332bc631ac9a7b7cce57dd3",
-        "bytes": 120547
+        "bytes": 120547,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 939657,
+          "bytes": 120547,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 69,
@@ -360,7 +668,14 @@
         "rr": 0,
         "file": "piano-69-87-0.m4a",
         "sha256": "a514fa5908e3aa98771080b89e09d71b6cc5d72b1cdcfa68781b56f8278101ce",
-        "bytes": 107773
+        "bytes": 107773,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1060204,
+          "bytes": 107773,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 72,
@@ -368,7 +683,14 @@
         "rr": 0,
         "file": "piano-72-87-0.m4a",
         "sha256": "87d38de30449443992798997203442f705be6aed557ee59c9e48f9ec396fada4",
-        "bytes": 70841
+        "bytes": 70841,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1167977,
+          "bytes": 70841,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 76,
@@ -376,7 +698,14 @@
         "rr": 0,
         "file": "piano-76-87-0.m4a",
         "sha256": "7854d29215ef8f28f136b1b3db6f4881a6ebb4ab4399f9446667a22df0b84548",
-        "bytes": 88230
+        "bytes": 88230,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1238818,
+          "bytes": 88230,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 79,
@@ -384,7 +713,14 @@
         "rr": 0,
         "file": "piano-79-87-0.m4a",
         "sha256": "3164e0648e9246347ab10d649d14a928d92e535af9b2252d08807a63590e9f7b",
-        "bytes": 93764
+        "bytes": 93764,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1327048,
+          "bytes": 93764,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 82,
@@ -392,7 +728,14 @@
         "rr": 0,
         "file": "piano-82-87-0.m4a",
         "sha256": "073de70d10c89b064d252eea21ffc5f21a662fedd0444bc0e647780799f8f0a4",
-        "bytes": 87890
+        "bytes": 87890,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1420812,
+          "bytes": 87890,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 85,
@@ -400,7 +743,14 @@
         "rr": 0,
         "file": "piano-85-87-0.m4a",
         "sha256": "efb6dc61b44124048287485c7e8a8b5e6d6eb77cbc7b1a34997e295f2911025c",
-        "bytes": 63731
+        "bytes": 63731,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1508702,
+          "bytes": 63731,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 88,
@@ -408,7 +758,14 @@
         "rr": 0,
         "file": "piano-88-87-0.m4a",
         "sha256": "40b044ea6b6678c90b5758d8de476b86086fe3f1ea749f8231d952aa0709b614",
-        "bytes": 70006
+        "bytes": 70006,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1572433,
+          "bytes": 70006,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 40,
@@ -416,7 +773,14 @@
         "rr": 0,
         "file": "piano-40-115-0.m4a",
         "sha256": "d19004d26fdd6fd158664b074c153aa1826b2bf110b98e0f1e93f7efa2edff7e",
-        "bytes": 197607
+        "bytes": 197607,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1642439,
+          "bytes": 197607,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 43,
@@ -424,7 +788,14 @@
         "rr": 0,
         "file": "piano-43-115-0.m4a",
         "sha256": "a7b01040b2f14735f4bd439e5525b5e6a8d68af648d3f011024c19b485f26c8d",
-        "bytes": 186620
+        "bytes": 186620,
+        "pack": {
+          "file": "packs/32473c9ed76b58648cde1ac3.bin",
+          "offset": 1840046,
+          "bytes": 186620,
+          "total": 2026666,
+          "sha256": "32473c9ed76b58648cde1ac3eea0c3031bc86765f1c9d279e8acc813c8a90807"
+        }
       },
       {
         "root": 45,
@@ -432,7 +803,14 @@
         "rr": 0,
         "file": "piano-45-115-0.m4a",
         "sha256": "1a2a7dd1e6f33837a9f48f284db6749f342093b6bd165d6286f9d2dd0e783b51",
-        "bytes": 205845
+        "bytes": 205845,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 0,
+          "bytes": 205845,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 48,
@@ -440,7 +818,14 @@
         "rr": 0,
         "file": "piano-48-115-0.m4a",
         "sha256": "ae58dfbc0f1d463bee31b244041b8619e21d2f5de4152dc1857433179b8c06e5",
-        "bytes": 191909
+        "bytes": 191909,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 205845,
+          "bytes": 191909,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 52,
@@ -448,7 +833,14 @@
         "rr": 0,
         "file": "piano-52-115-0.m4a",
         "sha256": "902adc7104ab89f80fc2241b0e8c259357fb0fbd2e1c008a6df5989a50f55857",
-        "bytes": 195288
+        "bytes": 195288,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 397754,
+          "bytes": 195288,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 55,
@@ -456,7 +848,14 @@
         "rr": 0,
         "file": "piano-55-115-0.m4a",
         "sha256": "c8d42ecc368b9e2cebb213278b2429affcd90a918c23aa62c574c93ca1a2c413",
-        "bytes": 136686
+        "bytes": 136686,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 593042,
+          "bytes": 136686,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 58,
@@ -464,7 +863,14 @@
         "rr": 0,
         "file": "piano-58-115-0.m4a",
         "sha256": "cf5d55549b475c8037b400341238088d74fb15df913f4ccfdc7d1836412fd6e4",
-        "bytes": 179140
+        "bytes": 179140,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 729728,
+          "bytes": 179140,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 60,
@@ -472,7 +878,14 @@
         "rr": 0,
         "file": "piano-60-115-0.m4a",
         "sha256": "d2895a5cd181875dc0e737c9e9ffbc281ca8f502b4e555c1a7558ab81e9ad769",
-        "bytes": 104343
+        "bytes": 104343,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 908868,
+          "bytes": 104343,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 64,
@@ -480,7 +893,14 @@
         "rr": 0,
         "file": "piano-64-115-0.m4a",
         "sha256": "297fdde84f5179ee59826e2e8532d648786c7a9a316aa86dd7081c1ee68af672",
-        "bytes": 126973
+        "bytes": 126973,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1013211,
+          "bytes": 126973,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 67,
@@ -488,7 +908,14 @@
         "rr": 0,
         "file": "piano-67-115-0.m4a",
         "sha256": "76f0d845b18c056c1a1d898caf4a64a649a4a7924537e358b64cc726c5b7da68",
-        "bytes": 93833
+        "bytes": 93833,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1140184,
+          "bytes": 93833,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 69,
@@ -496,7 +923,14 @@
         "rr": 0,
         "file": "piano-69-115-0.m4a",
         "sha256": "76b848aa83e4642475378862eb3a66d77b74082ea59ed33d1d421a5342f07c3b",
-        "bytes": 100201
+        "bytes": 100201,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1234017,
+          "bytes": 100201,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 72,
@@ -504,7 +938,14 @@
         "rr": 0,
         "file": "piano-72-115-0.m4a",
         "sha256": "70a4adf2118591e1085f7e1c748aa04e2c06904e8eecad8fc9a3b17207d0112a",
-        "bytes": 62220
+        "bytes": 62220,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1334218,
+          "bytes": 62220,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 76,
@@ -512,7 +953,14 @@
         "rr": 0,
         "file": "piano-76-115-0.m4a",
         "sha256": "7f47f70ebbcab7ee2e1e500796416530a8eb5eccfab1d90bc2c9d00eb87acbd0",
-        "bytes": 84905
+        "bytes": 84905,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1396438,
+          "bytes": 84905,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 79,
@@ -520,7 +968,14 @@
         "rr": 0,
         "file": "piano-79-115-0.m4a",
         "sha256": "e6705997446078069a95f7a943e66616e6f281624b4b59ffdd1fcb86ff39e751",
-        "bytes": 58536
+        "bytes": 58536,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1481343,
+          "bytes": 58536,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 82,
@@ -528,7 +983,14 @@
         "rr": 0,
         "file": "piano-82-115-0.m4a",
         "sha256": "d736821c23a6a820475f3efc90a8ba4fbe9f07dab6d534959142fe3243de434f",
-        "bytes": 60050
+        "bytes": 60050,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1539879,
+          "bytes": 60050,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 85,
@@ -536,7 +998,14 @@
         "rr": 0,
         "file": "piano-85-115-0.m4a",
         "sha256": "835a542c101081fae99bbe2f28272a4068d7e02531ff43a86eefa179f79b0e10",
-        "bytes": 62225
+        "bytes": 62225,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1599929,
+          "bytes": 62225,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       },
       {
         "root": 88,
@@ -544,7 +1013,14 @@
         "rr": 0,
         "file": "piano-88-115-0.m4a",
         "sha256": "6a393d83463a307e7b55732732f254a3adb58b8e685047e18deeaf006b9253b1",
-        "bytes": 49847
+        "bytes": 49847,
+        "pack": {
+          "file": "packs/94a0a7f48317303ebec0f8e6.bin",
+          "offset": 1662154,
+          "bytes": 49847,
+          "total": 1712001,
+          "sha256": "94a0a7f48317303ebec0f8e63b517e2994efacfd5d75b819f1901131e1dbbb38"
+        }
       }
     ],
     "bass": [
@@ -563,7 +1039,14 @@
         "sha256": "5b518069f1d9b461338aaae3474e434cbddc1d6639ab17f962096270531479d8",
         "source": "pizz/pizz_c1_pa.wav",
         "sourceSha1": "5a2d9228c608a46ad6db8491c76e803da97721ce",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 0,
+          "bytes": 95717,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -580,7 +1063,14 @@
         "sha256": "fd6311ea1a7355403200ded7dc255001f697fe61e63188f33d1f218c974213bb",
         "source": "pizz/pizz_c1_pb.wav",
         "sourceSha1": "ef46149aa3ac272da68fbb10879c91d61df5b8ac",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 95717,
+          "bytes": 96305,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -597,7 +1087,14 @@
         "sha256": "f7f3cbe22f6c7f6517ec962eb02be934d0145b474ce6998f3e902b8b0452479b",
         "source": "pizz/pizz_c1_pc.wav",
         "sourceSha1": "ae785e611f9e2ebc930281a47446a016ab06ec6f",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 192022,
+          "bytes": 96151,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -614,7 +1111,14 @@
         "sha256": "8d9592524c18bb803f82942dbb98fc1f4038526efdd7ab3f0c3ad8e69460343e",
         "source": "pizz/pizz_c1_pd.wav",
         "sourceSha1": "cb3a98fbd80df9e2a8263fed6de4e864d4996460",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 288173,
+          "bytes": 96398,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -631,7 +1135,14 @@
         "sha256": "0231699b2c7c9e7527267ce41528e4d430cb8e7d584ae09a9fdaac1fd2146433",
         "source": "pizz/pizz_c1_ma.wav",
         "sourceSha1": "b75ec5b4f333205d60f9db68a4b84f1841695390",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 384571,
+          "bytes": 98446,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -648,7 +1159,14 @@
         "sha256": "ef8abe0eeb7138721641981c7d31e0b825ddff8fa5112c5c6929a94682e8a4aa",
         "source": "pizz/pizz_c1_mb.wav",
         "sourceSha1": "b12115ffb3ab36fabf3de339cc0b66a7c52a5ed4",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 483017,
+          "bytes": 96736,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -665,7 +1183,14 @@
         "sha256": "fa21493a61a07b5c389572ae12dc2a7a9d700b8c7984e83d647e3760fcf0d1f3",
         "source": "pizz/pizz_c1_mc.wav",
         "sourceSha1": "271b0f0b600e3de824292bb7805d8619a9099f63",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 579753,
+          "bytes": 96225,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -682,7 +1207,14 @@
         "sha256": "6597dcd282eee40d5fd22bc418a9d25a9ce31587844b0f42c2c6c987378126fd",
         "source": "pizz/pizz_c1_md.wav",
         "sourceSha1": "38a44e2594e010e7ba0622bf22518d25c3007663",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 675978,
+          "bytes": 97428,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -699,7 +1231,14 @@
         "sha256": "52c435ee1ba69897e893e68174a53870c2c4cfc1f0dac76bc08af44caa9affc0",
         "source": "pizz/pizz_c1_fa.wav",
         "sourceSha1": "c33f432e55b35e95fc806eada8507b196cbfdcc1",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 773406,
+          "bytes": 96617,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -716,7 +1255,14 @@
         "sha256": "938ee5019cdaf427607fb1f1934693f8ba8e2b8cc4339fda2a0be3be886f8993",
         "source": "pizz/pizz_c1_fb.wav",
         "sourceSha1": "dfa16370de2922e7d495bd213c9c876b6ea04164",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 870023,
+          "bytes": 86943,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -733,7 +1279,14 @@
         "sha256": "752eb9fd4dc873ed9ffaa90a9b5b34d157be5fad88322e383cb908b4bd96accd",
         "source": "pizz/pizz_c1_fc.wav",
         "sourceSha1": "3910288704ae4fc683c402159c21e2db4a29cbf6",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 956966,
+          "bytes": 95596,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 24,
@@ -750,7 +1303,14 @@
         "sha256": "12a24e181ec817160d13e2ce5cd0f0924bb6ab6fcef94b2ab5f7d036279712ea",
         "source": "pizz/pizz_c1_fd.wav",
         "sourceSha1": "074e7a2d86664a8ec7bb9d6f6f572387bc84d9d0",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1052562,
+          "bytes": 97247,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -767,7 +1327,14 @@
         "sha256": "6d59933c57af64b1868962f77310911733e36ab277208c7436c1e60f89ae7a1c",
         "source": "pizz/pizz_eb1_ma.wav",
         "sourceSha1": "da0abe062ab6a1b9e19113cd6fe5f5e388c0a0b8",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1149809,
+          "bytes": 54056,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -784,7 +1351,14 @@
         "sha256": "5f8f31020ba8c9895a3d0a7249c65fc16cd8b9813a65700fa80ad82e51b8f5c6",
         "source": "pizz/pizz_eb1_mb.wav",
         "sourceSha1": "d2272951809df1ae6a35007b8ea1ae567482be51",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1203865,
+          "bytes": 57675,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -801,7 +1375,14 @@
         "sha256": "eda7324e58dbd90ec2119f99105184824c90c334cbbe4f5b7144d4017d9055e7",
         "source": "pizz/pizz_eb1_mc.wav",
         "sourceSha1": "eb49ab30a52ee85cd2e2680258e1e72311f6cba7",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1261540,
+          "bytes": 55190,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -818,7 +1399,14 @@
         "sha256": "4253b745aa5ba4daa599e3a9d5679fefd48d3e35bd04cfffca232a7af1f7bc75",
         "source": "pizz/pizz_eb1_md.wav",
         "sourceSha1": "303d5594d99f5564a6b9dc461f2accde482815a2",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1316730,
+          "bytes": 57589,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -835,7 +1423,14 @@
         "sha256": "ad457c210d0ec9fa1279d80ff063f3bf1850f034c5e2693557146729e591f8c7",
         "source": "pizz/pizz_eb1_fa.wav",
         "sourceSha1": "45031bebbaf43f8d501feed8ba12b414ed677ebc",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1374319,
+          "bytes": 58392,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -852,7 +1447,14 @@
         "sha256": "30e413436b452f2da4ef4e3a57394c8be25260df8548db2ba42ad49afbc72333",
         "source": "pizz/pizz_eb1_fb.wav",
         "sourceSha1": "ca901e88650e5c8570359751e66aba8a5476578b",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1432711,
+          "bytes": 57269,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -869,7 +1471,14 @@
         "sha256": "aed5b00692f2ce03c8c11a161fc6e4c18c7a41308ba1e6768194953afff7e969",
         "source": "pizz/pizz_eb1_fc.wav",
         "sourceSha1": "e581361b40430d777e80dcd5f6acd2ff0ce80e18",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1489980,
+          "bytes": 62251,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 27,
@@ -886,7 +1495,14 @@
         "sha256": "06446aa2cd66ec92aeff9fe1a9e42badbd6992d6ca76a972a6e9b0d9eb843c05",
         "source": "pizz/pizz_eb1_fd.wav",
         "sourceSha1": "ceaa30b7d7c7c95138bf341ed3de1b6ec7786c9a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1552231,
+          "bytes": 59205,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 31,
@@ -903,7 +1519,14 @@
         "sha256": "453b34f290d406fdcf3ea5272c7eb707496cbbed22849a0f3f03a08e02e2ef1c",
         "source": "pizz/pizz_g1_fa.wav",
         "sourceSha1": "07040d65bac62bb4900dad1ef9a16227fe614689",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1611436,
+          "bytes": 97522,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 31,
@@ -920,7 +1543,14 @@
         "sha256": "c0428bfb82b75a3c0bfccb9c21a0975216c85c21ca6983ce1e7d9c09e14dea82",
         "source": "pizz/pizz_g1_fb.wav",
         "sourceSha1": "7979de3b4a2210d4dcf430917aafdc868ccc5939",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1708958,
+          "bytes": 96364,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 31,
@@ -937,7 +1567,14 @@
         "sha256": "44b3370091b0655b8721b57facb001ab5f27e85dbff533d9475afa074b260abd",
         "source": "pizz/pizz_g1_fc.wav",
         "sourceSha1": "5325882de1aaf8749ffad095b4dc82c1c89e703b",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1805322,
+          "bytes": 95602,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 31,
@@ -954,7 +1591,14 @@
         "sha256": "8c37b36568f8d9349a9955e7bd78ed2ca5d7035fae92e5df9463924038f29e76",
         "source": "pizz/pizz_g1_fd.wav",
         "sourceSha1": "644f54e1ef87ccd40751dcc4903628ff2ef7a02a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1900924,
+          "bytes": 94315,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 31,
@@ -971,7 +1615,14 @@
         "sha256": "95af05aa7c5654676700c5e204dcfeade9a4aabb42703fb44d7238b417112065",
         "source": "pizz/pizz_g1_pa.wav",
         "sourceSha1": "856a28901ad051acd946a091b18ed2ce414cf8e5",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/399749a78b51b4f172423fcc.bin",
+          "offset": 1995239,
+          "bytes": 95743,
+          "total": 2090982,
+          "sha256": "399749a78b51b4f172423fcc469f8eb1bfd191e80ebc5d4fa53ae58515d2a8ef"
+        }
       },
       {
         "root": 31,
@@ -988,7 +1639,14 @@
         "sha256": "a20e8bf72d25fa698ee09cb9afc84e2252f2490e401af573c171c310de498ce6",
         "source": "pizz/pizz_g1_pb.wav",
         "sourceSha1": "1cdada230c88b4299ae0110100d8c64d838480e2",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 0,
+          "bytes": 94577,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 31,
@@ -1005,7 +1663,14 @@
         "sha256": "0eb117a04256478ee46325f4287aa3101c87fd73ed5406f4b616cf835169454a",
         "source": "pizz/pizz_g1_pc.wav",
         "sourceSha1": "64c7c54cee204ee3a2862e86a25bc91bb85d48db",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 94577,
+          "bytes": 95390,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 31,
@@ -1022,7 +1687,14 @@
         "sha256": "14abb8f1a2d85e600c8929fb20be06417dafec593a8f866cc4ace02ccbcc8f92",
         "source": "pizz/pizz_g1_pd.wav",
         "sourceSha1": "02f1e7bce29e521a74cb5cc55f5e62a4bb4caaed",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 189967,
+          "bytes": 95066,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 31,
@@ -1039,7 +1711,14 @@
         "sha256": "0fd579d140e8a47c82003c74a66d0b1b8bc69e376ac9ea6b733b06437ad5dccc",
         "source": "pizz/pizz_g1_ma.wav",
         "sourceSha1": "11f2debfb87682d12576bec7345cbd10bfdb6f0e",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 285033,
+          "bytes": 94800,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 31,
@@ -1056,7 +1735,14 @@
         "sha256": "d6b2cb9b21569bd3c6eebe5597262b767b1f01c7824b080017e543cdde4dc2da",
         "source": "pizz/pizz_g1_mb.wav",
         "sourceSha1": "19c9114528f5d69c40b28c4945521b135b476bff",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 379833,
+          "bytes": 93705,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 31,
@@ -1073,7 +1759,14 @@
         "sha256": "d05f57e8731a31fcadb26924f59883a61dbd2c87955bf7c54b6e7b98e07ee090",
         "source": "pizz/pizz_g1_mc.wav",
         "sourceSha1": "1fa8700cb2eaa61f9a22946770276d5bc08a9ccc",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 473538,
+          "bytes": 93727,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 31,
@@ -1090,7 +1783,14 @@
         "sha256": "57b8d0de7689b2b82666d4369726f6eed28a279099b31fdcf43c2816180618f4",
         "source": "pizz/pizz_g1_md.wav",
         "sourceSha1": "01366f97160ee272cd3274a4eaf505e1b80bb132",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 567265,
+          "bytes": 94137,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1107,7 +1807,14 @@
         "sha256": "63ad04e689b11e654fb20f820a10b03245d5d43b5282aa62d44ec1c4f2f07eef",
         "source": "pizz/pizz_bb1_pa.wav",
         "sourceSha1": "e26a88658032578d9b6114192b5651e171c013a7",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 661402,
+          "bytes": 62107,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1124,7 +1831,14 @@
         "sha256": "d4c736ea3595426e1354e838d544f04e98ceda84b14da12b04b6c0ddbcde705f",
         "source": "pizz/pizz_bb1_pb.wav",
         "sourceSha1": "51b2d7d2803e2bcc04ee9e713f4868ca25c3e0a0",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 723509,
+          "bytes": 56218,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1141,7 +1855,14 @@
         "sha256": "f9c08fe1c16def8a0aed4cee41886fe9cae580eb7c4ec86f1445b8e7bb4f4a17",
         "source": "pizz/pizz_bb1_pc.wav",
         "sourceSha1": "20370c45ecc5fe4e177d8d8eb9c340a9bd090cee",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 779727,
+          "bytes": 61724,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1158,7 +1879,14 @@
         "sha256": "7db7e9911fd3ab07e222cf7178754c997fe98a2ebd455d6d5d4eff959cd44252",
         "source": "pizz/pizz_bb1_pd.wav",
         "sourceSha1": "c3021294dd176d8e9c3ae6c7c05004480585c1a6",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 841451,
+          "bytes": 42338,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1175,7 +1903,14 @@
         "sha256": "e0aa71719672cd612e0beb34373648d51b73c941101218ff4c777a159ce5a111",
         "source": "pizz/pizz_bb1_fa.wav",
         "sourceSha1": "0af5aa064de95687596cf82abc7e4e673a16b3dd",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 883789,
+          "bytes": 59706,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1192,7 +1927,14 @@
         "sha256": "06cfd7cf2879a03aa9f496ea634c220891e0b29ee1ba2307fdfca2d1b19be40e",
         "source": "pizz/pizz_bb1_fb.wav",
         "sourceSha1": "7a1d35f2d3340a91806972dcc021709f06976fde",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 943495,
+          "bytes": 56559,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1209,7 +1951,14 @@
         "sha256": "135139e20867ba9836bdcb2368bc864c2fed8bac7d7279d556bc79d393c6c01e",
         "source": "pizz/pizz_bb1_fc.wav",
         "sourceSha1": "e2e077bd8dd8a10e478407882b851d0f2b8b2d87",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1000054,
+          "bytes": 59061,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 34,
@@ -1226,7 +1975,14 @@
         "sha256": "e1713564e9e8dd626a3313d23f0602de28ac2d57576c75e931676a7946cdc934",
         "source": "pizz/pizz_bb1_fd.wav",
         "sourceSha1": "c3547d4d489c2bf6129e453e78fd821de777940a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1059115,
+          "bytes": 57656,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1243,7 +1999,14 @@
         "sha256": "b00e3931140a0db85231e8b6491719656795c343262df1a029b89cbe56519118",
         "source": "pizz/pizz_d2_fa.wav",
         "sourceSha1": "3621bf45030c0cfead9b76db79269f403a3df629",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1116771,
+          "bytes": 97036,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1260,7 +2023,14 @@
         "sha256": "22f1a919a3220ae9c75f6ae96ea08eccf06627f8598abc5c75b8c944185f4b5d",
         "source": "pizz/pizz_d2_fb.wav",
         "sourceSha1": "f784417c80002656654a522c8d4927c735492d41",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1213807,
+          "bytes": 96524,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1277,7 +2047,14 @@
         "sha256": "f8dd9a313fd3dc6b1c0b2e915f16cf5d25398d928f18f3849cd20e3cbea07506",
         "source": "pizz/pizz_d2_fc.wav",
         "sourceSha1": "e659905f36306e9814614005b8b6cc551c17e459",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1310331,
+          "bytes": 94091,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1294,7 +2071,14 @@
         "sha256": "db8c8ace7590dc667323f85075c3546a134a5326f088eb792ab107f8b07b4317",
         "source": "pizz/pizz_d2_fd.wav",
         "sourceSha1": "05439e4ebe0298b020692170a18989f323258abc",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1404422,
+          "bytes": 95382,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1311,7 +2095,14 @@
         "sha256": "7c8cb9c779a38838891f2a29825caa739c37cb79d0847a92bcea2bb601409a52",
         "source": "pizz/pizz_d2_pa.wav",
         "sourceSha1": "e66a3acf58cf18e7aad772dfea1fc37b97f66e09",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1499804,
+          "bytes": 94338,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1328,7 +2119,14 @@
         "sha256": "98fca7d317a68b98522397632e1b9d9369447caecceb522ab49c3b25dc631e2a",
         "source": "pizz/pizz_d2_pb.wav",
         "sourceSha1": "9b6b5c3b9488f2d5f2bed8640ed5939ace17e535",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1594142,
+          "bytes": 97779,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1345,7 +2143,14 @@
         "sha256": "dc9de91a9bce74fa34c41c91c78527312e8929028b2ef694f45fb7211d9121bd",
         "source": "pizz/pizz_d2_pc.wav",
         "sourceSha1": "082bc34379bc1d649801b68a835f2476410fc9e2",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1691921,
+          "bytes": 99903,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1362,7 +2167,14 @@
         "sha256": "c3f3d9065d5f3e548aee64a1b3a4b942cfc143aee29ca272f265229025222f4f",
         "source": "pizz/pizz_d2_pd.wav",
         "sourceSha1": "10db18b42fb9de53c6be645c0aa5970a0adcf504",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1791824,
+          "bytes": 98978,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1379,7 +2191,14 @@
         "sha256": "eb42c68b03236557828afa5e2acc1d072d091d6ab340f020e47ff86b81bfd327",
         "source": "pizz/pizz_d2_ma.wav",
         "sourceSha1": "53db9d0c8aca2c23659d1b7d839990f74e206056",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1890802,
+          "bytes": 95997,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1396,7 +2215,14 @@
         "sha256": "01593d5691a1c5102c4de19c96f5da41432dde3a2575913c32ce3980f74715e5",
         "source": "pizz/pizz_d2_mb.wav",
         "sourceSha1": "96d3af8ee18e65c7d1b668cd20ac1113dd8ba43b",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/f05249012f87adc385c58a6d.bin",
+          "offset": 1986799,
+          "bytes": 97376,
+          "total": 2084175,
+          "sha256": "f05249012f87adc385c58a6df741080fe8c3e0d66ceaece797463148bcdfd96b"
+        }
       },
       {
         "root": 38,
@@ -1413,7 +2239,14 @@
         "sha256": "46453632dda01703d9b1515392d21cfd6cc50d81d374080d8c37eae03abcc268",
         "source": "pizz/pizz_d2_mc.wav",
         "sourceSha1": "78e18e60542ca1509fe770176bda41ee40597b2a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 0,
+          "bytes": 98637,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 38,
@@ -1430,7 +2263,14 @@
         "sha256": "78fe9254d002672f253bc7ed0237caf89ea8877ab3defdeccf46de0a71ffb188",
         "source": "pizz/pizz_d2_md.wav",
         "sourceSha1": "5fd824c2d07f2fbee5050b13ee6ee7c06f6d0c41",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 98637,
+          "bytes": 96317,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1447,7 +2287,14 @@
         "sha256": "c7dab9a4fec6cd6fbc1d799e7ad3e8f60201fbde7c060fd723983df8eb3b5fdc",
         "source": "pizz/pizz_f2_pa.wav",
         "sourceSha1": "4a8bbea8417c6a27bb1c9444c74653156b6827d7",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 194954,
+          "bytes": 45352,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1464,7 +2311,14 @@
         "sha256": "9c322173a5043d45c628a6f04f6d2dc529ee2d42defca38a1c3abdad07e88dec",
         "source": "pizz/pizz_f2_pb.wav",
         "sourceSha1": "6427c8645794f1cfbe4baf329ceecf5017c10555",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 240306,
+          "bytes": 50183,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1481,7 +2335,14 @@
         "sha256": "0c68f945d228510fd6f7867883838730fd5f2fcc00d1c35bcdd20e776e65f493",
         "source": "pizz/pizz_f2_pc.wav",
         "sourceSha1": "349cab496ca3b793ccde3a8e09648df06b7b4597",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 290489,
+          "bytes": 57157,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1498,7 +2359,14 @@
         "sha256": "b1232314842229df93c03e5c47f105423cda737ac36ea3f6ee7b94ba2c4ebf3d",
         "source": "pizz/pizz_f2_pd.wav",
         "sourceSha1": "836ddf30121c977ed7107d34429e825fb67a0939",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 347646,
+          "bytes": 52390,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1515,7 +2383,14 @@
         "sha256": "643159ebd6f3a302bee354240b91e8e9309125926ab69830521f7a1983abba95",
         "source": "pizz/pizz_f2_ma.wav",
         "sourceSha1": "9b12fa2366f38f47f62a14793c95526dd34fb281",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 400036,
+          "bytes": 57298,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1532,7 +2407,14 @@
         "sha256": "2c91cc64edd94dcbaadd84ceaf093d522453ae4f18462a2ea173d7b149ab269b",
         "source": "pizz/pizz_f2_mb.wav",
         "sourceSha1": "f23a42f6ff3d165632a75d9b8732c2f74f0c7309",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 457334,
+          "bytes": 56831,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1549,7 +2431,14 @@
         "sha256": "d4007c1c673c5af4651e5646390d23ea56c47748935ba83f2e307702757bef86",
         "source": "pizz/pizz_f2_mc.wav",
         "sourceSha1": "58be71ca61c5d9b4031ef18a9314526df62c4185",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 514165,
+          "bytes": 56843,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1566,7 +2455,14 @@
         "sha256": "17e474592e5d0dbb7d04656c05c771cedf1f5c8ca735ff0c56facb45317b5b54",
         "source": "pizz/pizz_f2_md.wav",
         "sourceSha1": "3ae0a831720f7b42fb518db5a07ab1340d3e17a3",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 571008,
+          "bytes": 54150,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1583,7 +2479,14 @@
         "sha256": "eb25fdea240061e149c6925f4174664cc18d840650dfbd28a16c6136c3ea27b3",
         "source": "pizz/pizz_f2_fa.wav",
         "sourceSha1": "ecffa0194d82f50a97463e5688e904be903b8ae3",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 625158,
+          "bytes": 60409,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1600,7 +2503,14 @@
         "sha256": "b88ccf89b40fe1080baaef63f7b162d176148d140cd9ecea0e1265c033d881ba",
         "source": "pizz/pizz_f2_fb.wav",
         "sourceSha1": "028a0a8cb5ccbb1a869ef3e07dc838ae2c0cd97a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 685567,
+          "bytes": 55268,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1617,7 +2527,14 @@
         "sha256": "af1182a4d5ab2d432ab441799786f36dfb2166aa5c28749475cdc25409b777b0",
         "source": "pizz/pizz_f2_fc.wav",
         "sourceSha1": "78229cdd7847066d62d267a948d67faef65411b3",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 740835,
+          "bytes": 60659,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 41,
@@ -1634,7 +2551,14 @@
         "sha256": "cb689d8e45019978a9c30ba8feb414f55b26e54d70c8dd292a627077fcc032a9",
         "source": "pizz/pizz_f2_fd.wav",
         "sourceSha1": "307849c154a1674933b56369ea16ce50d2cae4f5",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 801494,
+          "bytes": 53625,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1651,7 +2575,14 @@
         "sha256": "df196761cc5672f6310005db74ea5c1b9913242cfca8f1716d6d503422aa66e0",
         "source": "pizz/pizz_a2_pa.wav",
         "sourceSha1": "58db61b2e78f011225fd9ea4d09784c5c8bf0577",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 855119,
+          "bytes": 61578,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1668,7 +2599,14 @@
         "sha256": "9830592ec3e9624cf3d134fdc8654758a41073c8b0aaaa9150f6528fd9681ba8",
         "source": "pizz/pizz_a2_pb.wav",
         "sourceSha1": "2f42fe86b4439655d916c5e6000b4693e360a0ae",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 916697,
+          "bytes": 63368,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1685,7 +2623,14 @@
         "sha256": "0dbd5c38bccb6d36c92900369a66ff3162938b2df7e4c0bfb39927d162280c10",
         "source": "pizz/pizz_a2_pc.wav",
         "sourceSha1": "242bc4665ac7288e768683ada814dc87d92ad619",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 980065,
+          "bytes": 61928,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1702,7 +2647,14 @@
         "sha256": "dad72678209c99a01dadbf4535972df467f3ec623a47847da9160cd239cfe3a4",
         "source": "pizz/pizz_a2_pd.wav",
         "sourceSha1": "f7a0bc4eddb7b38945cfff1b40c6f240b645c9ce",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1041993,
+          "bytes": 61723,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1719,7 +2671,14 @@
         "sha256": "709fa069bc4a9736c647c58d7eeeea62301416604ac66285cc51f93007cfe278",
         "source": "pizz/pizz_a2_ma.wav",
         "sourceSha1": "94ccf048baffade980ee3767ae605a71898cd62d",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1103716,
+          "bytes": 86151,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1736,7 +2695,14 @@
         "sha256": "7aae782fda15268fd144b74127f28dc104bb9b18a05ff39a5a1e848248a62cb7",
         "source": "pizz/pizz_a2_mb.wav",
         "sourceSha1": "77fbc43d79f197b56c75f69e11a9ad0e5f863540",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1189867,
+          "bytes": 82414,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1753,7 +2719,14 @@
         "sha256": "372226228b9c531023b6fa9c9e55f230601e9ae8c1ddf1218a1e11949f337be0",
         "source": "pizz/pizz_a2_mc.wav",
         "sourceSha1": "189cf7a30895f2e960e7968bce3a191deaa96306",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1272281,
+          "bytes": 78158,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1770,7 +2743,14 @@
         "sha256": "73186eec65796b30796b232915abe157fae595fd37e7bf725faba93daee4e8d8",
         "source": "pizz/pizz_a2_md.wav",
         "sourceSha1": "daee22be9038db2db8f9bb6e53af5f0286d7102d",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1350439,
+          "bytes": 78764,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1787,7 +2767,14 @@
         "sha256": "87155d626e036f1ae039ed0df6cda28d4d460849729f7e3585ba81f48b87ba4b",
         "source": "pizz/pizz_a2_fa.wav",
         "sourceSha1": "ac2af8a18cda95876f97594cdd5a8391aab89d1e",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1429203,
+          "bytes": 86587,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1804,7 +2791,14 @@
         "sha256": "3e44f12b15615ddf789824cdb536cbc26e10ef5572f5dc6ef73fa345bfd343bc",
         "source": "pizz/pizz_a2_fb.wav",
         "sourceSha1": "3b388e3a980bf62ee1e84188b4b7a53b710f38af",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1515790,
+          "bytes": 83732,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1821,7 +2815,14 @@
         "sha256": "2a716b48592133254e0bfd86366e250f1b789ded18c5981b8096ade889639926",
         "source": "pizz/pizz_a2_fc.wav",
         "sourceSha1": "294616f4b7c709471547211086ffe034c2dc0d40",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1599522,
+          "bytes": 79604,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 45,
@@ -1838,7 +2839,14 @@
         "sha256": "eeb0b2979014cece35684e10ce65c7ea5a0f56d3bff047b676ee28f6266c0a39",
         "source": "pizz/pizz_a2_fd.wav",
         "sourceSha1": "e5e11607b8e1abced89618fc2a2fbf3167fe0739",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1679126,
+          "bytes": 77885,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 48,
@@ -1855,7 +2863,14 @@
         "sha256": "846755a3f1209ffce67819c3aeabbb62dc9cc9992d60e86775912a8d82b4da01",
         "source": "pizz/pizz_c3_pa.wav",
         "sourceSha1": "f33e5863c264c1dff6aa52c47b3c85a0627a90e1",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1757011,
+          "bytes": 54545,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 48,
@@ -1872,7 +2887,14 @@
         "sha256": "f6c01c1c95dc1be5fc4c30b4a67b0bab1959204eb19ef82d77748b2929c446c1",
         "source": "pizz/pizz_c3_pb.wav",
         "sourceSha1": "798281c1fca2df90181b20fb306bcd3ca4af5e92",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1811556,
+          "bytes": 53003,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 48,
@@ -1889,7 +2911,14 @@
         "sha256": "74b0897c64028bec0d5b4377a40ee88666b8e645b0e063fefaea7f193a915af4",
         "source": "pizz/pizz_c3_pc.wav",
         "sourceSha1": "1b3079389d748ffd1e13600c8a675fe7cf041853",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1864559,
+          "bytes": 56929,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 48,
@@ -1906,7 +2935,14 @@
         "sha256": "ae2c5e3836b06f519bb47cbe047afb9a49cce7bce5da91e96d02364ffe353fae",
         "source": "pizz/pizz_c3_pd.wav",
         "sourceSha1": "f5273cccdfaadec66960184b8591d1c72da16a76",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1921488,
+          "bytes": 57303,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 48,
@@ -1923,7 +2959,14 @@
         "sha256": "ca7cf0bdd845a0ebc6849cb00bb910584a1bac4c126d80dc6528b61e26077030",
         "source": "pizz/pizz_c3_ma.wav",
         "sourceSha1": "c2ed06aaf5ced5fa3349725050b68b3e4563751e",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/9839a6b064da9382adb22cc0.bin",
+          "offset": 1978791,
+          "bytes": 61661,
+          "total": 2040452,
+          "sha256": "9839a6b064da9382adb22cc0d3c365a3f0eea697c2e0d8ebefefd522913550c5"
+        }
       },
       {
         "root": 48,
@@ -1940,7 +2983,14 @@
         "sha256": "561bd5ab85a527c9f9c92f2ab452966dc1bb48927dd8ec0b0fa5c612575e441c",
         "source": "pizz/pizz_c3_mb.wav",
         "sourceSha1": "4fcd67fdc7e37f140d017209d7a33491fc6b98cc",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 0,
+          "bytes": 64809,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 48,
@@ -1957,7 +3007,14 @@
         "sha256": "d7c635e4f4fcc3a8458f685307e70595f24251507531429bc7a1d84b6a25b492",
         "source": "pizz/pizz_c3_mc.wav",
         "sourceSha1": "df9d59a33290a66dd6641f4eaea30abca191aad5",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 64809,
+          "bytes": 64878,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 48,
@@ -1974,7 +3031,14 @@
         "sha256": "930cf0d655dc6a8b88af0415b986a397429c670731467218244891e65622f8c5",
         "source": "pizz/pizz_c3_md.wav",
         "sourceSha1": "1b66bc649d5e61e4760a4453c15957b3a00d5cb5",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 129687,
+          "bytes": 60717,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 48,
@@ -1991,7 +3055,14 @@
         "sha256": "33ba7fde81d1c33a0bb17f7cfb9062f8e87efb508789fda3a8b6f775868884ad",
         "source": "pizz/pizz_c3_fa.wav",
         "sourceSha1": "fd3ddcefada4fc783579d19f78ecf3691f50bb39",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 190404,
+          "bytes": 56050,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 48,
@@ -2008,7 +3079,14 @@
         "sha256": "bce2079f4eac2362bd6d552446ba717a254a3db990a04aa6dae0fca5a9e9c860",
         "source": "pizz/pizz_c3_fb.wav",
         "sourceSha1": "3d88c184f06dd6bbbca2c36d59fe2f393d867e39",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 246454,
+          "bytes": 67489,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 48,
@@ -2025,7 +3103,14 @@
         "sha256": "f432a20a94f7babdfe7568975dab54373c6c4f0019cc5a96cb7f6d07feff9580",
         "source": "pizz/pizz_c3_fc.wav",
         "sourceSha1": "b0ae40d81ea186a6f02449730292bcb89ab9496a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 313943,
+          "bytes": 57446,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 48,
@@ -2042,7 +3127,14 @@
         "sha256": "3f061cf961d198e9cd7324003190b795d58af7e1c78b59e81f6ffd605c61777c",
         "source": "pizz/pizz_c3_fd.wav",
         "sourceSha1": "071663c537e0429d1ef3cda7ad1a0d36bc06904c",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 371389,
+          "bytes": 56820,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2059,7 +3151,14 @@
         "sha256": "47a5f954a8d1cd6c2431a59340d9359e6690ed0b2fdc582ad23ad5ad0dbaa67d",
         "source": "pizz/pizz_e3_pa.wav",
         "sourceSha1": "bb75bd3be3dd5cc4efd598e5435b49ec9c248afb",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 428209,
+          "bytes": 36427,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2076,7 +3175,14 @@
         "sha256": "5ea7245192d03c28fc0cb100add6a2399ca176147c37c7ef9ec5805c488aade4",
         "source": "pizz/pizz_e3_pb.wav",
         "sourceSha1": "ea0d5293103407c1ff36a6f927d2866fdb9a9a3e",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 464636,
+          "bytes": 39434,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2093,7 +3199,14 @@
         "sha256": "e7127d05b16bcb34ed5debe0fb91726448d1bc827b167d595944886dbd9a2e5a",
         "source": "pizz/pizz_e3_pc.wav",
         "sourceSha1": "12116870bfc1cdf05ed9d4aebba9d51aab9754af",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 504070,
+          "bytes": 43654,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2110,7 +3223,14 @@
         "sha256": "a4aca68e6644037221ed8bd34949b52fe9a0550f55a2801cf00acbb1825e9194",
         "source": "pizz/pizz_e3_ma.wav",
         "sourceSha1": "906057607d1b9544e03929b5b4bc5e777a0db7a9",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 547724,
+          "bytes": 48355,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2127,7 +3247,14 @@
         "sha256": "4398128fc581883439cc2d3cbed9e4b12a784b2a3627910d52a53206523cceea",
         "source": "pizz/pizz_e3_mb.wav",
         "sourceSha1": "1f85464a756f0f0215ec412389fac271f25ac9a2",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 596079,
+          "bytes": 47362,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2144,7 +3271,14 @@
         "sha256": "4b107f41ed76b83b7d6b57a440344f02a8509c2a9ba46f2b2c713b85f7539a79",
         "source": "pizz/pizz_e3_mc.wav",
         "sourceSha1": "ea88f405629f5d0f43b35ec464c8e41e0180176a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 643441,
+          "bytes": 48252,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2161,7 +3295,14 @@
         "sha256": "44a7e7a4ad3547d7f0f13ccc12105d6f907041a107ba034db4a68dc3074f0dfa",
         "source": "pizz/pizz_e3_md.wav",
         "sourceSha1": "051410f4f04d64a690457aa1246058b3b9cff0b7",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 691693,
+          "bytes": 45314,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2178,7 +3319,14 @@
         "sha256": "55e0423324e4fff31501a54246930391ad7b083ef302712ae6bef6365d5ff270",
         "source": "pizz/pizz_e3_fa.wav",
         "sourceSha1": "09aa6c9fa7b663b9700602601dd03e92188053c7",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 737007,
+          "bytes": 47306,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2195,7 +3343,14 @@
         "sha256": "0354164d9a77316e13092e7c87649d33e1c7d509740b65688fe17401e23c24eb",
         "source": "pizz/pizz_e3_fb.wav",
         "sourceSha1": "f5c5dcde9cc165aadb859b47b14ac87ab54771d1",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 784313,
+          "bytes": 51405,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2212,7 +3367,14 @@
         "sha256": "e59f4485bd59feec3feb56eb04ac9d3a44f4ccd01c31233059d1a1f3e9db23a6",
         "source": "pizz/pizz_e3_fc.wav",
         "sourceSha1": "fece6d15375c3228b252f272e004dfa3007cf75e",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 835718,
+          "bytes": 50023,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 52,
@@ -2229,7 +3391,14 @@
         "sha256": "ed1c790d8ae93dbdac29db9c7e7857a43f7caff0e2cd05cc5a547dfbc9d5a19e",
         "source": "pizz/pizz_e3_fd.wav",
         "sourceSha1": "b6f70542f80b7014239dfed2a9a60f7c53243dda",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 885741,
+          "bytes": 40276,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2246,7 +3415,14 @@
         "sha256": "f2c922be4325fb62e0ddd0e7bcd53b9a7dcefcb5c8f9672342da432134ed6b65",
         "source": "pizz/pizz_g3_pa.wav",
         "sourceSha1": "da1f3dcb2c7ea80b000bb084759703c94dd4e0ec",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 926017,
+          "bytes": 33608,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2263,7 +3439,14 @@
         "sha256": "73eb2d1174b618123909e372dc7dd6c9dc2f3c1aea0aa3bbca3f7a839166b49c",
         "source": "pizz/pizz_g3_pb.wav",
         "sourceSha1": "14cd99276e65eb29ab65277c7efe567bed339db3",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 959625,
+          "bytes": 35617,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2280,7 +3463,14 @@
         "sha256": "ffba8a01390d5966b9fe017a63186b3df4bc19e9858afb83a2be85dff2f21170",
         "source": "pizz/pizz_g3_pc.wav",
         "sourceSha1": "2623b3f6d713ae47f9c52e70d00b99676f5ccabd",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 995242,
+          "bytes": 26073,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2297,7 +3487,14 @@
         "sha256": "824900bb87fad3a10983b48da27124bc7c52c4c00609a87ee5b4d1f1ca482922",
         "source": "pizz/pizz_g3_pd.wav",
         "sourceSha1": "fdc394ef5a486714632fb49b27cd752af663dcd7",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1021315,
+          "bytes": 21328,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2314,7 +3511,14 @@
         "sha256": "e640234698295e9a6825e8315e91539089c9ae8aa769e2c6df6ebda191c1d49a",
         "source": "pizz/pizz_g3_ma.wav",
         "sourceSha1": "4e695e9779bbd1690c6612c9f209761efb7ceeec",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1042643,
+          "bytes": 46130,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2331,7 +3535,14 @@
         "sha256": "02d0040f44a54968ce6cc46e1e90f8cec1ea006b25ce397c7e1e371e8c82522e",
         "source": "pizz/pizz_g3_mb.wav",
         "sourceSha1": "dea935b6d855459a2d7653539149694c2fcae3c4",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1088773,
+          "bytes": 42326,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2348,7 +3559,14 @@
         "sha256": "16b2e5896285202a67c96b6c2caab26c28bb4b2233a55b1e0e8c68036946c04d",
         "source": "pizz/pizz_g3_mc.wav",
         "sourceSha1": "59f08cbae839e701d51bedbcee12a208154ffc1e",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1131099,
+          "bytes": 41760,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2365,7 +3583,14 @@
         "sha256": "0592c9c2831c6011abe10426da831b2db9870797ded42597ea466f2a0ec8b76c",
         "source": "pizz/pizz_g3_md.wav",
         "sourceSha1": "7a2db4d36954c4aa7a6ed1e005dc791c0002078f",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1172859,
+          "bytes": 30694,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2382,7 +3607,14 @@
         "sha256": "e9f8adbd70759ab5cfa36a6ce46d9547acb9cd4958a3c30b19f37c76a2306282",
         "source": "pizz/pizz_g3_fa.wav",
         "sourceSha1": "6ee6dcc652c16039e3191fb1e4d15c2c147fe2e5",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1203553,
+          "bytes": 37409,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2399,7 +3631,14 @@
         "sha256": "a777b602cad4b765647f2c2acc38954a825e33c7d11f8756251404342ffa0f1a",
         "source": "pizz/pizz_g3_fb.wav",
         "sourceSha1": "fddd2efa18d72868dbe9ae3ad9ae3f35cef473a1",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1240962,
+          "bytes": 39512,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2416,7 +3655,14 @@
         "sha256": "b8cf672fac3e297dc005f9dfc5a0a07300e53887478469b14ad89c2273df5224",
         "source": "pizz/pizz_g3_fc.wav",
         "sourceSha1": "5796255144fdba6e24e47b1ca448657afb1ee8ce",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1280474,
+          "bytes": 38365,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 55,
@@ -2433,7 +3679,14 @@
         "sha256": "a52a9c2faf0cc145a08cd87abcd1a69b3dffe1af571aca272b30789b6d7b501e",
         "source": "pizz/pizz_g3_fd.wav",
         "sourceSha1": "204c5e0bdb6a76fadc0ec97ac2b16e9551d99292",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1318839,
+          "bytes": 38910,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2450,7 +3703,14 @@
         "sha256": "c848f0c8deac29e5d67ee458bc739e82ac1967df171a997f94512c6fe3bae26e",
         "source": "pizz/pizz_a3_pa.wav",
         "sourceSha1": "9199cec507b0e46a69204ef9887673725d1a7d51",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1357749,
+          "bytes": 27634,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2467,7 +3727,14 @@
         "sha256": "e4e1895f3349ab06ecb37eb8488b18d06de1c974ca42d845fc778efd988fc36a",
         "source": "pizz/pizz_a3_pb.wav",
         "sourceSha1": "a84e5f2acb5c4b7db983f0eca17de792a6c625e9",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1385383,
+          "bytes": 25915,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2484,7 +3751,14 @@
         "sha256": "739b07bb6b30fb88e0087cd44a229c84a946d3bd76e481638b19b493553a923d",
         "source": "pizz/pizz_a3_pc.wav",
         "sourceSha1": "8db8b90cd177768d9f1385fa7a51d3276cffbaaf",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1411298,
+          "bytes": 26662,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2501,7 +3775,14 @@
         "sha256": "1a158d8552e9962f1a148bb4160812455a08074451968cb7bf628f18b9f03e14",
         "source": "pizz/pizz_a3_pd.wav",
         "sourceSha1": "76cd0e2d55ac61e144e3468100331882775ee4c7",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1437960,
+          "bytes": 27378,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2518,7 +3799,14 @@
         "sha256": "33dc2473c3684d9773ba7829dff41818d6c5f0b604d859dd4dff01e9fbb5315b",
         "source": "pizz/pizz_a3_ma.wav",
         "sourceSha1": "f0280f71288245e97da9fb4d1f4dc0fd69526492",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1465338,
+          "bytes": 24539,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2535,7 +3823,14 @@
         "sha256": "ad6f6403a7e962486c64c4c5d59f1a6b38d76228cc1689624192d546d66518bf",
         "source": "pizz/pizz_a3_mb.wav",
         "sourceSha1": "13d711debcd12453e96bef66f83cb98b2a665163",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1489877,
+          "bytes": 25080,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2552,7 +3847,14 @@
         "sha256": "e9fcb413a9207f69417f9f30d6977d6eec588f1c5a05445b9628799545dca18a",
         "source": "pizz/pizz_a3_mc.wav",
         "sourceSha1": "8e7fade4feabca61a2c1b860808cdf64a8b1713a",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1514957,
+          "bytes": 26476,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2569,7 +3871,14 @@
         "sha256": "162d77867fa39ff9dd553968458351878993843bbf72ee657c8159510da5a9e7",
         "source": "pizz/pizz_a3_md.wav",
         "sourceSha1": "f654dc577c6320f6c2b345bc2e5e6a0ca6170b8d",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1541433,
+          "bytes": 26902,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2586,7 +3895,14 @@
         "sha256": "53a4dd6c785722e3f0c55acdd602275300989c8d4210d102d6e6deef4fd2e2f9",
         "source": "pizz/pizz_a3_fa.wav",
         "sourceSha1": "66c5131f16227f3cf414f88809471cd0b9a92ca8",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1568335,
+          "bytes": 26924,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2603,7 +3919,14 @@
         "sha256": "3c6ed161bca65978a74d967ea8bff9c6e6d054ff1c472159f0db0270b1d185a2",
         "source": "pizz/pizz_a3_fb.wav",
         "sourceSha1": "1194cdff51899e6cdf5ffc368f60dfafd86a56a9",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1595259,
+          "bytes": 27299,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2620,7 +3943,14 @@
         "sha256": "4092ebddab2c81a5e17f94852b8e38621a3eb5bdf7a5dfad561df8529bb85218",
         "source": "pizz/pizz_a3_fc.wav",
         "sourceSha1": "ce4ecd7052fcb21559ed18416699d034fcdfd942",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1622558,
+          "bytes": 26813,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       },
       {
         "root": 57,
@@ -2637,7 +3967,14 @@
         "sha256": "cd777f981f21a7dc801a2342eb67b080b57c190e61f659de568b5ecfdcef995a",
         "source": "pizz/pizz_a3_fd.wav",
         "sourceSha1": "854971fd027c54d0d4dbf06b082141d224be6c62",
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/76cb8329b75ff768e90f91e7.bin",
+          "offset": 1649371,
+          "bytes": 26480,
+          "total": 1675851,
+          "sha256": "76cb8329b75ff768e90f91e73a063e374c606a0bab677eb0673385c1ee2ab9a5"
+        }
       }
     ],
     "ride": [
@@ -2652,7 +3989,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl1_rr1.flac",
         "sourceSha1": "aff84ed9a051aabe7582efecfbe8f46ca35e24df",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 0,
+          "bytes": 117267,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2665,7 +4009,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl1_rr2.flac",
         "sourceSha1": "34f479c844eabaa7ff1440310fc42fa5b467c638",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 117267,
+          "bytes": 118844,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2678,7 +4029,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl1_rr3.flac",
         "sourceSha1": "4b70fdb30c744d66388adc0d6e4092cc0e755dcd",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 236111,
+          "bytes": 118466,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2691,7 +4049,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl1_rr4.flac",
         "sourceSha1": "57d64cca0cac9804669d65eb65a133f1746df1f2",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 354577,
+          "bytes": 117420,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2704,7 +4069,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl2_rr1.flac",
         "sourceSha1": "7bd3f5b5998be54c876097ff622598b2587b39a3",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 471997,
+          "bytes": 119016,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2717,7 +4089,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl2_rr2.flac",
         "sourceSha1": "03fafaa977b558d53caed373cda79cfe89fdb0e6",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 591013,
+          "bytes": 118646,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2730,7 +4109,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl2_rr3.flac",
         "sourceSha1": "412dfbba709cdcbeda088aa613f6e80da6482ac8",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 709659,
+          "bytes": 119146,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2743,7 +4129,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl2_rr4.flac",
         "sourceSha1": "37d7ac587ba306837cc14cfcb1466d094f3bb535",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 828805,
+          "bytes": 120387,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2756,7 +4149,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl3_rr1.flac",
         "sourceSha1": "11b81972377915468bcf033785d313d2a7665b31",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 949192,
+          "bytes": 119422,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2769,7 +4169,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl3_rr2.flac",
         "sourceSha1": "7eb3b0ef766a8fe81cb6e7c9517a295731982a04",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 1068614,
+          "bytes": 119264,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2782,7 +4189,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl3_rr3.flac",
         "sourceSha1": "c44542f02348ac68fc285c31c7360b1de15232f6",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 1187878,
+          "bytes": 119459,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       },
       {
         "root": 0,
@@ -2795,7 +4209,14 @@
         "source": "Samples/oh/ride/oh_ride_ride_vl3_rr4.flac",
         "sourceSha1": "bfa713d5679989101fba959bf591a133e8e0b992",
         "gain": 28.39890055657159,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/1f5019845cdf0417396bf4f7.bin",
+          "offset": 1307337,
+          "bytes": 121057,
+          "total": 1428394,
+          "sha256": "1f5019845cdf0417396bf4f7ecb55513c7e30e3f151698f98246a0de9cee1139"
+        }
       }
     ],
     "hat": [
@@ -2810,7 +4231,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl1_rr1.flac",
         "sourceSha1": "7b98abd01698cfd114c60fff058e55e7cc6e63fb",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 0,
+          "bytes": 17482,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2823,7 +4251,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl1_rr2.flac",
         "sourceSha1": "0cfca98b443cbe3d653bf0e185969b83ee6528fc",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 17482,
+          "bytes": 13263,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2836,7 +4271,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl1_rr3.flac",
         "sourceSha1": "9eefc603b73440437aee33f7d12425655cfa5826",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 30745,
+          "bytes": 15489,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2849,7 +4291,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl1_rr4.flac",
         "sourceSha1": "2c760483463ddc504e401cf65aaf9fafed677d06",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 46234,
+          "bytes": 14264,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2862,7 +4311,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl2_rr1.flac",
         "sourceSha1": "0dd2c1a05176140352a6fb18cbc8cac86f94a5e0",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 60498,
+          "bytes": 13926,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2875,7 +4331,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl2_rr2.flac",
         "sourceSha1": "c31f6fcba85968e8174c1668bde67fe17d80fcb5",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 74424,
+          "bytes": 14471,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2888,7 +4351,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl2_rr3.flac",
         "sourceSha1": "2a4f1da5a4157244c9ee0116940cb45bdaba6b71",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 88895,
+          "bytes": 17290,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2901,7 +4371,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl2_rr4.flac",
         "sourceSha1": "0a7cfedd1094de17c85723aad38f48513542bb5f",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 106185,
+          "bytes": 16233,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2914,7 +4391,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl3_rr1.flac",
         "sourceSha1": "c7f1ee86c09041eeaf3e374b74877e07f30d225c",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 122418,
+          "bytes": 16544,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2927,7 +4411,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl3_rr2.flac",
         "sourceSha1": "bf1ae12c2f96bac086509ed8139afc1949f7fbb7",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 138962,
+          "bytes": 16951,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2940,7 +4431,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl3_rr3.flac",
         "sourceSha1": "219f572818fc646ac067a2e0d7458cd8ec135f24",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 155913,
+          "bytes": 17548,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2953,7 +4451,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl3_rr4.flac",
         "sourceSha1": "0589e187a3afa4e0f277db4e22913cc5ae187c37",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 173461,
+          "bytes": 17721,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2966,7 +4471,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl4_rr1.flac",
         "sourceSha1": "bc44dee816193be60e66dc631e7db126d29bd748",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 191182,
+          "bytes": 17180,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2979,7 +4491,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl4_rr2.flac",
         "sourceSha1": "51f22f67572841dc5b15034a6e6e975598b9e18d",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 208362,
+          "bytes": 16850,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -2992,7 +4511,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl4_rr3.flac",
         "sourceSha1": "3964643c13017f890d34ebcf72b8291dc3e09c18",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 225212,
+          "bytes": 17963,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       },
       {
         "root": 0,
@@ -3005,7 +4531,14 @@
         "source": "Samples/oh/hh/oh_hh_closed_vl4_rr4.flac",
         "sourceSha1": "5fc1bdda967e77baeb8accb908b7a2a87948b0fc",
         "gain": 32,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/3b9e2e57af501c890e55366c.bin",
+          "offset": 243175,
+          "bytes": 18528,
+          "total": 261703,
+          "sha256": "3b9e2e57af501c890e55366c5be747860aa3809671e5e977bd141e22085c5769"
+        }
       }
     ],
     "pedal": [
@@ -3020,7 +4553,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl1_rr1.flac",
         "sourceSha1": "0aae7805e438db2c691edd7165119152adf28e44",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 0,
+          "bytes": 41933,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3033,7 +4573,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl1_rr2.flac",
         "sourceSha1": "9ab1699459341040c9691ea7e528e1e3923932ff",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 41933,
+          "bytes": 37417,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3046,7 +4593,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl1_rr3.flac",
         "sourceSha1": "c2ae2d4d379b6ca2e9e3f28a7ff30b6612b2b09a",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 79350,
+          "bytes": 39489,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3059,7 +4613,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl1_rr4.flac",
         "sourceSha1": "d1f23c12eb56fd4a0f367f2052c3d396765992d6",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 118839,
+          "bytes": 44411,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3072,7 +4633,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl2_rr1.flac",
         "sourceSha1": "02ab0834f0ef892ff10bce53b0fb746259987f1e",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 163250,
+          "bytes": 44314,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3085,7 +4653,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl2_rr2.flac",
         "sourceSha1": "feffe245bd7a3123a2e07bb28fbc85782111ae44",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 207564,
+          "bytes": 39820,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3098,7 +4673,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl2_rr3.flac",
         "sourceSha1": "0ac49a732459282ae3685a1bd96fb15d3a5e0b9d",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 247384,
+          "bytes": 41869,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3111,7 +4693,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl2_rr4.flac",
         "sourceSha1": "18d979e99f4fdebc11ce28cb1a7bf190406dcd54",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 289253,
+          "bytes": 42863,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3124,7 +4713,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl3_rr1.flac",
         "sourceSha1": "b04694f0d97136ef5e17555d20e8fb1b421ed8b4",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 332116,
+          "bytes": 44415,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3137,7 +4733,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl3_rr2.flac",
         "sourceSha1": "95a807856df71ba4d07eef217945a1a60099bfc1",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 376531,
+          "bytes": 44070,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3150,7 +4753,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl3_rr3.flac",
         "sourceSha1": "c2486f403b1d91b85752e8c9faf9232527b77624",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 420601,
+          "bytes": 45240,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       },
       {
         "root": 0,
@@ -3163,7 +4773,14 @@
         "source": "Samples/oh/hh/oh_hh_pedal_vl3_rr4.flac",
         "sourceSha1": "1f991a3c46a1eb4ef5f7cac404e2d72a718a938d",
         "gain": 28.86818738353088,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/debef1cb65653949e0ba4182.bin",
+          "offset": 465841,
+          "bytes": 44280,
+          "total": 510121,
+          "sha256": "debef1cb65653949e0ba4182618c0fb0f2b9bc43ebcd899528d9e1dce955b98f"
+        }
       }
     ],
     "snare": [
@@ -3178,7 +4795,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl1.flac",
         "sourceSha1": "bdcb995e81b4b0b25ca19a37f2fa6a8564790abf",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 0,
+          "bytes": 41338,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3191,7 +4815,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl2.flac",
         "sourceSha1": "c3939b7a9f5ff87ea326a08d95fc8c52e33ef177",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 41338,
+          "bytes": 34897,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3204,7 +4835,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl3.flac",
         "sourceSha1": "b72ddae8bb4697c97a0cae387605207de6c6462f",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 76235,
+          "bytes": 43746,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3217,7 +4855,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl4.flac",
         "sourceSha1": "02c454f85a64772beb9e1b24d15f7e408e2be45f",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 119981,
+          "bytes": 32370,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3230,7 +4875,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl5.flac",
         "sourceSha1": "96e192141df35b04fc5db8aae6c48d97a543942b",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 152351,
+          "bytes": 33652,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3243,7 +4895,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl6.flac",
         "sourceSha1": "164c00d72af0d17e6169d4e0536146443e4777e3",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 186003,
+          "bytes": 31721,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3256,7 +4915,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl7.flac",
         "sourceSha1": "faf0dd6f054ba99b74c45bb0cd8c1a635c3ae924",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 217724,
+          "bytes": 33544,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3269,7 +4935,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl8.flac",
         "sourceSha1": "fc4497dcb4a915594e680ea39042ed8996b91a22",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 251268,
+          "bytes": 40449,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3282,7 +4955,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl9.flac",
         "sourceSha1": "a720872a343c1e9b929e804f751b70d47d897d14",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 291717,
+          "bytes": 35853,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3295,7 +4975,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl10.flac",
         "sourceSha1": "86cdd7e1f78aaabd052cce73aca6b09aba56604f",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 327570,
+          "bytes": 41428,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3308,7 +4995,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl11.flac",
         "sourceSha1": "83b305ed9bc7b58f9075c138862d76493aa1ef24",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 368998,
+          "bytes": 37731,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3321,7 +5015,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl12.flac",
         "sourceSha1": "1e1f989a355ad0e68daf3bef9f2c61e4bab40d7d",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 406729,
+          "bytes": 33729,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3334,7 +5035,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl13.flac",
         "sourceSha1": "6d663cfc38efd061e9992aa9d261218115adde50",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 440458,
+          "bytes": 35589,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3347,7 +5055,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl14.flac",
         "sourceSha1": "732b70fdad78f595e1f102c5a0dcc0be3c6e9a06",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 476047,
+          "bytes": 42186,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3360,7 +5075,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl15.flac",
         "sourceSha1": "434bcdee85a2dbee7735639d9477e07e4cff3405",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 518233,
+          "bytes": 35863,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3373,7 +5095,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl16.flac",
         "sourceSha1": "9727695ab63a4cd9691b6d5763d3522a5d0cecdd",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 554096,
+          "bytes": 35829,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3386,7 +5115,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl17.flac",
         "sourceSha1": "840cda25e12f7007921107ca65ae47cda5143917",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 589925,
+          "bytes": 34885,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3399,7 +5135,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl18.flac",
         "sourceSha1": "b63be13d12081dee2f0fe8ef12a2b508ce9f7346",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 624810,
+          "bytes": 36606,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3412,7 +5155,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl19.flac",
         "sourceSha1": "0410e2f7e9a9c6030cf8f7ec75e31653c6e645f3",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 661416,
+          "bytes": 34862,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3425,7 +5175,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl20.flac",
         "sourceSha1": "919809a31f24f5ee9bdb1a237a10a7ba324a46b9",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 696278,
+          "bytes": 40523,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3438,7 +5195,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl21.flac",
         "sourceSha1": "85f7452b456b9df7a35d2bc290b6c13d655413c2",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 736801,
+          "bytes": 32275,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3451,7 +5215,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl22.flac",
         "sourceSha1": "9814ba877ea993ff07d149cfb669287d37f52855",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 769076,
+          "bytes": 38069,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3464,7 +5235,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl23.flac",
         "sourceSha1": "0f1d69e7e83ef24b9122a6ac6aecd2607bff4df5",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 807145,
+          "bytes": 42379,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3477,7 +5255,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl24.flac",
         "sourceSha1": "5aa37634dda8316e16b65b54db65f4861133f6cd",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 849524,
+          "bytes": 37626,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3490,7 +5275,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl25.flac",
         "sourceSha1": "250a8bfbfe310bd8cad0ffef036403d142541ab7",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 887150,
+          "bytes": 42602,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3503,7 +5295,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl26.flac",
         "sourceSha1": "db39451417bbd5b2230025f3416974ee6b57b21a",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 929752,
+          "bytes": 37838,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3516,7 +5315,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl27.flac",
         "sourceSha1": "4a0ba29a46a2c64fa16b59b5ffc727055bf6dfaf",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 967590,
+          "bytes": 35827,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3529,7 +5335,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl28.flac",
         "sourceSha1": "b98a88711d2be5f4183d0ae1999e3856c319b3d8",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1003417,
+          "bytes": 40970,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3542,7 +5355,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl29.flac",
         "sourceSha1": "123a0afd09a01623f315f2f0c64bdb01d68942bd",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1044387,
+          "bytes": 42559,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3555,7 +5375,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl30.flac",
         "sourceSha1": "2203d5f3920fefcec2fc6872978c1f4decae0590",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1086946,
+          "bytes": 43873,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3568,7 +5395,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl31.flac",
         "sourceSha1": "10718438af2d6b1f8c168d5a6f848d0f9ab3d670",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1130819,
+          "bytes": 43409,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3581,7 +5415,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl32.flac",
         "sourceSha1": "cc3b0c19455e1938e53f6218a78cc458e47ff7c7",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1174228,
+          "bytes": 43832,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3594,7 +5435,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl33.flac",
         "sourceSha1": "84e79a404b8f16a34ec3fc4fac62a0c6b5009cf0",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1218060,
+          "bytes": 44405,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3607,7 +5455,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl34.flac",
         "sourceSha1": "df63fba7a1c444121b94a4d15371005eee250489",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1262465,
+          "bytes": 43789,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3620,7 +5475,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl35.flac",
         "sourceSha1": "a040f7888cc27efcd58d928c1b2f3e756f94dd6c",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1306254,
+          "bytes": 43023,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       },
       {
         "root": 0,
@@ -3633,7 +5495,14 @@
         "source": "Samples/oh/snare/oh_snare_center_vl36.flac",
         "sourceSha1": "a515221413f221229605be4735c8ddcafcfe19d3",
         "gain": 3.7762821795398867,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/80299957377286cd56910be6.bin",
+          "offset": 1349277,
+          "bytes": 43014,
+          "total": 1392291,
+          "sha256": "80299957377286cd56910be60c44f2aee4179ab606cd3e1fd1bc94b6352b73cb"
+        }
       }
     ],
     "kick": [
@@ -3643,7 +5512,14 @@
         "rr": 0,
         "file": "kick-0-38-0.m4a",
         "sha256": "af8733b7b1b0a8121a624985d3a9a0a5f445b080aa00f4a9b50029c0c0900c19",
-        "bytes": 41611
+        "bytes": 41611,
+        "pack": {
+          "file": "packs/ec9c4b432bd279682b29f170.bin",
+          "offset": 0,
+          "bytes": 41611,
+          "total": 178355,
+          "sha256": "ec9c4b432bd279682b29f1704874dd3af8629160501285bc8e3d8c3b9fb20ac7"
+        }
       },
       {
         "root": 0,
@@ -3651,7 +5527,14 @@
         "rr": 1,
         "file": "kick-0-38-1.m4a",
         "sha256": "b744d750f3e8c38ee5026d4f1b8d1f3243b9493f2ee7a6e253be1fe184f63fcb",
-        "bytes": 39455
+        "bytes": 39455,
+        "pack": {
+          "file": "packs/ec9c4b432bd279682b29f170.bin",
+          "offset": 41611,
+          "bytes": 39455,
+          "total": 178355,
+          "sha256": "ec9c4b432bd279682b29f1704874dd3af8629160501285bc8e3d8c3b9fb20ac7"
+        }
       },
       {
         "root": 0,
@@ -3659,7 +5542,14 @@
         "rr": 0,
         "file": "kick-0-75-0.m4a",
         "sha256": "962ba0fd41a0f41b370f8e2c800c0a1e5cd3940206219f290058b3410bc6cccf",
-        "bytes": 47390
+        "bytes": 47390,
+        "pack": {
+          "file": "packs/ec9c4b432bd279682b29f170.bin",
+          "offset": 81066,
+          "bytes": 47390,
+          "total": 178355,
+          "sha256": "ec9c4b432bd279682b29f1704874dd3af8629160501285bc8e3d8c3b9fb20ac7"
+        }
       },
       {
         "root": 0,
@@ -3667,7 +5557,14 @@
         "rr": 1,
         "file": "kick-0-75-1.m4a",
         "sha256": "e405dcf85599468c1e6d1438f471501ae0eba7867e204ac959a1aecf3a5a65b9",
-        "bytes": 49899
+        "bytes": 49899,
+        "pack": {
+          "file": "packs/ec9c4b432bd279682b29f170.bin",
+          "offset": 128456,
+          "bytes": 49899,
+          "total": 178355,
+          "sha256": "ec9c4b432bd279682b29f1704874dd3af8629160501285bc8e3d8c3b9fb20ac7"
+        }
       }
     ],
     "rim": [
@@ -3677,7 +5574,14 @@
         "rr": 0,
         "file": "rim-0-38-0.m4a",
         "sha256": "5ab2aabc0ef11a593f1b445784fa2694800f52191335550fe13048cd6ebc5608",
-        "bytes": 49959
+        "bytes": 49959,
+        "pack": {
+          "file": "packs/bbde78e4178c64e956eb5f4b.bin",
+          "offset": 0,
+          "bytes": 49959,
+          "total": 302854,
+          "sha256": "bbde78e4178c64e956eb5f4b31fa1089113da70d9f1cfe71c9d12f51f2593ab9"
+        }
       },
       {
         "root": 0,
@@ -3685,7 +5589,14 @@
         "rr": 1,
         "file": "rim-0-38-1.m4a",
         "sha256": "a64ad6864b85061ac9f38bef7256e5c286496d392fe62255338a57383e26eb01",
-        "bytes": 47751
+        "bytes": 47751,
+        "pack": {
+          "file": "packs/bbde78e4178c64e956eb5f4b.bin",
+          "offset": 49959,
+          "bytes": 47751,
+          "total": 302854,
+          "sha256": "bbde78e4178c64e956eb5f4b31fa1089113da70d9f1cfe71c9d12f51f2593ab9"
+        }
       },
       {
         "root": 0,
@@ -3693,7 +5604,14 @@
         "rr": 0,
         "file": "rim-0-75-0.m4a",
         "sha256": "a64ad6864b85061ac9f38bef7256e5c286496d392fe62255338a57383e26eb01",
-        "bytes": 47751
+        "bytes": 47751,
+        "pack": {
+          "file": "packs/bbde78e4178c64e956eb5f4b.bin",
+          "offset": 97710,
+          "bytes": 47751,
+          "total": 302854,
+          "sha256": "bbde78e4178c64e956eb5f4b31fa1089113da70d9f1cfe71c9d12f51f2593ab9"
+        }
       },
       {
         "root": 0,
@@ -3701,7 +5619,14 @@
         "rr": 1,
         "file": "rim-0-75-1.m4a",
         "sha256": "5f3e84301cb89af02c8fc8197fbef739330b8ecb6ba4ce417c885d747af4740d",
-        "bytes": 49718
+        "bytes": 49718,
+        "pack": {
+          "file": "packs/bbde78e4178c64e956eb5f4b.bin",
+          "offset": 145461,
+          "bytes": 49718,
+          "total": 302854,
+          "sha256": "bbde78e4178c64e956eb5f4b31fa1089113da70d9f1cfe71c9d12f51f2593ab9"
+        }
       },
       {
         "root": 0,
@@ -3709,7 +5634,14 @@
         "rr": 0,
         "file": "rim-0-112-0.m4a",
         "sha256": "5f3e84301cb89af02c8fc8197fbef739330b8ecb6ba4ce417c885d747af4740d",
-        "bytes": 49718
+        "bytes": 49718,
+        "pack": {
+          "file": "packs/bbde78e4178c64e956eb5f4b.bin",
+          "offset": 195179,
+          "bytes": 49718,
+          "total": 302854,
+          "sha256": "bbde78e4178c64e956eb5f4b31fa1089113da70d9f1cfe71c9d12f51f2593ab9"
+        }
       },
       {
         "root": 0,
@@ -3717,7 +5649,14 @@
         "rr": 1,
         "file": "rim-0-112-1.m4a",
         "sha256": "dec17c6c0284bc5942dd34012f6c7ca49881e31557f184737c8637f437ebca3f",
-        "bytes": 57957
+        "bytes": 57957,
+        "pack": {
+          "file": "packs/bbde78e4178c64e956eb5f4b.bin",
+          "offset": 244897,
+          "bytes": 57957,
+          "total": 302854,
+          "sha256": "bbde78e4178c64e956eb5f4b31fa1089113da70d9f1cfe71c9d12f51f2593ab9"
+        }
       }
     ],
     "rideBell": [
@@ -3732,7 +5671,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl1_rr1.flac",
         "sourceSha1": "95f7c62fa3f122d30fb4dfb4bc19897f7a30de75",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 0,
+          "bytes": 116850,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3745,7 +5691,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl1_rr2.flac",
         "sourceSha1": "7ea28d4f0b95ca4a343180703a8162a2cef2a370",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 116850,
+          "bytes": 110017,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3758,7 +5711,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl1_rr3.flac",
         "sourceSha1": "5324c9172292b0b9c743c740a8b3e3e54a61190b",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 226867,
+          "bytes": 117011,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3771,7 +5731,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl2_rr1.flac",
         "sourceSha1": "cb62785f95e29a240efd9c26ac2876b84ba5d504",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 343878,
+          "bytes": 116776,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3784,7 +5751,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl2_rr2.flac",
         "sourceSha1": "b421eca320539096a3a347e817f22128b0cea145",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 460654,
+          "bytes": 117134,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3797,7 +5771,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl2_rr3.flac",
         "sourceSha1": "2d0f22ad68dacc4490d7f4acb6c7c6fcb29e8220",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 577788,
+          "bytes": 117424,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3810,7 +5791,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl3_rr1.flac",
         "sourceSha1": "2bd256a7c5cae3de0fe854b6388d2fbc06c32f03",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 695212,
+          "bytes": 120081,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3823,7 +5811,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl3_rr2.flac",
         "sourceSha1": "e717207aebfc47fbd298daab5a5256013e34b9f8",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 815293,
+          "bytes": 119147,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       },
       {
         "root": 0,
@@ -3836,7 +5831,14 @@
         "source": "Samples/oh/ride/oh_ride_bell_vl3_rr3.flac",
         "sourceSha1": "7bcbc79b7de9fecd52f77038f1079749b3d967de",
         "gain": 23.171006650596485,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/a212b0a8bc6812664d4c54e1.bin",
+          "offset": 934440,
+          "bytes": 117998,
+          "total": 1052438,
+          "sha256": "a212b0a8bc6812664d4c54e1d3a02138a05cd9ee1f38b1c3dc7f52380dda777b"
+        }
       }
     ],
     "openHat": [
@@ -3851,7 +5853,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl1_rr1.flac",
         "sourceSha1": "530c565d8821e88fa05bb92bae249eca51729d8b",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 0,
+          "bytes": 121064,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3864,7 +5873,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl1_rr2.flac",
         "sourceSha1": "ef14a8efcc1a1044b1420fc0d317d3d328f27d6c",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 121064,
+          "bytes": 121115,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3877,7 +5893,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl1_rr3.flac",
         "sourceSha1": "e721e6f7be099b56baa7e3700921d0bfcec101e0",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 242179,
+          "bytes": 120077,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3890,7 +5913,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl2_rr1.flac",
         "sourceSha1": "5bf1aa91c0a148c6f41d492c7c70dfafae77631a",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 362256,
+          "bytes": 120382,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3903,7 +5933,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl2_rr2.flac",
         "sourceSha1": "362b3662725f89c1bfed1bd58b79897cc5a75f83",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 482638,
+          "bytes": 120283,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3916,7 +5953,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl2_rr3.flac",
         "sourceSha1": "30ddd31fb7f85d4e54e0da6fd52661fa1e0fcc7d",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 602921,
+          "bytes": 118249,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3929,7 +5973,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl3_rr1.flac",
         "sourceSha1": "9194935cb0a4641ddc5095ac1ae414708652a2ca",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 721170,
+          "bytes": 118500,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3942,7 +5993,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl3_rr2.flac",
         "sourceSha1": "d3b8074d785c30143f7236289ad9365ea0eca0dc",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 839670,
+          "bytes": 120596,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3955,7 +6013,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl3_rr3.flac",
         "sourceSha1": "b28a961985ffe740f7076244370ccbdc65d515de",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 960266,
+          "bytes": 118861,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3968,7 +6033,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl4_rr1.flac",
         "sourceSha1": "effd72ef941529b3c253e40f3da30543a496c4e2",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 1079127,
+          "bytes": 120982,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3981,7 +6053,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl4_rr2.flac",
         "sourceSha1": "7f753025311f0c1f10dd276bbd5149275535f84f",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 1200109,
+          "bytes": 120967,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       },
       {
         "root": 0,
@@ -3994,7 +6073,14 @@
         "source": "Samples/oh/hh/oh_hh_open_vl4_rr3.flac",
         "sourceSha1": "1c158e0619747a2645bf4e9bf236ac299e3f6462",
         "gain": 29.324583703111127,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/aa38e29a09a26bc774169e8d.bin",
+          "offset": 1321076,
+          "bytes": 119166,
+          "total": 1440242,
+          "sha256": "aa38e29a09a26bc774169e8d267dabe01a10398ffc6c94f26040aed7808131eb"
+        }
       }
     ],
     "tom": [
@@ -4009,7 +6095,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl1.flac",
         "sourceSha1": "e17511a75cb9b1c89b2153a60cd86267934b1684",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 0,
+          "bytes": 44646,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4022,7 +6115,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl2.flac",
         "sourceSha1": "25defd1feef2b4bb87d6b7359a89feb3bf0786c0",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 44646,
+          "bytes": 45011,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4035,7 +6135,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl3.flac",
         "sourceSha1": "fdba450713772bb9446d792fa06ca56c7584ed30",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 89657,
+          "bytes": 45207,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4048,7 +6155,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl4.flac",
         "sourceSha1": "da1b5504789de2f4caef0f129c9a4c6efc9b5daf",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 134864,
+          "bytes": 44028,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4061,7 +6175,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl5.flac",
         "sourceSha1": "a5219339852336be5b1c7034cd4c9d91b1d1d421",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 178892,
+          "bytes": 44894,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4074,7 +6195,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl6.flac",
         "sourceSha1": "24b0810318fed359ee9f44e261c54e19dab88dc5",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 223786,
+          "bytes": 45393,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4087,7 +6215,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl7.flac",
         "sourceSha1": "3daa6e12d291a3a7c8c5fec68ce55352c7f6a9f6",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 269179,
+          "bytes": 44231,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4100,7 +6235,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl8.flac",
         "sourceSha1": "cc56d19a8330546cc7eacc60fbdd02e0ef1e589a",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 313410,
+          "bytes": 44888,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4113,7 +6255,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl9.flac",
         "sourceSha1": "c4ab3aa78c0f2ece1a1f907bfefa1c51bdab7726",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 358298,
+          "bytes": 44713,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4126,7 +6275,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl10.flac",
         "sourceSha1": "7ee61009bf0cc55ca0c1306d064f8207ac997b1c",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 403011,
+          "bytes": 44348,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4139,7 +6295,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl11.flac",
         "sourceSha1": "243087c9c8fc5544c8da0dc3d80f1861c1571236",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 447359,
+          "bytes": 44602,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4152,7 +6315,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl12.flac",
         "sourceSha1": "5ef5765e5acb2137f5e5a08d0a3f6a637b0b25ad",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 491961,
+          "bytes": 46776,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4165,7 +6335,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl13.flac",
         "sourceSha1": "8b8841cc7767eaea10d8b17070ff9eb7a608b211",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 538737,
+          "bytes": 44134,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4178,7 +6355,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl14.flac",
         "sourceSha1": "158cbaee5aeb12ba06582b702c11b6daead85fc1",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 582871,
+          "bytes": 46530,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4191,7 +6375,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl15.flac",
         "sourceSha1": "d019a09528d63b63ad08d01d0fa4ec5d506be622",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 629401,
+          "bytes": 46438,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4204,7 +6395,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl16.flac",
         "sourceSha1": "ad69018068e47b6df0529d94a30e2947d84f0bb1",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 675839,
+          "bytes": 43873,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       }
     ],
     "jazzSnareRimshot": [
@@ -4219,7 +6417,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl1.flac",
         "sourceSha1": "069e4e540d9b744bd03bad7d3150f571d0acd87a",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 0,
+          "bytes": 44881,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4232,7 +6437,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl2.flac",
         "sourceSha1": "c1ce96fcdea19e6e07e97c736394facbbaa38d1f",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 44881,
+          "bytes": 45997,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4245,7 +6457,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl3.flac",
         "sourceSha1": "c2b4110644aaa226e9549d0f4c30d84f519b7285",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 90878,
+          "bytes": 47475,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4258,7 +6477,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl4.flac",
         "sourceSha1": "e5e9631c1f15d75cbe186307f1ff8c02ac300252",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 138353,
+          "bytes": 45006,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4271,7 +6497,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl5.flac",
         "sourceSha1": "20e1448e7c8a1daba7b1efe847270b9a42ba118d",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 183359,
+          "bytes": 48220,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4284,7 +6517,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl6.flac",
         "sourceSha1": "689feca7094b55898d4347a79e539c46f4b86ed8",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 231579,
+          "bytes": 46358,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4297,7 +6537,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl7.flac",
         "sourceSha1": "e05883d4a7080e003b5fb86671724fbf5e7c67cb",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 277937,
+          "bytes": 47315,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4310,7 +6557,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl8.flac",
         "sourceSha1": "6f486b5a9cef8887fa69cd0ddc788f504349410b",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 325252,
+          "bytes": 46538,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4323,7 +6577,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl9.flac",
         "sourceSha1": "92b0040b4861b35a31e2bb361a91272b56f115b3",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 371790,
+          "bytes": 41889,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4336,7 +6597,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl10.flac",
         "sourceSha1": "6d3a02603a3e4baf2cb6634aa0395d719228d8f5",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 413679,
+          "bytes": 46619,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4349,7 +6617,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl11.flac",
         "sourceSha1": "55771edc762f14c7c5e67ed15dedc7ce7fe3e8b6",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 460298,
+          "bytes": 46888,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       },
       {
         "root": 0,
@@ -4362,7 +6637,14 @@
         "source": "Samples/oh/snare/oh_snare_rimshot_vl12.flac",
         "sourceSha1": "6fd016d1c16e0abc3fab2d35e365319bfd76ade2",
         "gain": 2.005149841313515,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d28c49edf3de57f2f5d9e28.bin",
+          "offset": 507186,
+          "bytes": 46114,
+          "total": 553300,
+          "sha256": "4d28c49edf3de57f2f5d9e28c22a5aabe7315b6e111d6a19950bf3682727dd69"
+        }
       }
     ],
     "jazzTomHigh": [
@@ -4377,7 +6659,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl1.flac",
         "sourceSha1": "2199d05869960ba81384697d1d5bfd278c6cf43e",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 0,
+          "bytes": 43759,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4390,7 +6679,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl2.flac",
         "sourceSha1": "bf13917d3e64e015f432410764686fd38d0232b8",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 43759,
+          "bytes": 37761,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4403,7 +6699,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl3.flac",
         "sourceSha1": "bc9afb2a00003e847f67088359a0f80363230ac2",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 81520,
+          "bytes": 43501,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4416,7 +6719,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl4.flac",
         "sourceSha1": "b8ef9313bfcee872642df87b2dda17d2c9d2a51f",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 125021,
+          "bytes": 40519,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4429,7 +6739,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl5.flac",
         "sourceSha1": "55bf268d8e5fc758e1a37c186871c7cc75bd3675",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 165540,
+          "bytes": 43559,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4442,7 +6759,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl6.flac",
         "sourceSha1": "8f5ce84f785e7dab7815cbf4af03b5f8edb5ef05",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 209099,
+          "bytes": 44802,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4455,7 +6779,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl7.flac",
         "sourceSha1": "14930060a02a2f58f907d2c04adfa6fac40a0ac7",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 253901,
+          "bytes": 44579,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4468,7 +6799,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl8.flac",
         "sourceSha1": "f41cb6c351a2a166cebb45a976e30ff6297c07f8",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 298480,
+          "bytes": 43371,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4481,7 +6819,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl9.flac",
         "sourceSha1": "56132b2c0f58ecff36eecec9f4a44530feef3a1b",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 341851,
+          "bytes": 35128,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4494,7 +6839,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl10.flac",
         "sourceSha1": "fa2c71bb12c57b2afca2d6f7bcbaa1fc8c867e88",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 376979,
+          "bytes": 43159,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4507,7 +6859,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl11.flac",
         "sourceSha1": "0badb420ef8b04f1d63d86b26a9a3aa128fc3ac3",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 420138,
+          "bytes": 42065,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4520,7 +6879,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl12.flac",
         "sourceSha1": "fd7fde846d1b0987dd2b080da74c54a72bd31131",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 462203,
+          "bytes": 39856,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4533,7 +6899,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl13.flac",
         "sourceSha1": "d162346fbebd0e901b8445af258445b9728e7e5b",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 502059,
+          "bytes": 45195,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4546,7 +6919,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl14.flac",
         "sourceSha1": "73d624cdc1eb7c731dd0d232450730ec4c6f4ee7",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 547254,
+          "bytes": 44187,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4559,7 +6939,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl15.flac",
         "sourceSha1": "a172ddfc39c79aa78f770f07a08996ad83d82bc1",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 591441,
+          "bytes": 44925,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       },
       {
         "root": 0,
@@ -4572,7 +6959,14 @@
         "source": "Samples/oh/htom/oh_htom_center_vl16.flac",
         "sourceSha1": "ea1c84960a9e53d1a598ed77f36a74540c9e3284",
         "gain": 1.4398576825169842,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/45caff37cafb306a64f36763.bin",
+          "offset": 636366,
+          "bytes": 44708,
+          "total": 681074,
+          "sha256": "45caff37cafb306a64f36763098c19002682130e8fbfe4bd52ca6bbfef81518a"
+        }
       }
     ],
     "jazzTomLow": [
@@ -4587,7 +6981,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl1.flac",
         "sourceSha1": "e17511a75cb9b1c89b2153a60cd86267934b1684",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 0,
+          "bytes": 44646,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4600,7 +7001,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl2.flac",
         "sourceSha1": "25defd1feef2b4bb87d6b7359a89feb3bf0786c0",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 44646,
+          "bytes": 45011,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4613,7 +7021,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl3.flac",
         "sourceSha1": "fdba450713772bb9446d792fa06ca56c7584ed30",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 89657,
+          "bytes": 45207,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4626,7 +7041,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl4.flac",
         "sourceSha1": "da1b5504789de2f4caef0f129c9a4c6efc9b5daf",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 134864,
+          "bytes": 44028,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4639,7 +7061,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl5.flac",
         "sourceSha1": "a5219339852336be5b1c7034cd4c9d91b1d1d421",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 178892,
+          "bytes": 44894,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4652,7 +7081,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl6.flac",
         "sourceSha1": "24b0810318fed359ee9f44e261c54e19dab88dc5",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 223786,
+          "bytes": 45393,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4665,7 +7101,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl7.flac",
         "sourceSha1": "3daa6e12d291a3a7c8c5fec68ce55352c7f6a9f6",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 269179,
+          "bytes": 44231,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4678,7 +7121,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl8.flac",
         "sourceSha1": "cc56d19a8330546cc7eacc60fbdd02e0ef1e589a",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 313410,
+          "bytes": 44888,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4691,7 +7141,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl9.flac",
         "sourceSha1": "c4ab3aa78c0f2ece1a1f907bfefa1c51bdab7726",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 358298,
+          "bytes": 44713,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4704,7 +7161,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl10.flac",
         "sourceSha1": "7ee61009bf0cc55ca0c1306d064f8207ac997b1c",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 403011,
+          "bytes": 44348,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4717,7 +7181,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl11.flac",
         "sourceSha1": "243087c9c8fc5544c8da0dc3d80f1861c1571236",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 447359,
+          "bytes": 44602,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4730,7 +7201,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl12.flac",
         "sourceSha1": "5ef5765e5acb2137f5e5a08d0a3f6a637b0b25ad",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 491961,
+          "bytes": 46776,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4743,7 +7221,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl13.flac",
         "sourceSha1": "8b8841cc7767eaea10d8b17070ff9eb7a608b211",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 538737,
+          "bytes": 44134,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4756,7 +7241,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl14.flac",
         "sourceSha1": "158cbaee5aeb12ba06582b702c11b6daead85fc1",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 582871,
+          "bytes": 46530,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4769,7 +7261,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl15.flac",
         "sourceSha1": "d019a09528d63b63ad08d01d0fa4ec5d506be622",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 629401,
+          "bytes": 46438,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       },
       {
         "root": 0,
@@ -4782,7 +7281,14 @@
         "source": "Samples/oh/ltom/oh_ltom_center_vl16.flac",
         "sourceSha1": "ad69018068e47b6df0529d94a30e2947d84f0bb1",
         "gain": 2.4369802736582025,
-        "calibrated": true
+        "calibrated": true,
+        "pack": {
+          "file": "packs/4d583d14cf39f45bcbc69f6e.bin",
+          "offset": 675839,
+          "bytes": 43873,
+          "total": 719712,
+          "sha256": "4d583d14cf39f45bcbc69f6eed632583fe7a40a9dee87f07018844176e2210c8"
+        }
       }
     ]
   },

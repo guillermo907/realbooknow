@@ -34,3 +34,32 @@
 @container (max-width:850px) { .navbar-sample .topbar-wordmark { display:none; } .navbar-sample .panel-controls button span { display:none; } }
 @media(max-width:1000px) { .navbar-sample .topbar-wordmark { display:none; } .navbar-sample .panel-controls button span { display:none; } }
 @media(max-width:600px) { .navbar-editor-controls { grid-template-columns:1fr; } .navbar-sample .account-tag { width:110px; } .navbar-sample .panel-controls button { padding-inline:4px; } }
+
+// Keep the menu recognizable when adaptive layout hides the text labels.
+.app-topbar .panel-controls button {
+  .navigation-menu-icon {
+    flex: none;
+    border-radius: 8px 8px 8px 3px;
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    .menu-lines { transform-origin: 22px 14px; }
+    .menu-collapse { opacity: 0; transform: translateX(3px); }
+  }
+  &[aria-expanded='true'] .navigation-menu-icon {
+    color: var(--surface);
+    background: var(--accent);
+    .menu-lines { transform: scaleX(.55); }
+    .menu-collapse { opacity: 1; transform: translateX(0); }
+  }
+  &:is(:hover,:focus-visible):enabled .navigation-menu-icon {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .navigation-menu-icon { transition: color .16s, background-color .16s, box-shadow .16s; }
+    .navigation-menu-icon path { transition: transform .18s ease-out, opacity .12s; }
+  }
+}
+
+.app-topbar .panel-controls {
+  button:is([aria-controls~='song-tools-card'],[data-preview-control='tools']) { --accent: var(--navbar-tools,var(--navbar-accent)); }
+  button:is([aria-controls='player-transport'],[data-preview-control='play']) { --accent: var(--navbar-player,var(--navbar-accent)); }
+}

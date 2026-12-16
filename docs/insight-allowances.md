@@ -1,0 +1,44 @@
+# Daily Harmony Insights allowances and tablet layout
+
+## Activation
+
+Back up the existing Jazzbook database in phpMyAdmin, then import `server/sql/004_insight_allowances.sql` **after 003**. The standalone release copy is `release/jazzbook-insight-allowances.sql`. Upload the regenerated web ZIP as usual, then reload the app. No database migration or production upload was performed during implementation. Schema 4 adds a repeatable subscription policy table, a per-user/day/song grant ledger, and the `unlimited` membership value; existing users, libraries, Free/Pro assignments and settings remain intact. Existing schema-3 Pro accounts keep access while migration is pending; Free fails closed until 004 is installed.
+
+Administration → Subscriptions is master-only and saves independently of site appearance settings. Free starts at **1 song per UTC day**. Premium stays **unlimited by default**, preserving the previously assigned plan; change its daily limit to 10 when introducing that offer. A separate Unlimited membership always has no limit. Use -1 for unlimited, 0 to disable a configurable tier, or a positive limit up to 10,000. The master remains unlimited and protected. No billing, price, payment checkout or subscription expiration was added.
+
+## Counting and access
+
+- Sign in with Google. Guest/offline/unverified sessions do not receive grants. Guest Insights buttons in desktop navigation, mobile navigation and song tools open a dedicated sign-in dialog with the same paper Sign in ticket used in the navbar, wired directly to the existing Google login action. The ticket remains visible even if the initial availability check fails, and is disabled while preparing sign-in. The dialog explains the daily allowance and keeps charts/playback available. No anonymous trial or new account permissions are granted; this UI update needs no additional migration.
+- Enabling Insights requests access to the loaded song; loading another song while enabled requests that song automatically. There is no charge when Insights is disabled. The UI counts songs opened with Insights, not completed listening sessions or individual chord clicks.
+- Identity is a SHA-256 digest of normalized chart text, original key and meter. Duplicate library IDs/titles and display-only transposition do not add a song. Editing musical chart content, its original key or meter makes a distinct analysis. No chart text/title is sent to the quota endpoint.
+- The server's UTC day is authoritative; changing device time, clearing local storage or using another device does not reset the ledger. Reopening the same chart on the same day uses the existing grant. The Info section states the UTC reset rule and current configured limits.
+- Signed-in account access rows are locked within a transaction before checking/inserting quota grants; the `(user_id, usage_day, song_key)` primary key provides idempotency. Separate devices/tabs share the allowance. Consent to optional analytics is unrelated to this operational access ledger.
+- The active view keeps a successful grant for this song across focus changes and midnight. Changing the song, account, plan or access revision invalidates it. Reopening requests a fresh grant. Denials and network failures remove Insights; playback and charts continue. Limit changes take effect at the next access check. Setting a tier to 0 disables its previous grants; lowering a nonzero quota preserves already-granted songs for that day.
+- Unlimited accounts need no song ledger; switching an unlimited tier to a finite limit starts counting from that point, without retroactively counting earlier opens. The existing private retention cron also removes grant rows older than two UTC days. Without the cron, old rows persist but cannot reset or expand today's allowance.
+- CSRF and authenticated server identity are required for `POST insight-access`; `PUT subscriptions` also requires the master and a current policy revision. `GET subscriptions` exposes only public plan limits. Invalid fields/limits and stale policy writes are rejected.
+
+As with the earlier static-client Insights gate, this is product entitlement enforcement for the normal app, not tamper-proof DRM. The deterministic teaching engine remains in the static JavaScript bundle, and the backend receives a client-provided content digest rather than running the analysis. A user modifying their own client can bypass its display gate. Fully protecting the teaching content would require a server analysis/delivery boundary, outside this release.
+
+## Tablet bottom placement
+
+The bottom-only layout at 601–1100px of available score space now puts the chart across the width and gives key/song tools two usable cards beneath it. It avoids the previous 60px action rail and implicit/min-content column squeeze. Side placements retain their existing fit. Roomy bottom-placement layouts keep the original spacing. Only an insufficient measured vertical budget gives the paper its own visible-height allowance, with the remaining controls flowing below in the same score area. Annotation layout is described in `harmony-insights.md`. Container widths are measured after navigation side panels, rather than assumed from screen width.
+
+Validation includes a 1024px CSS/DOM fixture rendered in desktop Chrome with real project styles: action rail 499px/card 493px, without right overflow. Native Safari automation timed out before a page could be inspected. A physical iPad/Safari device, actual mobile Safari behavior, and live MySQL concurrency were not verified; the PHP integration uses SQLite with an explicit MySQL dialect adapter. Test coverage exercises distinct/repeated song counts, day rollover, Free and ten-song Premium limits, unlimited/master bypass, suspension, invalid inputs, policy revision conflicts, public Info text, UI grants and account eligibility. No public deployment or live Google/account permission changes were performed.
+
+Local verification completed: 345 JavaScript tests passed, PHP integration passed 60 assertions, PHP syntax and the production build passed. Additional final translation/Info checks and HostGator archive checks are included in the handover.
+
+For portrait tablets with 601–1100px of available score width, the normal/bottom layout places the action card directly beneath the key in a single 164px left column. The sheet spans the two tool rows. Landscape, roomy desktop, mobile and explicit left/right Insights docking retain their existing layout; the original cards remain mounted and styled independently. Physical Safari verification remains outstanding.
+
+## Public guest demo
+
+Guests can explore the original **Copper After Midnight** with Insights off by default until they click Insights or **Try the Insights demo**. This is one fixed musical work, not an anonymous daily allowance or account grant. The preview compares the chart text, declared key and meter with an immutable canonical snapshot of the original; changing an ID alone cannot unlock another chart. Identical copies represent the same demo. Edited music, another key/meter and trashed copies are excluded. Display transposition remains supported.
+
+The main/mobile Insights toggles hide/show the demo using a separate persisted `guestInsightDemo` preference. The regular `harmonyInsights` preference and signed-in quotas are unchanged. Existing selected songs and deep links are not forcibly replaced; the sign-in prompt offers **Try the Insights demo**. It reuses the canonical piece in the guest library, or creates a separate original copy if the user's version was edited/deleted, without overwriting their work. A fresh guest library already starts on Copper After Midnight.
+
+Guest preview never supplies `canRequestInsights`/`canUseInsights` account authority, and never consumes or issues server daily grants. Signed-in/suspended/offline-account policies remain unchanged; a signed-in user follows normal server access even on the demo. No audio autoplays. This is a public educational preview in the existing client engine, not DRM or a change to backend permissions.
+
+Validation includes canonical-content, duplicate-ID, edited-chart/key/meter, guest toggle, signed-in/suspended/loading rejection, and desktop/mobile navigation tests. No SQL migration is required for this change.
+
+Local browser verification used the exported app as a guest: In the earlier opt-out version, Copper opened with Insights on, a Bbmaj7 cue opened the real scale/arpeggio card, An Open Window remained gated, and the login modal's translated demo button returned to Copper with Insights on and no sign-in. No audio was started or production authentication changed.
+
+The guest preview now requires `guestInsightDemo === true`; missing preferences and fresh normalized settings leave both regular Insights and the guest preview off. An explicit toggle or demo action enables the preview, and the saved choice is retained.

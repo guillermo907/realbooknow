@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import vm from 'node:vm';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import * as membership from '../src/lib/membership.js';
+import * as i18n from '../src/lib/i18n.js';
+
+const babel=createRequire(import.meta.url)('next/dist/compiled/babel/bundle');
+const component={exports:{}};
+const code=babel.core().transformSync(readFileSync('src/components/PlanComparison.jsx','utf8'),{
+ babelrc:false,configFile:false,presets:[[babel.presetEnv(),{targets:{node:'current'},modules:'commonjs'}],[babel.presetReact(),{runtime:'classic'}]]
+}).code;
+vm.runInNewContext(code,{module:component,exports:component.exports,require:name=>({
+ 'react':React,'../lib/membership.js':membership,'../lib/i18n.js':i18n,'./Icon.jsx':{__esModule:true,default:()=>null},
+})[name]});
+const catalog={ready:true,plans:{
+ free:{name:'Starter',price:0,daily:0,level:'beginner',features:[]},
+ pro:{name:'Practice',price:12000,daily:8,level:'intermediate',features:['Studio <One>'],follow:false},
+ premium:{name:'Unlimited',price:null,daily:-1,level:'advanced',features:[],follow:true}
+}};
+const render=props=>renderToStaticMarkup(React.createElement(component.exports.default,{catalog,locale:'en',...props}));
+
+test('About uses the published names, limits, playback settings and features',()=>{
+ const html=render({about:true});
+ assert.equal(html.match(/<h3>/g).length,3);
+ assert.match(html,/<h3>Practice<\/h3>/);
+ assert.match(html,/8 songs with Insights per day/);
+ assert.match(html,/Insights not included/);
+ assert.match(html,/Unlimited songs with Insights/);
+ assert.match(html,/Coming soon/);
+ assert.match(html,/Studio &lt;One&gt;/);
+ assert.equal(html.match(/Follow harmony during playback/g).length,1);
+ assert.doesNotMatch(html,/Insights up to Basic/);
+});
+
+test('an existing subscription shows the contracted amount only on its own tier',()=>{
+ const html=render({selected:'pro',subscription:{tier:'pro',monthlyPrice:9100}});
+ assert.match(html,/data-tier="pro" data-chosen="true"/);
+ assert.match(html,/91\.00/);
+ assert.doesNotMatch(html,/120\.00/);
+ assert.match(render({}),/120\.00/);
+});
+
+test('unpublished and offline catalogs show a preview without prices or checkout actions',()=>{
+ for(const data of [false,{...catalog,ready:false}, {ready:true,plans:{}}]){
+  const html=render({catalog:data,action:()=>assert.fail('Unexpected checkout')});
+  assert.match(html,/Plan preview/);
+  assert.doesNotMatch(html,/MXN|120\.00|8 songs|Studio &lt;One&gt;/);
+ }
+ assert.match(render({catalog:null}),/Loading plans/);
+});
+
+test('all supported locales render the plan benefits and the comparison actions',()=>{
+ for(const locale of i18n.LANGUAGES){
+  const html=render({locale,action:id=>React.createElement('button',{},id)});
+  assert.ok(html.includes(i18n.translate('Included in every plan',locale)));
+  assert.equal(html.match(/<button>/g).length,3);
+  assert.equal(html.match(/class="plan-sleeve"/g).length,3);
+ }
+});
+
+test('Plans and About distinguish included sound controls from paid arrangements and recording',()=>{
+ for(const about of [true,false]){
+  const html=render({about,locale:'es'});
+  const cards=html.split('<article').slice(1);
+  assert.match(cards[0],/Todos los niveles de volumen/);
+  assert.match(cards[0],/Sonidos, tono y efectos/);
+  assert.doesNotMatch(cards[0],/Grabación de tomas/);
+  for(const card of cards.slice(1)){
+   for(const feature of ['Arreglos de piano','Práctica con aumentos','Grabación de tomas','afinación y latencia'])assert.ok(card.includes(feature));
+  }
+ }
+});

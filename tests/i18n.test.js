@@ -1,3 +1,4 @@
+import * as seo from '../src/lib/seo.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -12,6 +13,7 @@ import {controlHelp,CONTROL_HELP} from '../src/lib/control-help.js';
 import {PIANO_SOUNDS} from '../src/lib/piano-sounds.js';
 import {BASS_SOUNDS} from '../src/lib/bass-sounds.js';
 import {DRUM_SOUNDS} from '../src/lib/drum-sounds.js';
+import * as languageRoutes from '../src/lib/language-route.js';
 
 const require=createRequire(import.meta.url),babel=require('next/dist/compiled/babel/bundle');
 const spanish=JSON.parse(readFileSync(new URL('../src/lib/locales/es.json',import.meta.url)));
@@ -98,17 +100,19 @@ test('admin language and optional Spanish site copy round-trip through the PHP v
 
 // Render the real components in memory using Next's existing Babel dependency.
 // Provider dependencies are controlled; React context propagation is real.
-function loadComponent(file,dependencies){
+function loadComponent(file,dependencies,globals={}){
  const source=readFileSync(new URL('../'+file,import.meta.url),'utf8');
  const code=babel.core().transformSync(source,{babelrc:false,configFile:false,presets:[[babel.presetEnv(),{targets:{node:'current'},modules:'commonjs'}],[babel.presetReact(),{runtime:'classic'}]]}).code;
- const module={exports:{}};vm.runInNewContext(code,{module,exports:module.exports,require:name=>{
-  if(name==='react')return React;if(Object.hasOwn(dependencies,name))return dependencies[name];throw Error('Unexpected test dependency '+name);
+ const module={exports:{}};vm.runInNewContext(code,{...globals,module,exports:module.exports,require:name=>{
+  if(name==='react')return dependencies.react||React;if(name==='../lib/seo.js')return seo;if(name==='../lib/language-route.js')return languageRoutes;if(Object.hasOwn(dependencies,name))return dependencies[name];throw Error('Unexpected test dependency '+name);
  }});return module.exports;
 }
+const pickerReact={...React,useRef:()=>({current:null}),useEffect:()=>{}};
 
 test('the navbar language menu supports selection with native names and accessible radio options',()=>{
  for(const locale of ['en','es','fr','de']){
   let selected;const {default:Picker}=loadComponent('src/components/LanguageSwitch.jsx',{
+   react:pickerReact,
    '../store/LanguageProvider.jsx':{useI18n:()=>({locale,tr:(s,p)=>translate(s,locale,p),setLanguage:value=>{selected=value;}})},
    '../lib/i18n.js':{LANGUAGE_OPTIONS}
   });
@@ -204,6 +208,7 @@ test('provider icon modes keep fixed flags separate from the single browser-dete
 
 test('language menu arrow keys, Escape and focus exit work without triggering playback shortcuts',()=>{
  const {default:Picker}=loadComponent('src/components/LanguageSwitch.jsx',{
+  react:pickerReact,
   '../store/LanguageProvider.jsx':{useI18n:()=>({locale:'en',tr:s=>s,setLanguage:()=>{}})},'../lib/i18n.js':{LANGUAGE_OPTIONS}
  });
  const element=Picker(),doc={activeElement:null};let triggerFocused=false,stopped=0,prevented=0;
@@ -215,5 +220,73 @@ test('language menu arrow keys, Escape and focus exit work without triggering pl
  key('Home');assert.equal(doc.activeElement,items[0]);key('End');assert.equal(doc.activeElement,items[3]);
  key('Escape');assert.equal(details.open,false);assert.equal(triggerFocused,true);assert.equal(stopped,5);assert.equal(prevented,5);
  details.open=true;details.contains=value=>items.includes(value);element.props.onBlur({currentTarget:details,relatedTarget:items[0]});assert.equal(details.open,true);
- element.props.onBlur({currentTarget:details,relatedTarget:null});assert.equal(details.open,false);
+ element.props.onBlur({currentTarget:details,relatedTarget:null});assert.equal(details.open,true,'null Safari focus destination must not cancel the pending tap');
+ element.props.onBlur({currentTarget:details,relatedTarget:{}});assert.equal(details.open,false);
+});
+
+test('Safari blur before option click still commits the language and restores trigger focus',()=>{
+ let selected,focused=false;
+ const {default:Picker}=loadComponent('src/components/LanguageSwitch.jsx',{
+  react:pickerReact,
+  '../store/LanguageProvider.jsx':{useI18n:()=>({locale:'en',tr:s=>s,setLanguage:value=>{selected=value;}})},'../lib/i18n.js':{LANGUAGE_OPTIONS}
+ });
+ const element=Picker(),menu=React.Children.toArray(element.props.children)[1];
+ const option=React.Children.toArray(menu.props.children).find(button=>button.props.lang==='es');
+ const details={open:true,contains:()=>false,querySelector:()=>({focus(){focused=true;}})};
+ element.props.onBlur({currentTarget:details,relatedTarget:null});
+ assert.equal(details.open,true);
+ option.props.onClick({currentTarget:{closest:()=>details}});
+ assert.equal(selected,'es');assert.equal(details.open,false);assert.equal(focused,true);
+});
+
+test('language menus dismiss on outside taps without interfering with internal clicks and clean up listeners',()=>{
+ const {bindLanguagePickerDismissal}=loadComponent('src/components/LanguageSwitch.jsx',{
+  '../store/LanguageProvider.jsx':{},'../lib/i18n.js':{LANGUAGE_OPTIONS}
+ });
+ const listeners=[],removed=[],inside={};
+ const doc={addEventListener(...args){listeners.push(args);},removeEventListener(...args){removed.push(args);}};
+ const details={open:true,ownerDocument:doc,contains:target=>target===inside};
+ const cleanup=bindLanguagePickerDismissal(details),[type,listener,capture]=listeners[0];
+ assert.equal(type,'pointerdown');assert.equal(capture,true);
+ listener({target:inside});assert.equal(details.open,true);
+ listener({target:{}});assert.equal(details.open,false);
+ details.open=true;const [clickType,clickListener,clickCapture]=listeners[1];
+ assert.equal(clickType,'click');assert.equal(clickCapture,true);
+ clickListener({target:inside});assert.equal(details.open,true);
+ clickListener({target:{}});assert.equal(details.open,false,'fallback for browsers/input paths without pointer events');
+ cleanup();assert.deepEqual(removed,listeners);
+});
+
+test('global settings wallpaper preference defaults on and validates real booleans',()=>{
+ for(const enabled of [true,false]){
+  const result=JSON.parse(php(`echo json_encode(validate_site(['appearance'=>['settingsWallpaper'=>${enabled?'true':'false'}]],[]));`).stdout);
+  assert.equal(result.appearance.settingsWallpaper,enabled);
+ }
+ assert.equal(JSON.parse(php('echo json_encode(validate_site([],[]));').stdout).appearance.settingsWallpaper,true);
+ for(const value of ["'false'",'0','null','[]'])assert.match(JSON.parse(php(`validate_site(['appearance'=>['settingsWallpaper'=>${value}]],[]);`).stdout).error,/Invalid settings wallpaper/);
+});
+
+test('wallpaper opacity defaults to 20 percent and persists only bounded integer percentages',()=>{
+ assert.equal(JSON.parse(php('echo json_encode(validate_site([],[]));').stdout).appearance.settingsWallpaperOpacity,20);
+ for(const opacity of [0,20,55,100])assert.equal(JSON.parse(php(`echo json_encode(validate_site(['appearance'=>['settingsWallpaperOpacity'=>${opacity}]],[]));`).stdout).appearance.settingsWallpaperOpacity,opacity);
+ for(const value of ['-1','101',"'20'",'null','true','20.5'])assert.match(JSON.parse(php(`validate_site(['appearance'=>['settingsWallpaperOpacity'=>${value}]],[]);`).stdout).error,/Invalid wallpaper opacity/);
+});
+
+
+test('explicit language URLs override saved settings and the dropdown updates the path without reloading',()=>{
+ for(const code of ['en','es','fr','de']){
+  const location=new URL('https://example.test/'+code+'/?song=global%3A1#keep'),patches=[],replacements=[];let choose;
+  const fakeWindow={location,history:{state:{existing:true},replaceState(state,_title,href){replacements.push({state,href});fakeWindow.location=new URL(href);}}};
+  const {LanguageProvider,useI18n}=loadComponent('src/store/LanguageProvider.jsx',{
+   './Store.jsx':{useSettings:()=>({settings:{language:code==='en'?'es':'en'},patchSettings:value=>patches.push(value)})},
+   './SiteProvider.jsx':{useSite:()=>({site:{appearance:{defaultLanguage:'de'},content:{}}})},
+   '../lib/i18n.js':{translate,resolveLanguage,localizedSiteContent},
+   '../lib/browser-language.js':{readBrowserLanguages:()=>['fr-FR'],browserRegion:()=>null,countryFlag:()=>null}
+  },{window:fakeWindow});
+  function Child(){const value=useI18n();choose=value.setLanguage;return React.createElement('p',{lang:value.locale},value.tr('Play'));}
+  const html=renderToStaticMarkup(React.createElement(LanguageProvider,null,React.createElement(Child)));assert.match(html,new RegExp('lang="'+code+'"'));
+  choose('fr');assert.equal(fakeWindow.location.pathname,'/fr/');assert.equal(fakeWindow.location.search,'?song=global%3A1');assert.equal(fakeWindow.location.hash,'#keep');assert.equal(patches.at(-1).language,'fr');
+  if(replacements.length)assert.equal(replacements[0].state,fakeWindow.history.state);
+  choose('auto');assert.equal(fakeWindow.location.pathname,'/');assert.equal(patches.at(-1).language,'auto');
+ }
 });

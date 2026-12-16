@@ -1,0 +1,31 @@
+# Licensing and release handoff
+
+## Selected model
+
+Guillermo prioritized payment for commercial exploitation. The implementation therefore uses **source-available licensing**, not an OSI open-source claim: the unmodified PolyForm Noncommercial 1.0.0 text plus an independently stated limited official hosted-use permission. `LICENSE`, `NOTICE` and `/legal/JAZZBOOK-LICENSE.txt` identify Guillermo López and guillermolopezdev@gmail.com. The standard license retains its actual nonprofit/personal-use definitions; this summary cannot narrow them. The separately granted hosted-use permission allows professional musicians to use the official service without imposing a royalty on their own music. Third-party assets and previously licensed releases are excluded.
+
+The standard text was retrieved from https://polyformproject.org/licenses/noncommercial/1.0.0.txt . It is also preserved separately and unmodified in `public/legal/PolyForm-Noncommercial-1.0.0.txt`. Source-available permission does not itself publish the repository; no source repository was published during this work. An OSI-compliant open-source license cannot require payment for every commercial use: https://opensource.org/osd/ . CC BY assets cannot be made noncommercial by Jazzbook: https://creativecommons.org/licenses/by/4.0/ .
+
+Commercial code rehosting, white-label products or integrations outside the standard grant require a separately signed agreement. The page requests a licensing discussion, **not an automatic royalty obligation or an enabled checkout**. A Pro account buys service access, not commercial code rights. No public deployment, legal filing, trademark registration or billing activation was performed.
+
+## Commercial agreement to finalize with counsel
+
+Before granting commercial rights, define the licensed entity and affiliates, product/use/deployment scope, territory, term, sublicensing and transfer restrictions, and the precise licensed version. Negotiate a fixed fee and/or a minimum guarantee plus revenue share. Define attributable gross/net receipts, permitted deductions, bundled-product allocation, affiliate sales, reporting frequency, payment/currency/taxes/withholding, audit rights, records, late payments, renewal, termination/cure and post-termination rights. Decide support, updates, security responsibilities, liability limitations, indemnities, governing law and dispute resolution. Do not reuse a guessed universal royalty percentage. Have counsel review enforceability and the treatment of earlier releases/contributors and employer/IP obligations before public source distribution or commercial licensing.
+
+Preserve ownership documentation for original work and obtain appropriate contributor rights for any future commercial relicensing. This grant cannot revoke previously granted permissions or license code/assets you do not own. Public attribution is valuable but does not by itself guarantee royalties or create trademark rights.
+
+## Privacy and consumer release blockers
+
+The public legal center deliberately marks privacy text **draft**. Guillermo supplied a public email, but not an operator postal address. Complete that address, identify the actual responsible operator/entity and applicable jurisdiction, check hosting/Google processors and cross-border processing, confirm the retention cron and backup retention, and finalize the ARCO/consent withdrawal, account export/deletion and notice-change procedures. Include Stripe in the processor/transfer review and verify billing retention and backup deletion rules. Provide the simplified notice before electronic collection, including Google sign-in and checkout, with a link to the full notice. Do not publish a fabricated address or describe deletion jobs as verified if they are not running.
+
+The current Mexico private-sector data-protection statute specifies notice requirements (Articles 15–16) including controller identity/address, data, purposes, limitation mechanisms, ARCO procedures and changes. Reviewed source: Cámara de Diputados, LFPDPPP, https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf (new law published March 20, 2025). This implementation documents current application behavior; it does not certify compliance in Mexico or every country.
+
+Before selling paid plans, supply actual operator/tax/contact details, pricing/currency/taxes, renewal and cancellation terms, refund/consumer disclosures, payment processor terms/security and any jurisdiction-specific requirements. Stripe Checkout is implemented and requires activation and deployment verification. Music catalogs and uploaded charts require a separate rights review; sample licenses do not grant composition or public-performance rights. Avoid unsupported claims about ownership or blanket warranties.
+
+## Notices and deployment
+
+`python3 scripts/build-legal-notices.py` gathers available audio, dependency and vendored Next notices. Review the inventory's `missingStandaloneText` list before redistributing those packages separately. Installed build-tool notices are included for transparency and are not a statement that native build binaries are shipped in the static site. Preserve sample source/author/license/adaptation notices and full license files. The setup archive contains this handoff and root notices; the web archive contains the static legal pages and complete public notices. Verify links and the final privacy text before going live.
+
+The local credits design and English/Spanish routes were inspected in the browser at narrow and desktop widths; mailto and full-license destinations were checked without sending mail. No acceptance of a commercial contract, payment, external publication or legal filing was performed.
+
+Credits presentation uses the retained horizontal ribbon banner, open borderless attribution rows, theme-colored headings and faint geometric/instrument artwork below the banner only. Selecting Credits expands General settings to the viewport minus a 16px margin; returning to another tab restores the usual width. Browser checks observed 860px → 1248px → 860px dialog width in a 1280px viewport, and narrow-page wrapping without horizontal overflow. The expanded dialog uses its existing single scroll area.

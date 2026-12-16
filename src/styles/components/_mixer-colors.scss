@@ -6,65 +6,71 @@
   --mixer-record:var(--section);
   --mixer-advanced:var(--muted);
   --mix-color:var(--text);
-  [data-mixer-tone='bass'] { --mix-color:var(--mixer-bass); }
-  [data-mixer-tone='piano'],[data-mixer-tone='chords'] { --mix-color:var(--mixer-piano); }
-  [data-mixer-tone='drums'] { --mix-color:var(--mixer-drums); }
-  [data-mixer-tone='practice'] { --mix-color:var(--mixer-practice); }
-  [data-mixer-tone='record'],[data-mixer-tone='harmony'] { --mix-color:var(--mixer-record); }
+  [data-mixer-tone='bass'] { --mix-color:var(--mixer-bass);--mix-ink:var(--mixer-bass-ink); }
+  [data-mixer-tone='piano'],[data-mixer-tone='chords'] { --mix-color:var(--mixer-piano);--mix-ink:var(--mixer-piano-ink); }
+  [data-mixer-tone='drums'] { --mix-color:var(--mixer-drums);--mix-ink:var(--mixer-drums-ink); }
+  [data-mixer-tone='practice'] { --mix-color:var(--mixer-practice);--mix-ink:var(--mixer-practice-ink); }
+  [data-mixer-tone='record'],[data-mixer-tone='harmony'] { --mix-color:var(--mixer-record);--mix-ink:var(--mixer-record-ink); }
   [data-mixer-tone='advanced'] { --mix-color:var(--mixer-advanced); }
   [data-mixer-tone='master'],[data-mixer-tone='mix'] { --mix-color:var(--text); }
 
   .band-room-tabs button { color:var(--muted); }
-  .band-room-tabs button svg { color:var(--mix-color); }
+  .band-room-tabs button svg { color:var(--mix-ink,var(--mix-color)); }
   .band-room-tabs button[aria-selected='true'] {
-    color:var(--mix-color);border-color:color-mix(in srgb,var(--mix-color) 35%,transparent);
+    color:var(--mix-ink,var(--mix-color));border-color:color-mix(in srgb,var(--mix-color) 35%,transparent);
     background:color-mix(in srgb,var(--mix-color) 11%,var(--surface));
     box-shadow:inset 0 -2px 0 var(--mix-color);
   }
-  .band-room-tabs button:focus-visible { outline-color:var(--mix-color); }
+  .band-room-tabs button:focus-visible { outline-color:var(--mix-ink,var(--mix-color)); }
   .band-room-caption {
     color:var(--text);border-left:3px solid var(--mix-color);border-radius:4px 12px 12px 4px;
     background:color-mix(in srgb,var(--mix-color) 6%,var(--surface));
-    svg { color:var(--mix-color); }
+    svg { color:var(--mix-ink,var(--mix-color)); }
   }
-  .band-room-page h3,.band-room-page legend { color:var(--mix-color); }
+  .band-room-page h3,.band-room-page legend { color:var(--mix-ink,var(--mix-color)); }
   .band-room-page fieldset { border-color:color-mix(in srgb,var(--mix-color) 28%,var(--border)); }
-  .band-room-page input[type='checkbox'] { accent-color:var(--mix-color); }
-  .band-room-page .info-hint { color:var(--mix-color); }
-  .band-tuning .range-field[data-mixer-tone] > span,.band-tuning .range-field[data-mixer-tone] .info-hint { color:var(--mix-color); }
-  .band-room-page select:focus-visible { outline-color:var(--mix-color); }
-  :is(.band-room-page,.band-tuning) input[type='range'] {
+  .band-room-page input[type='checkbox'] { accent-color:var(--mix-ink,var(--mix-color)); }
+  .band-room-page .info-hint { color:var(--mix-ink,var(--mix-color)); }
+  .band-tuning .range-field[data-mixer-tone] > span,.band-tuning .range-field[data-mixer-tone] .info-hint { color:var(--mix-ink,var(--mix-color)); }
+  .band-room-page select:focus-visible { outline-color:var(--mix-ink,var(--mix-color)); }
+  :is(.band-room-page,.band-tuning,.settings-fields) input[type='range'] {
     appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;
-    background:transparent;accent-color:var(--mix-color);border:0;padding:0;
+    background:transparent;accent-color:var(--mix-ink,var(--mix-color));border:0;padding:0;
     &::-webkit-slider-runnable-track {
       height:6px;border-radius:4px;
       background:linear-gradient(to right,var(--mix-color) 0 var(--range-progress,0%),color-mix(in srgb,var(--text) 14%,var(--surface)) var(--range-progress,0%) 100%);
     }
     &::-webkit-slider-thumb {
       appearance:none;-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;
-      border:2px solid var(--surface);border-radius:50%;background:var(--mix-color);box-shadow:0 0 0 1px color-mix(in srgb,var(--mix-color) 35%,transparent);
+      border:2px solid var(--surface);border-radius:50%;background:var(--mix-color);box-shadow:0 0 0 1px var(--mix-ink,color-mix(in srgb,var(--mix-color) 35%,transparent));
     }
     &::-moz-range-track { height:6px;border-radius:4px;background:color-mix(in srgb,var(--text) 14%,var(--surface)); }
     &::-moz-range-progress { height:6px;border-radius:4px;background:var(--mix-color); }
     &::-moz-range-thumb { width:14px;height:14px;border:2px solid var(--surface);border-radius:50%;background:var(--mix-color); }
-    &:focus-visible { outline:2px solid var(--mix-color);outline-offset:3px;border-radius:5px; }
+    &:focus-visible { outline:2px solid var(--mix-ink,var(--mix-color));outline-offset:3px;border-radius:5px; }
   }
   .mix-row { display:grid;grid-template-columns:130px minmax(60px,1fr) 4ch;gap:14px;align-items:center;margin-bottom:12px; }
   .mix-row button { min-width:0;color:var(--text);font-size:12px;text-align:left; }
-  .mix-row button svg { color:var(--mix-color);flex-shrink:0; }
+  .mix-row button svg { color:var(--mix-ink,var(--mix-color));flex-shrink:0; }
   .mix-row-value { color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;text-align:right; }
   .comping-instrument-card { border-color:color-mix(in srgb,var(--mixer-piano) 30%,var(--border)); }
-  .comping-instrument-card .button svg { color:var(--mixer-piano); }
+  .comping-instrument-card .button svg { color:var(--mixer-piano-ink,var(--mixer-piano)); }
 }
 @media(max-width:640px) {
  .band-room .mix-row { grid-template-columns:100px minmax(45px,1fr) 4ch;gap:9px; }
  .band-room .mix-row button { font-size:11px;gap:6px; }
 }
 @media(forced-colors:active) {
- :is(.band-room,.practice-settings) :is(.band-room-page,.band-tuning) input[type='range'] { appearance:auto;-webkit-appearance:auto; }
+ :is(.band-room,.practice-settings) :is(.band-room-page,.band-tuning,.settings-fields) input[type='range'] { appearance:auto;-webkit-appearance:auto; }
 }
 
-// General categories stay neutral; instrument colors belong to their controls.
-// Theme text is white on dark rooms and stays readable on light themes.
+// General-settings tabs use the vivid theme palette. Unselected labels remain
+// neutral; icons and selected tabs carry the category accent.
 .practice-settings .band-room-tabs.settings-tabs button { color:var(--text); }
-.practice-settings .band-room-tabs.settings-tabs button svg { color:inherit;flex:none; }
+.practice-settings [data-settings-tab='themes'] { --mix-color:var(--mixer-record);--mix-ink:var(--mixer-record-ink); }
+.practice-settings [data-settings-tab='chart'] { --mix-color:var(--mixer-piano);--mix-ink:var(--mixer-piano-ink); }
+.practice-settings [data-settings-tab='layout'] { --mix-color:var(--mixer-bass);--mix-ink:var(--mixer-bass-ink); }
+.practice-settings [data-settings-tab='advanced'] { --mix-color:var(--mixer-drums);--mix-ink:var(--mixer-drums-ink); }
+.practice-settings [data-settings-tab='credits'] { --mix-color:color-mix(in oklab,var(--mixer-record) 60%,var(--mixer-drums));--mix-ink:var(--mixer-record-ink); }
+.practice-settings .band-room-tabs.settings-tabs button svg { color:var(--mix-ink,var(--mix-color));flex:none; }
+.practice-settings .band-room-tabs.settings-tabs button[aria-selected='true'] { color:var(--mix-ink,var(--mix-color)); }

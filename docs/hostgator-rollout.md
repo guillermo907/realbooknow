@@ -336,3 +336,31 @@ The project tests/build and a local PHP API contract harness cover authorization
 5. On mobile the redundant navigation bar is removed. The search-bar hamburger opens navigation plus **Show/Hide song controls**, **Show/Hide player**, and **Show/Hide all controls**. Closing the player leaves no reserved player space. Showing controls does not reopen Mixer. The search and hamburger remain available.
 
 There is no change to user login eligibility or the other apps. Public list administration is an additional permission guarded by the existing administrator identity. Private playlists remain editable by their owners.
+
+
+## Foldable screens and notebook menus
+
+General Settings shows a Foldable tab after the browser reports a folded posture or multiple viewport regions. That observation is remembered on the device, so the options remain available on its narrow outer screen. Browsers that expose no fold information retain the normal responsive layout. Narrow screens default to chart and player; a two-region screen defaults to chart in one region and player plus song tools in the other. Layout changes preserve the mounted player.
+
+Administration → Navigation style → Spiral notebook menus controls the global notebook graphic. Initially it is enabled only for Search your room. Only the master administrator can publish changes to this preference; the server rejects changes from other admins and preserves it when older clients omit it. Include `api/master-admin.php` when deploying the API update.
+
+An installation with one unambiguous administrator automatically recognizes that account as master. When several admins are configured, designate the owner in the private config using `master_admin_email` or `master_admin_subject`. Shared calculator configurations use `JAZZBOOK_MASTER_ADMIN_EMAIL` or `JAZZBOOK_MASTER_ADMIN_SUBJECT` instead. Without an explicit owner, multi-admin installations keep this control unavailable to every admin.
+
+
+## Direct language links
+
+The static export includes `/en/`, `/es/`, `/fr/`, and `/de/` (beneath the configured base path, if any). Upload those directories with the rest of the web ZIP; Apache's existing directory index serves them without rewriting API paths. A language URL overrides the saved/browser preference and saves that choice on the device. Language changes use the same app instance, preserve song queries and portable chart fragments, and replace the language in the URL. Automatic/browser language and site-default choices return to the app root. The account/sign-in control and the same language dropdown are the first content row of both mobile menu views.
+
+## Harmony Insights release
+
+The web archive includes `harmony-insights-sources.json`; the setup archive includes the implementation and validation handover. Harmony Insights starts disabled and can be enabled in General settings → Chart or with the chart toolbar’s ⓘ control. It runs locally and requires no server/API changes or paid service. See `harmony-insights.md` and `harmony-insights-validation.md` for coverage, source access and verification limits. This release was packaged locally; it was not publicly deployed.
+
+## Users and usage upgrade (schema 3)
+
+Before enabling the new master-admin Users and usage tab, import `server/sql/003_users_usage.sql` in the **existing Jazzbook database** using phpMyAdmin. Fresh installs apply 001 → 002 → 003. Upload the new web archive afterward. Accounts already register on first Google login; this upgrade adds persisted access/plan choices, audits and optional first-party usage statistics. See `docs/users-and-usage.md` for exact access boundaries, consent, retention cron, API and actual staging validation still required. No production migration is performed by generating the archives.
+
+For daily Free Insights and configurable memberships, also import `server/sql/004_insight_allowances.sql` after 003. See `docs/insight-allowances.md`; this requires the matching regenerated web ZIP.
+
+### App background gradient tuning
+
+Master Admin → Navigation style → App background gradient provides Color strength (0–100%), Gradient angle (0–360°), and Gradient spread (50–200%). Both gradient styles have live previews using the active theme colors. Publish settings to apply the values site-wide; visitors keep their selected background style. Defaults are 60%, 135°, and 100%, restoring a more visible color blend. The Harmonizer gradient remains independent. Upload the updated PHP API files with the web build; only master administrators can change these values, and older clients preserve the saved settings.

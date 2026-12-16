@@ -57,3 +57,22 @@
 .band-room-load-error { margin-bottom:18px;padding:14px;border:1px solid var(--highlight);border-radius:10px;color:var(--text);font-size:12px; }
 .band-room-load-error p { margin:8px 0 12px;overflow-wrap:anywhere;line-height:1.6; }
 .toast > span { min-width:0;overflow-wrap:anywhere; }
+
+.band-room {
+  .band-room-tabs button { position: relative; }
+  .mix-lock { position:absolute; top:2px; right:2px; display:flex; }
+  .band-room-page fieldset.mixer-access { margin:0; padding:0; border:0; background:none; }
+  .band-room-page fieldset {
+    min-width:0;
+    &:disabled {
+      :is(input,select,button,.file-label) { opacity:.65; cursor:not-allowed; }
+      :is(.range-field,.setting-field,.check-row) { color:var(--muted); cursor:not-allowed; }
+      .file-label { pointer-events:none; }
+    }
+  }
+  .band-practice .room-pro-notice { margin:20px 0 12px; }
+  @media(max-width:640px) {
+    .band-room-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; }
+    .band-room-tabs button { padding:6px 1px; white-space:normal; overflow-wrap:anywhere; }
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "review": {"date":"2026-12-04","method":"Implementation-time source cross-check and explicit expected answers; not independently reviewed by a human jazz educator.","expertCertified":false},
+ "cases":[
+  {"name":"requested Bb turnaround","key":"Bb","chart":"Bb^7 |G7b9 |C-7 |F7 |","labels":["Imaj7","V7b9/ii","ii7","V7"],"functions":["tonic","secondary-dominant","predominant","dominant"]},
+  {"name":"major cadence","key":"C","chart":"D-7 |G7 |C^7 |","functions":["predominant","dominant","tonic"]},
+  {"name":"minor cadence","key":"C-","chart":"Dh7 |G7b9 |C-^7 |","functions":["predominant","dominant","tonic"]},
+  {"name":"local major cadence","key":"C","chart":"F#-7 |B7 |E^7 |","functions":["predominant","secondary-dominant","tonic"]},
+  {"name":"dominant chain","key":"C","chart":"E7 |A7 |D7 |G7 |C^7 |","functions":["dominant-chain","dominant-chain","dominant-chain","dominant","tonic"]},
+  {"name":"tritone substitute","key":"C","chart":"D-7 |Db7 |C^7 |","functions":["predominant","tritone-substitution","tonic"]},
+  {"name":"backdoor","key":"C","chart":"F-7 |Bb7 |C^7 |","functions":["modal-interchange","backdoor","tonic"]},
+  {"name":"modal minor vamp","key":"D-","style":"Modal","chart":"D-7 |D-7 |D-7 |","functions":["modal-minor","modal-minor","modal-minor"]},
+  {"name":"blues tonic versus secondary dominant","key":"C","style":"Jazz Blues","chart":"C7 |F7 |C7 |","functions":["blues","blues","blues"]},
+  {"name":"leading tone diminished","key":"C","chart":"F#o7 |G7 |","functions":["leading-tone-diminished","dominant"]},
+  {"name":"common tone diminished","key":"C","chart":"Co7 |C^7 |","functions":["common-tone-diminished","tonic"]},
+  {"name":"suspension","key":"C","chart":"G7sus |C^7 |","functions":["suspended","tonic"]},
+  {"name":"ambiguous sequence","key":"C","chart":"C#^7 |E-7 |Ab^7 |","functions":["unresolved","tonic-relative","modal-interchange"]}
+ ]
+}

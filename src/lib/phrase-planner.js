@@ -54,8 +54,24 @@ export class PhraseSession{
  }
  planUntil(bar){while(this.nextBar<Math.min(this.bars.length,bar))this.planNext();return this.snapshot();}
  planAll(){return this.planUntil(this.bars.length);}
- snapshot(){if(this.cachedSnapshot&&this.cachedRevision===this.revision)return this.cachedSnapshot;this.cachedRevision=this.revision;return this.cachedSnapshot=deepFreeze({version:3,engine:ACTIVE_ENGINE,mode:this.mode,ppq:this.config.ppq,seed:this.seed,phraseSeeds:{...this.ledger},style:this.style,options:{bassFeel:this.options.bassFeel||'auto',bandVersion:this.options.bandVersion||'new'},bars:this.bars.map(b=>structuredClone(b)),events:this.events.map(e=>({...e})).sort((a,b)=>a.performedTick-b.performedTick||a.midi-b.midi),duration:this.duration,totalTicks:Math.round(this.bars.at(-1).tick+this.bars.at(-1).beats*this.config.ppq),countTicks:this.countTicks,plannedBars:this.nextBar,metrics:{phraseTimes:[...this.metrics.phraseTimes]}});}
- fork(options,fromBar,song=this.song){const retained={nextBar:fromBar,state:fromBar?this.states[fromBar-1]:initialBandState(this.config),states:this.states.slice(0,fromBar),ledger:Object.fromEntries(Object.entries(this.ledger).filter(([id])=>this.bars.slice(0,fromBar).some(b=>b.phraseId===id))),bars:this.bars,events:this.events.filter(e=>{const i=this.bars.findIndex(b=>b.id===e.barId);return e.barId==='count-in'||i<fromBar;})};return new PhraseSession(song,song.style||this.style,options,options.takeSeed??this.seed,retained);}
+ snapshot(){if(this.cachedSnapshot&&this.cachedRevision===this.revision)return this.cachedSnapshot;this.cachedRevision=this.revision;
+ // Only newly planned bars acquire performance metadata. A later attack
+ // can still shorten an earlier note, so compare its release before reuse.
+ const previous=this.cachedSnapshot;
+ const bars=this.bars.map((b,i)=>previous&&(i<previous.plannedBars||i>=this.nextBar)
+  ?previous.bars[i]:structuredClone(b));
+ this.eventCopies??=[];
+ const events=this.events.map((event,i)=>{
+  const old=this.eventCopies[i];
+  if(old&&old.duration===event.duration&&old.seconds===event.seconds)return old;
+  return this.eventCopies[i]={...event};
+ });
+ return this.cachedSnapshot=deepFreeze({version:3,engine:ACTIVE_ENGINE,mode:this.mode,ppq:this.config.ppq,seed:this.seed,phraseSeeds:{...this.ledger},style:this.style,options:{bassFeel:this.options.bassFeel||'auto',bandVersion:this.options.bandVersion||'new'},bars,events:events.sort((a,b)=>a.performedTick-b.performedTick||a.midi-b.midi),duration:this.duration,totalTicks:Math.round(this.bars.at(-1).tick+this.bars.at(-1).beats*this.config.ppq),countTicks:this.countTicks,plannedBars:this.nextBar,metrics:{phraseTimes:[...this.metrics.phraseTimes]}});}
+ fork(options,fromBar,song=this.song){
+ const prefix=this.bars.slice(0,fromBar);
+ const phrases=new Set(prefix.map(b=>b.phraseId));
+ const positions=new Map(this.bars.map((b,i)=>[b.id,i]));
+ const retained={nextBar:fromBar,state:fromBar?this.states[fromBar-1]:initialBandState(this.config),states:this.states.slice(0,fromBar),ledger:Object.fromEntries(Object.entries(this.ledger).filter(([id])=>phrases.has(id))),bars:this.bars,events:this.events.filter(e=>{const i=positions.get(e.barId)??-1;return e.barId==='count-in'||i<fromBar;})};return new PhraseSession(song,song.style||this.style,options,options.takeSeed??this.seed,retained);}
 }
 const takeReference=new Map();
 function reference(song,style,options,seed){const key=JSON.stringify([song.chart,style||song.style,song.tempo,song.transpose]);if(!takeReference.has(key)){if(takeReference.size>=8)takeReference.delete(takeReference.keys().next().value);takeReference.set(key,{options:structuredClone(options),seed});}const saved=takeReference.get(key);return options.bandVersion==='original'?{...saved,options:{...saved.options,range:options.range,start:options.start,choruses:options.choruses,bandVersion:'original',performanceMode:'fixed'}}:{options,seed};}

@@ -1,0 +1,72 @@
+// The player keeps the same React parent in every posture. Only layout changes.
+.foldable-controls, .player-slot { display: contents; }
+.app .score-workspace { grid-template-areas: 'song sheet actions' 'player player player'; grid-template-rows: minmax(0, 1fr) auto; }
+.app .player-slot > .transport { grid-area: player; }
+@container score-area (max-width:600px) {
+ .app .score-workspace { grid-template-areas:'sheet sheet' 'song actions' 'player player'; grid-template-rows:minmax(0,1fr) auto auto; }
+}
+
+.foldable-settings { max-width:650px; grid-template-columns:minmax(0,1fr); }
+.foldable-settings h3 { margin:0; }
+.foldable-settings fieldset { border:0; padding:0; margin:0; min-width:0; }
+.foldable-settings fieldset:disabled { opacity:.55; }
+.foldable-settings select { width:100%; min-height:44px; }
+.foldable-settings .check-row { min-height:44px; }
+.foldable-settings .small-copy { line-height:1.6; }
+.practice-settings [data-settings-tab='foldable'] { --mix-color:var(--mixer-practice);--mix-ink:var(--mixer-practice-ink); }
+
+@media screen {
+ html[data-fold-layout='compact'] {
+  &[data-fold-compact='player'] .app .score-tools-row,
+  &[data-fold-compact='chart'] .app .score-tools-row,
+  &[data-fold-compact='chart'] .app .player-slot { display:none; }
+  &[data-fold-compact='tools'] .app .score-side { display:flex; }
+  &[data-fold-compact='tools'] .app .score-side-left { display:block; }
+ }
+ html[data-fold-layout='focus'] .app {
+  > .sidebar, > .library { display:none !important; }
+  .score-tools-row { display:none; }
+  .score-workspace { grid-template-areas:'sheet' 'player'; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; }
+ }
+
+ // Coordinates come from actual viewport regions, not estimated screen halves.
+ html:is([data-fold-layout='book'],[data-fold-layout='tabletop'],[data-fold-layout='single']) {
+  &, body { width:100%; height:100%; overflow:hidden; scroll-snap-type:none; }
+  .app { display:block; padding:0; width:100%; height:100dvh; min-height:0; overflow:hidden; }
+  .app .main, .app .score-workspace { display:contents !important; }
+  .app > .sidebar, .app > .library { display:none !important; }
+  .app .app-topbar { position:fixed; left:var(--fold-primary-left); top:var(--fold-primary-top); width:var(--fold-primary-width); height:54px; min-height:54px; padding:4px 8px; margin:0; }
+  .app .app-topbar .saved-label, .app .app-topbar .panel-controls-divider, .app .topbar-wordmark { display:none; }
+  .app .app-topbar .panel-controls { min-height:44px; height:auto; padding:0; gap:4px; }
+  .app .app-topbar button { min-width:36px; min-height:44px; padding:6px; }
+  .app .app-topbar .panel-controls button > span:not(.playback-nav-equalizer) { display:none; }
+  .app .song-search-bar { position:fixed; left:var(--fold-primary-left); top:calc(var(--fold-primary-top) + 54px); width:var(--fold-primary-width); height:64px; margin:0; padding:6px 8px; }
+  .app .mobile-navigation-toggle { display:inline-flex; }
+  .app .score-center { position:fixed; display:flex; flex-direction:column; left:var(--fold-primary-left); top:calc(var(--fold-primary-top) + 118px); width:var(--fold-primary-width); height:calc(var(--fold-primary-height) - 118px); min-width:0; min-height:0; overflow:auto; }
+  .app .score-center .chart-scroll { display:flex; flex:1; flex-direction:column; min-height:0; padding:0; overflow:auto; }
+  .app .score-center .paper-viewport { display:flex; flex:1; width:100%; height:100%; min-height:0; padding:8px; overflow:auto; align-items:flex-start; justify-content:center; }
+  .app .score-center .chart-sheet { border:1px solid var(--border-strong); }
+  .app .foldable-controls { position:fixed; display:flex; flex-direction:column; left:var(--fold-secondary-left); top:var(--fold-secondary-top); width:var(--fold-secondary-width); height:var(--fold-secondary-height); padding:12px; gap:12px; overflow:auto; background:var(--bg); }
+  .app .player-slot { display:block; order:0; flex:none; max-height:70%; overflow:auto; }
+  .app .player-slot > .transport { display:flex; position:relative; width:100%; margin:0; padding:16px 12px; flex-wrap:wrap; gap:12px; }
+  .app .transport-main { flex:1 0 100%; }
+  .app .transport-song { max-width:none; }
+  .app .transport-divider { display:none; }
+  .app .score-tools-row { display:flex; flex-direction:column; flex:1 0 auto; order:1; gap:12px; min-height:0; }
+  .app .score-side { display:flex; flex:none; width:100%; max-height:none; margin:0; padding:0; overflow:visible; }
+  .app .score-library-back { display:none; }
+  .app .score-side .song-actions, .app .score-side .chart-controls-right { flex-direction:row; flex-wrap:wrap; justify-content:flex-start; }
+  .app .score-side .button, .app .score-side .icon-button, .app .score-side .text-button { min-height:44px; }
+  .app .foldable-controls > .library:not([hidden]) { display:flex; order:1; flex:1; width:100%; min-height:160px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  &[data-fold-companion='player'] .app .score-tools-row,
+  &[data-fold-companion='songs'] .app .score-tools-row { display:none; }
+  // Dialogs also stay within one region, including when panes are swapped.
+  .dialog { position:fixed; inset:auto; left:calc(var(--fold-primary-left) + 8px); top:calc(var(--fold-primary-top) + 8px); margin:0; width:calc(var(--fold-primary-width) - 16px); max-width:calc(var(--fold-primary-width) - 16px); max-height:calc(var(--fold-primary-height) - 16px); resize:none; }
+  &[data-fold-layout='single'] {
+   .app .foldable-controls { display:flex; left:var(--fold-primary-left); top:calc(var(--fold-primary-top) + var(--fold-primary-height) - 120px); width:var(--fold-primary-width); height:120px; padding:6px; }
+   .app .foldable-controls .player-slot { max-height:100%; }
+   .app .score-tools-row { display:none; }
+   .app .score-center { height:calc(var(--fold-primary-height) - 238px); }
+  }
+ }
+}

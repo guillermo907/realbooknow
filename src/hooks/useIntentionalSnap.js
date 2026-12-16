@@ -6,7 +6,7 @@ export function useIntentionalSnap(){
   const mobile=matchMedia('(max-width:760px), (max-height:500px) and (pointer:coarse)');
   let armed=false,last=window.scrollY,direction=0,travel=0,timer;
   const reset=()=>{armed=false;travel=0;direction=0;clearTimeout(timer);};
-  const input=e=>{if(!mobile.matches||document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea,[contenteditable=true]'))return;if(e.type==='keydown'&&!['ArrowUp','ArrowDown','PageUp','PageDown',' '].includes(e.key))return;if(!armed){last=window.scrollY;travel=0;direction=0;}armed=true;};
+  const input=e=>{if(['book','tabletop','single'].includes(document.documentElement.dataset.foldLayout)||!mobile.matches||document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea,[contenteditable=true]'))return;if(e.type==='keydown'&&!['ArrowUp','ArrowDown','PageUp','PageDown',' '].includes(e.key))return;if(!armed){last=window.scrollY;travel=0;direction=0;}armed=true;};
   const settle=()=>{
    if(!armed||travel<48||!mobile.matches||document.querySelector('dialog[open]'))return;
    const paper=document.querySelector('.paper-viewport');if(!paper)return;

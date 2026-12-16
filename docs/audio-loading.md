@@ -1,0 +1,21 @@
+# Audio loading optimization
+
+## Observed bottleneck and implementation
+
+The loader already requested only the selected instrument palette and retained decoded buffers. But initial playback still waited for every selected region, with four concurrent fetch/verify/decode/cache jobs. The default palette contains **626 distinct files / about 74.8 MiB encoded**. Many short recordings make request latency significant on shared hosting.
+
+`scripts/build-audio-packs.py` concatenates unchanged encoded recordings into content-addressed, approximately 2 MiB maximum bundles, grouped by instrument. Manifest descriptors give each recording's offset, length, bundle size and SHA-256. The `prebuild` hook regenerates descriptors/packs and legal notices before Next's static export. The default palette needs **46 bundle downloads instead of 626 individual recording requests** (92.7% fewer audio requests; manifests excluded). Yamaha/hollowbody settings in the inspection produced 514 files → 42 packs; Steinway B/Big Rusty produced 668 → 34. These are computed request counts, not measured Internet playback timings.
+
+`audio-packs.js` shares in-flight bundle downloads, checks size/hash and returns exact recording slices to the existing per-recording validator. Four decode jobs remain the limit. No recording, velocity layer, take selector, accompaniment timing or piano preset was changed. Missing/corrupt packs fall back to independent recording requests; missing originals still give existing precise errors. Verified per-recording Cache Storage remains the first lookup. Browser HTTP caching can reuse immutable pack URLs, and hashed original files can use normal HTTP cache instead of forced revalidation. Manifests still revalidate to discover upgrades; HostGator can compress the public manifest JSON when mod_deflate is available, without enabling compression for private API responses. Cache permission/quota failures do not stop playback.
+
+Resolved in-flight sample promises are removed, while the decoded bank continues to own reusable buffers. Per-load bundle buffers are released as their missing members are consumed or at completion. A mix of warm and cold cache entries can keep compressed bundles until that load finishes. No extra decoded instrument bank is created. A first load still transfers/decodes the full selected recordings; slow bandwidth, AAC decoding or browser storage can still dominate. Cancellation behavior remains governed by the existing engine; this change does not claim network-abort-on-stop or persistent decoded buffers across reloads.
+
+## UX and packaging
+
+The transport shows a slim theme-colored progress meter, download icon and percentage while retaining the existing cancel button/status. It introduces no new modal, player layout or paid dependency. Content-addressed bundles get long-lived immutable caching in HostGator `.htaccess`. Original files remain as compatibility/fallback resources, so deployment disk/archive size increases by approximately one additional compressed copy of the recording banks. Only selected bundles are downloaded at runtime.
+
+## Validation
+
+Node tests cover shared requests, byte-exact slices, verified warm-cache bypass and missing/truncated/checksum-invalid bundle fallback. Existing audio tests retain invalid cache, decode failure, quota, switching and engine checks. Python artifact checks compare every packed slice against the original file's bytes/hash. No network speedup percentage, physical Safari decoding benchmark or real-device memory reduction is claimed. Measure first-play and repeat-play on the deployed host before asserting a wall-clock improvement.
+
+Final local checks: 360 Node tests passed, every generated pack slice matched its original recording, production export passed, and static/export/archive checks passed. The legal center was inspected in the in-app browser at its narrow default and a 1280px desktop viewport, including no horizontal document overflow, English/Spanish navigation, actual mailto destination and the full license download. The full-text download on the temporary Python server lacked an explicit charset; deployment rules now specify UTF-8 for text/Markdown/JSON. Live Apache headers and real-network first-play timing remain unverified.

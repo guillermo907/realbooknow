@@ -48,3 +48,12 @@ dependency is used. Language changes do not restart audio playback.
 Validation includes default and override precedence, persistent preferences,
 PHP validation, translated content fields, flag visibility, React context and navbar rendering,
 canonical dropdown values, message coverage, and the existing application tests.
+
+The navbar menu keeps a pending option click alive when Safari blurs its trigger
+with a null `relatedTarget`. An explicit focus exit still closes it. Document
+pointer and click capture close the menu for outside interactions, with listener
+cleanup on unmount; internal taps keep their native click/scroll behavior.
+Regression tests cover null blur followed by selection, trigger focus restoration,
+keyboard navigation, outside dismissal and cleanup. The exported app was checked
+at 768×1024 for Spanish/French changes and the matching language URL/document
+language. A physical iPad/Safari was not available for verification.

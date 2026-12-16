@@ -1,9 +1,9 @@
 // Public catalog content is immutable. Only personal data is persisted locally.
 export const CONTENT_FIELDS=['title','composer','style','key','tempo','chart','choruses','meter','tags'];
-const PERSONAL_FIELDS=['favorite','lastPlayed','lastViewed','lastImported','transpose','tempo','style','choruses','trashed','updatedAt'];
+const PERSONAL_FIELDS=['insightPins','favorite','lastPlayed','lastViewed','lastImported','transpose','tempo','style','choruses','trashed','updatedAt'];
 export const songSignature=s=>JSON.stringify([s.title,s.composer||'',s.chart]);
 export function userSong(song,id=song.id){const {ownerId,userId,scope,sourceGlobalId,...rest}=song;return {...rest,id,scope:'user',...(typeof sourceGlobalId==='string'?{sourceGlobalId}: {})};}
-export function catalogSong(song){return Object.fromEntries(['id',...CONTENT_FIELDS].filter(k=>song[k]!==undefined).map(k=>[k,song[k]]));}
+export function catalogSong(song){return Object.fromEntries(['id','slug',...CONTENT_FIELDS].filter(k=>song[k]!==undefined).map(k=>[k,song[k]]));}
 export function globalSongs(catalog){const seen=new Set();return catalog.map(s=>{if(typeof s.id!=='string'||!s.id||seen.has(s.id))throw Error('Global catalog IDs must be unique.');seen.add(s.id);return {...catalogSong(s),scope:'global'};});}
 export function hydrateLibrary(catalog,saved={}){
  const base=globalSongs(catalog),byId=new Map(base.map(s=>[s.id,s])),remap=new Map();let prefs={...(saved.globalPreferences||{})},personal=[];

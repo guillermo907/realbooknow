@@ -1,3 +1,4 @@
+import SearchHeaderDots from './SearchHeaderDots.jsx';
 import {useI18n} from '../store/LanguageProvider.jsx';
 import {searchStyle} from '../lib/search-styles.js';
 import {themeSearchColors} from '../lib/search-colors.js';
@@ -11,7 +12,7 @@ export default function SearchScope({songs,playlists,scope,onApply,onClose,style
  const matching=useMemo(()=>filterSearchSongs(songs,playlists,{all,ids}).length,[songs,playlists,all,ids]);
  const missing=ids.filter(id=>!playlists.some(p=>p.id===id));
  function toggle(id){setAll(false);setIds(current=>current.includes(id)?current.filter(x=>x!==id):[...current,id]);}
- return <Dialog title={tr("Search your room")} className="search-scope-dialog" data-search-style={searchStyle(styleVariant)} data-search-colors={useThemeColors?'theme':'stock'} style={useThemeColors?themeSearchColors(theme):undefined} onClose={onClose}>
+ return <Dialog title={tr("Search your room")} headerArt={<SearchHeaderDots theme={theme}/>} className="search-scope-dialog" data-search-style={searchStyle(styleVariant)} data-search-colors={useThemeColors?'theme':'stock'} style={useThemeColors?themeSearchColors(theme):undefined} onClose={onClose}>
   <div className="search-scope-band" aria-hidden="true"><i/><i/><i/><i/></div>
   <p className="search-scope-intro">{tr("Choose what appears in search.")}</p>
   <label className={'search-scope-all '+(all?'is-selected':'')}><input type="checkbox" checked={all} onChange={e=>setAll(e.target.checked)}/><Icon name="music" size={24}/><span><strong>{tr("Entire library")}</strong><small>{tr("All public playlists and your songs")}</small></span><b>{songs.filter(s=>!s.trashed).length}</b></label>

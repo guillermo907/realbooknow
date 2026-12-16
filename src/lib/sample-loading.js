@@ -1,6 +1,6 @@
 // Cache only verified, decodable recordings. A partial deploy must not poison
 // future playback attempts with an HTML error page or truncated audio file.
-export async function loadSampleBuffer(context,url,region,cache){
+export async function loadSampleBuffer(context,url,region,cache,download){
  async function decode(response){
   if(!response.ok)throw Object.assign(Error('HTTP '+response.status),{status:response.status});
   const type=response.headers?.get('content-type')||'';
@@ -20,7 +20,7 @@ export async function loadSampleBuffer(context,url,region,cache){
  let failure;
  for(let attempt=0;attempt<2;attempt++){
   try{
-   const response=await fetch(url,{cache:attempt?'reload':'no-cache',signal:AbortSignal.timeout(45000)});
+   const response=download&&attempt===0?await download():await fetch(url,{cache:attempt?'reload':'default',signal:AbortSignal.timeout(45000)});
    let copy;try{copy=cache&&response.clone?.();}catch{}
    const buffer=await decode(response);
    if(copy)try{await cache.put(url,copy);}catch{}

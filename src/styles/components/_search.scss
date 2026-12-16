@@ -8,7 +8,7 @@
 .song-search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: min(440px, 55dvh); overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: 0 12px 35px #0005;
  &[hidden] { display: none; }
  p { padding: 13px 18px; font-size: 12px; color: var(--muted); }
- button { width: 100%; min-height: 62px; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; border-top: 1px solid var(--border);
+ :is(button,a) { text-decoration:none;cursor:pointer;width: 100%; min-height: 62px; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; border-top: 1px solid var(--border);
  &[aria-selected='true'], &:hover { background: var(--accent-soft); }
  strong { display: block; color: var(--text); font-size: 15px; }
  small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
@@ -21,7 +21,7 @@
 
 @media (max-width:760px) { .app:has(.library[hidden]) .main { display: flex; } }
 
-.song-search-results button > span:first-child { min-width: 0; }
+.song-search-results :is(button,a) > span:first-child { min-width: 0; }
 .song-search-results strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .share-app-link { margin: 12px 0 20px; }
 
@@ -101,4 +101,21 @@
 // System high-contrast modes may suppress shadows; keep the outer focus edge.
 @media (forced-colors:active) {
  .search-field:focus-within,.search-scope-find:focus-within { outline:2px solid Highlight;outline-offset:2px; }
+}
+
+// The eyebrow has its own row. Title and motif share the second row, so the
+// small pickup dots align with the title rather than the whole heading block.
+// A separate spacer before Close moves the motif left without overlapping text.
+.search-scope-dialog .dialog-header[data-header-art] {
+ display:grid;grid-template-columns:fit-content(64%) minmax(0,1fr) 12px 44px;
+ grid-template-rows:auto minmax(0,1fr);align-items:center;
+ column-gap:20px;row-gap:8px;min-height:100px;
+}
+.search-scope-dialog .dialog-title-block { display:contents; }
+.search-scope-dialog .dialog-title-block > .eyebrow { grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere; }
+.search-scope-dialog .dialog-title-block h2 { grid-column:1;grid-row:2;min-width:0;margin:0;white-space:normal;overflow-wrap:anywhere;align-self:center; }
+.search-header-dots { display:block;position:static;grid-column:2;grid-row:2;width:100%;max-width:180px;height:auto;min-width:0;justify-self:start;align-self:center;margin:0;pointer-events:none; }
+.search-scope-dialog .dialog-header > .icon-button { width:44px;height:44px;min-width:44px;justify-self:end;align-self:center;grid-column:4;grid-row:1 / span 2; }
+@media(max-width:480px) {
+ .search-scope-dialog .dialog-header[data-header-art] { grid-template-columns:minmax(0,1fr) minmax(0,24%) 8px 44px;column-gap:8px; }
 }

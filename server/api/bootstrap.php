@@ -1,12 +1,15 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/shared-config.php';
+require_once __DIR__.'/master-admin.php';
+require_once __DIR__.'/users.php';
+require_once __DIR__.'/plan-catalog.php';
 const JAZZBOOK_MAX_BODY = 5242880;
 function answer(array $value, int $status = 200): never {
     http_response_code($status); header('Content-Type: application/json; charset=utf-8');
     echo json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR); exit;
 }
-function fail(int $status, string $message): never { answer(['error'=>$message],$status); }
+function fail(int $status, string $message): never { answer(['error'=>$message]+($message==='Account access is suspended.'?['code'=>'ACCOUNT_SUSPENDED']:[]),$status); }
 function config(): ?array {
     static $loaded = false, $value = null;
     if (!$loaded) {
@@ -18,7 +21,7 @@ function config(): ?array {
         if (is_string($path)&&is_file($path)) {
             $values=require $path;
             if(!is_array($values))throw new RuntimeException('Configuration must return an array.');
-            $value=jazzbook_config_values($values);
+            $value=jazzbook_sandbox_config(jazzbook_config_values($values),dirname(__DIR__,2));
         }
     }
     return is_array($value) ? $value : null;
@@ -26,7 +29,8 @@ function config(): ?array {
 function database(): PDO {
     static $pdo;
     if (!$pdo) { $c=config(); if (!$c) fail(503,'Server setup is not complete.');
-        $pdo=new PDO($c['db_dsn'],$c['db_user'],$c['db_password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]); }
+        $pdo=new PDO($c['db_dsn'],$c['db_user'],$c['db_password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
+        if($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql')$pdo->exec("SET time_zone = '+00:00'"); }
     return $pdo;
 }
 function base_url(): string {
@@ -50,13 +54,36 @@ function google_picture(mixed $value): string {
     $parts=parse_url($value);$host=strtolower($parts['host']??'');
     return ($parts['scheme']??'')==='https'&&!isset($parts['user'])&&!isset($parts['pass'])&&($host==='googleusercontent.com'||str_ends_with($host,'.googleusercontent.com'))?$value:'';
 }
-function user(): ?array {
+function account_preview(array $identity, mixed $preview): array {
+    if (!$identity['masterAdmin'] || !in_array($preview, ['free', 'pro', 'premium', 'admin'], true)) {
+        return $identity;
+    }
+    return array_replace($identity, [
+        'masterAdmin'=>false,
+        'admin'=>$preview==='admin',
+        'role'=>$preview==='admin' ? 'admin' : 'member',
+        'plan'=>$preview==='admin' ? 'free' : $preview,
+        'manualPlan'=>'free',
+        'previewAs'=>$preview,
+        'canPreviewAccount'=>true,
+    ]);
+}
+function user(bool $actual = false): ?array {
     if (!isset($_SESSION['user_id'])) return null;
     $q=database()->prepare('SELECT id,google_sub,email,display_name FROM jazzbook_users WHERE id=?');$q->execute([$_SESSION['user_id']]);$row=$q->fetch(PDO::FETCH_ASSOC);if (!$row)return null;
-    $c=config();$admin=in_array($row['google_sub'],$c['admin_subjects']??[],true)||in_array(strtolower($row['email']),array_map('strtolower',$c['admin_emails']??[]),true);
-    return ['id'=>(int)$row['id'],'cacheKey'=>hash('sha256',$row['google_sub']),'name'=>$row['display_name'],'email'=>$row['email'],'admin'=>$admin,'picture'=>google_picture($_SESSION['google_picture']??'')];
+    $db=database();$ready=user_management_ready($db);$access=null;
+    if($ready){$q=$db->prepare('SELECT * FROM jazzbook_user_access WHERE user_id=?');$q->execute([$row['id']]);$access=$q->fetch(PDO::FETCH_ASSOC)?:null;}
+    $effective=account_access($row,$access,config()??[]);
+    if(billing_schema_ready($db)){
+        $effective['manualPlan']=$effective['plan'];
+        $effective['plan']=account_plan_for_billing($effective,account_billing_record($db,$effective+['id'=>(int)$row['id']]));
+    }
+    $identity = ['id'=>(int)$row['id'],'cacheKey'=>hash('sha256',$row['google_sub']),'name'=>$row['display_name'],'email'=>$row['email'],'picture'=>google_picture($_SESSION['google_picture']??''),'managementAvailable'=>$ready,'canPreviewAccount'=>$effective['masterAdmin']]+$effective;
+    return $actual ? $identity : account_preview($identity,$_SESSION['account_preview']??null);
 }
-function require_user(bool $admin=false): array { $u=user();if (!$u)fail(401,'Sign in with Google first.');if($admin&&!$u['admin'])fail(403,'Only an administrator can publish global charts.');return $u; }
+function require_user(bool $admin=false): array { $u=user();if (!$u)fail(401,'Sign in with Google first.');if(($u['status']??'active')!=='active')fail(403,'Account access is suspended.');if($admin&&!$u['admin'])fail(403,'Only an administrator can publish global charts.');
+    if($admin&&isset($u['previewAs'])&&($_SERVER['REQUEST_METHOD']??'')!=='GET')fail(403,'Exit account preview to make administrative changes.');
+    return $u; }
 function write_request(string $method): void {
     if (($_SERVER['REQUEST_METHOD']??'')!==$method) {header('Allow: '.$method);fail(405,'Method not allowed.');}
     $base=parse_url(base_url());$origin=$base['scheme'].'://'.$base['host'].(isset($base['port'])?':'.$base['port']:'');
@@ -64,9 +91,9 @@ function write_request(string $method): void {
     $csrf=$_SERVER['HTTP_X_CSRF_TOKEN']??'';if(!is_string($csrf)||!hash_equals($_SESSION['csrf'],$csrf))fail(403,'Session expired. Reload and retry.');
     if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE']??''),'application/json'))fail(415,'Send application/json.');
 }
-function body(): array {
-    if ((int)($_SERVER['CONTENT_LENGTH']??0)>JAZZBOOK_MAX_BODY)fail(413,'Request exceeds 5 MB.');
-    $raw=file_get_contents('php://input',false,null,0,JAZZBOOK_MAX_BODY+1);if(strlen($raw)>JAZZBOOK_MAX_BODY)fail(413,'Request exceeds 5 MB.');
+function body(int $limit=JAZZBOOK_MAX_BODY): array {
+    if ((int)($_SERVER['CONTENT_LENGTH']??0)>$limit)fail(413,'Request body is too large.');
+    $raw=file_get_contents('php://input',false,null,0,$limit+1);if(strlen($raw)>$limit)fail(413,'Request body is too large.');
     try {$value=json_decode($raw,true,64,JSON_THROW_ON_ERROR);}catch(JsonException){fail(400,'Invalid JSON.');}
     if(!is_array($value))fail(400,'Expected a JSON object.');return $value;
 }

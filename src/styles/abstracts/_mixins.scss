@@ -2,3 +2,20 @@
 @mixin caption { font-size: 9px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
 @mixin focus { outline: 2px solid var(--accent); outline-offset: 4px; }
 @mixin scrollbar { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; &::-webkit-scrollbar { width: 5px; height: 5px; } &::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; } }
+@mixin insights-gradient($strength:42%,$light-strength:21%) {
+ --insights-strength:#{$strength};
+ --insights-base:#000;
+ --insights-ink:#fff;
+ --insights-secondary:#f5f6fa;
+ :root[data-room-tone=light] & {
+  --insights-base:#fffdf7;
+  --insights-ink:#10141f;
+  --insights-secondary:#343848;
+  --insights-strength: #{$light-strength};
+ }
+ --insights-gradient:linear-gradient(125deg,
+  color-mix(in srgb,var(--insights-stop-0,var(--accent)) var(--insights-strength),var(--insights-base)),
+  color-mix(in srgb,var(--insights-stop-1,var(--section)) var(--insights-strength),var(--insights-base)) 58%,
+  color-mix(in srgb,var(--insights-stop-2,var(--highlight)) var(--insights-strength),var(--insights-base)));
+ background:var(--insights-gradient);
+}

@@ -178,3 +178,11 @@ Jazzbook can reuse the calculator’s private `app/calculadora-insulina/backend/
 ### Public administration
 
 The shared `ADMIN_EMAILS` allowlist controls the Administration dialog. Its tabs edit public playlists, global charts, stock themes and plain-text site content. Public settings use one versioned `jazzbook_site` row; private libraries remain separate. Existing installations import `server/sql/002_site_admin.sql` before deploying this update. Three bundled public collections contain Jazz 1400, Latin 50 and Brazilian 220. On mobile the search hamburger replaces the navigation toolbar and can hide/show the player and song controls independently. See `docs/hostgator-rollout.md`.
+
+## Authorship and licensing
+
+Jazzbook is created and developed by **Guillermo López**. Copyright © 2026 Guillermo López for original covered work. Contact: guillermolopezdev@gmail.com. Original code is source-available under PolyForm Noncommercial 1.0.0 with a limited official hosted-use permission; it is **not OSI open source**. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Commercial code reuse outside the standard license requires a separate signed agreement; a hosted Pro plan does not grant those rights. Third-party assets keep their own licenses.
+
+The credits and licensing center is available in General settings → Credits and at `/legal/` (also `/es/legal/`, `/fr/legal/`, `/de/legal/`). English and Spanish detailed text is included; French/German headings indicate that detailed conditions are English. No royalty rate or payment system is established by publishing the page. See `docs/licensing-and-release.md` for the remaining privacy/operator and commercial-release requirements.
+
+Audio bundles are built automatically before production builds. See `docs/audio-loading.md` for measured request counts, cache behavior, fallback and memory limits.

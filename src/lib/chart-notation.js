@@ -10,3 +10,15 @@ export function splitChordRoot(root){
 }
 // A glyph may condense horizontally inside its own fixed beat slot.
 export function fitChordWidth(available,natural,gap=14){return natural>0?Math.min(1,Math.max(0,available-gap)/natural):1;}
+
+// Fit the entire fixed paper inside its own visible viewport. Material below
+// the sheet must not reduce this viewport's available height.
+export function fittedPaperScale(width,height,availableWidth,availableHeight){
+ return Math.min(availableWidth/Math.max(width,1),availableHeight/Math.max(height,1));
+}
+
+// Keep the established layout unless the lower controls leave too little
+// vertical room for a readable sheet. Only that constrained case flows below.
+export function needsBottomInsightsFlow(viewportHeight,paperHeight,controlsHeight){
+ return viewportHeight>0&&viewportHeight-controlsHeight<Math.min(440,paperHeight*.4);
+}

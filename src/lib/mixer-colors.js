@@ -5,9 +5,10 @@ import {themeSearchColors} from './search-colors.js';
 export function themeMixerColors(theme){
  const palette=themeSearchColors(theme);
  if(!palette['--search-band-one'])return {};
- return {'--mixer-bass':palette['--search-band-two'],
-  '--mixer-piano':palette['--search-band-three'],
-  '--mixer-drums':palette['--search-band-one'],
-  '--mixer-practice':palette['--search-band-two'],
-  '--mixer-record':palette['--search-band-four']};
+ const colors={};
+ for(const [role,tone] of Object.entries({bass:'two',piano:'three',drums:'one',practice:'two',record:'four'})){
+  colors['--mixer-'+role]=palette['--search-band-'+tone];
+  if(palette['--band-ink-'+tone])colors['--mixer-'+role+'-ink']=palette['--band-ink-'+tone];
+ }
+ return colors;
 }

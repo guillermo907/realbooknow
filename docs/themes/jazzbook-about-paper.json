@@ -1,0 +1,20 @@
+{
+  "format": "jazzbook",
+  "version": 1,
+  "kind": "theme",
+  "exportedAt": "2026-12-13T16:37:14.152Z",
+  "data": {
+    "id": "jazzbook-about-paper",
+    "name": "Jazzbook · About Paper",
+    "tag": "Warm paper, midnight ink, mint and vermilion",
+    "backgroundStyle": "solid",
+    "bg": "#F7F1E4",
+    "surface": "#FFFBF1",
+    "accent": "#68D7B2",
+    "chord": "#10141F",
+    "section": "#2544B6",
+    "highlight": "#EE4829",
+    "text": "#10141F",
+    "muted": "#41404A"
+  }
+}

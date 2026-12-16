@@ -1,0 +1,752 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-04",
+  "scope": "Selected legally accessible instructional materials. Not an exhaustive review or independent expert certification.",
+  "copyrightPolicy": "Original explanations only. No textbook excerpts, scans, notation examples or PDFs are embedded or shipped.",
+  "sources": [
+    {
+      "id": "OMT-CS",
+      "title": "Open Music Theory: Chord-Scale Theory",
+      "authors": [
+        "Open Music Theory editorial team"
+      ],
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chord-scale-theory/",
+      "edition": "Version 2, live online edition; accessed 2026-12-04",
+      "reviewedOn": "2026-12-04",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Basic Chord-Scale Relationships",
+        "Chord Quality vs. Chord Function",
+        "Critiques of Chord-Scale Theory"
+      ],
+      "supportedRuleIds": [
+        "H02",
+        "H06",
+        "H11",
+        "H15",
+        "H16",
+        "H13",
+        "H17",
+        "H18"
+      ],
+      "notes": "Editors include Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson. Chapter author not asserted here. CC BY-SA 4.0 except noted; implementation explanations independently written.",
+      "sampleUrls": []
+    },
+    {
+      "id": "OMT-CAD",
+      "title": "Open Music Theory: ii–V–I",
+      "authors": [
+        "Megan Lavengood"
+      ],
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/",
+      "edition": null,
+      "reviewedOn": "2026-12-04",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Key Takeaways",
+        "ii–V–I as Schema",
+        "Applied ii–Vs"
+      ],
+      "supportedRuleIds": [
+        "H02",
+        "H03",
+        "H04",
+        "H12",
+        "H17"
+      ],
+      "notes": "",
+      "sampleUrls": []
+    },
+    {
+      "id": "OMT-SUB",
+      "title": "Open Music Theory: Substitutions",
+      "authors": [
+        "Megan Lavengood"
+      ],
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/substitutions/",
+      "edition": null,
+      "reviewedOn": "2026-12-04",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Applied Chords as Substitutions",
+        "Mode Mixture",
+        "Tritone Substitutions"
+      ],
+      "supportedRuleIds": [
+        "H04",
+        "H05",
+        "H06",
+        "H17"
+      ],
+      "notes": "",
+      "sampleUrls": []
+    },
+    {
+      "id": "OMT-DIM",
+      "title": "Open Music Theory: Embellishing Chords",
+      "authors": [
+        "Megan Lavengood"
+      ],
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-embellishing-chords/",
+      "edition": null,
+      "reviewedOn": "2026-12-04",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Embellishing Applied Chords",
+        "Common-Tone Diminished Seventh Chords"
+      ],
+      "supportedRuleIds": [
+        "H04",
+        "H08"
+      ],
+      "notes": "",
+      "sampleUrls": []
+    },
+    {
+      "id": "OMT-BLUES",
+      "title": "Open Music Theory: Blues Harmony",
+      "authors": [
+        "Bryn Hughes",
+        "Megan Lavengood"
+      ],
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-harmony/",
+      "edition": null,
+      "reviewedOn": "2026-12-04",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Key Takeaways",
+        "12-Bar Blues",
+        "Voice leading"
+      ],
+      "supportedRuleIds": [
+        "H07",
+        "H12"
+      ],
+      "notes": "",
+      "sampleUrls": []
+    },
+    {
+      "id": "BERKLEE-BURTON",
+      "title": "Jazz Scales You Need to Know for Improvisation",
+      "authors": [
+        "Gary Burton"
+      ],
+      "url": "https://online.berklee.edu/takenote/jazz-improvisation-10-scales/",
+      "edition": "Public lesson dated 2020-08-03",
+      "reviewedOn": "2026-12-09",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Major-scale choices",
+        "Lydian flat 7",
+        "Altered Scale",
+        "Symmetrical Diminished Scale",
+        "The Seven Modes Derived from the Diatonic Scale",
+        "Apply What You’ve Learned: major-chord fourth and preceding harmony"
+      ],
+      "supportedRuleIds": [
+        "H06",
+        "H08",
+        "H11",
+        "H15",
+        "H18",
+        "H19"
+      ],
+      "notes": "Public Berklee Online lesson. Distinguishes dominant half–whole from diminished-chord whole–half. No complete curriculum claimed.",
+      "sampleUrls": []
+    },
+    {
+      "id": "BERKLEE-CROOK",
+      "title": "Chord-Tone vs. Chord-Scale Soloing",
+      "authors": [
+        "Hal Crook"
+      ],
+      "url": "https://college.berklee.edu/bt/121/chord.html",
+      "edition": "Berklee Today, Summer 2000",
+      "reviewedOn": "2026-12-04",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Public article: chord-tone foundation and limits of premature scale-based soloing"
+      ],
+      "supportedRuleIds": [
+        "H12",
+        "H15",
+        "H16",
+        "H17"
+      ],
+      "notes": "",
+      "sampleUrls": []
+    },
+    {
+      "id": "AEB-HANDBOOK",
+      "title": "Jazz Handbook / The Red Book",
+      "authors": [
+        "Jamey Aebersold"
+      ],
+      "url": "https://www.jazzbooks.com/jazz/product/FQ",
+      "edition": "Authorized 56-page download; edition/year not established",
+      "reviewedOn": "2026-12-09",
+      "status": "instructional content reviewed",
+      "kind": "authorized free handbook",
+      "reviewedSections": [
+        "Printed pp. 13–14: Scale Syllabus introduction and chart",
+        "Printed p. 15: nomenclature context",
+        "Printed p.16 (PDF p.17): The Dominant 7th Tree of Scale Choices; opening guide-tone explanation and scale choices 1–7"
+      ],
+      "supportedRuleIds": [
+        "H08",
+        "H09",
+        "H11",
+        "H15",
+        "H16",
+        "H18"
+      ],
+      "notes": "Publisher listing and actual linked PDF reviewed. Initial guessed /jazz/product/download URL failed; publisher link resolves to /mm5/download. Printed pages 13–14 are PDF indices 13–14 in this file. No full-book review claimed. Recommendation review also checked printed p.16 / PDF p.17. Its seventh dominant choice is described as often used in minor; this is not a mandate to use target harmonic minor on every dominant.",
+      "sampleUrls": [
+        "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf"
+      ]
+    },
+    {
+      "id": "BERKLEE-BOOK",
+      "title": "The Berklee Book of Jazz Harmony",
+      "authors": [
+        "Joe Mulholland",
+        "Tom Hojnacki"
+      ],
+      "url": "https://www.halleonard.com/product/113755/the-berklee-book-of-jazz-harmony",
+      "edition": "Berklee Press; ISBN 9780876391426; edition not stated in sample",
+      "reviewedOn": "2026-12-04",
+      "status": "publisher listing AND selected instructional sample pages reviewed",
+      "kind": "publisher-authorized sample",
+      "reviewedSections": [
+        "Publisher catalog metadata",
+        "Authorized sample printed p.65: substitute dominants",
+        "Authorized sample printed p.66: Lydian dominant / altered relationship",
+        "Authorized sample printed p.80: Lucky score, inspected for context only"
+      ],
+      "supportedRuleIds": [
+        "H05",
+        "H11"
+      ],
+      "notes": "Sample p.65–66 support subV and Lydian-dominant colors. The catalog by itself supplies no teaching-rule evidence. No unprovided pages or full-book consultation claimed.",
+      "sampleUrls": [
+        "https://www.halleonard.com/viewcloserlook.action?itemId=00113755",
+        "https://s3.amazonaws.com/halleonard-closerlook/00113755/00113755_Page-3z.jpg",
+        "https://s3.amazonaws.com/halleonard-closerlook/00113755/00113755_Page-4z.jpg",
+        "https://s3.amazonaws.com/halleonard-closerlook/00113755/00113755_Page-5z.jpg"
+      ]
+    },
+    {
+      "id": "BAKER-BOOK",
+      "title": "Mickey Baker’s Complete Course in Jazz Guitar, Book 1",
+      "authors": [
+        "Mickey Baker"
+      ],
+      "url": "https://www.halleonard.com/product/510424/mickey-bakers-complete-course-in-jazz-guitar",
+      "edition": "Ashley Publications / Lewis Music; ISBN 9780825652806; sample edition not established",
+      "reviewedOn": "2026-12-04",
+      "status": "publisher listing AND one instructional sample page reviewed",
+      "kind": "publisher-authorized sample",
+      "reviewedSections": [
+        "Publisher catalog metadata",
+        "Authorized sample printed p.19, Lesson 19: multiple harmonic names for the same voicing; root omission"
+      ],
+      "supportedRuleIds": [
+        "H10",
+        "H16"
+      ],
+      "notes": "The lesson shows why a voicing is not sufficient to infer harmonic root. It does not authorize substituting a slash bass for the stated root. No reliance on unreviewed lessons.",
+      "sampleUrls": [
+        "https://www.halleonard.com/viewcloserlook.action?itemId=00510424",
+        "https://s3.amazonaws.com/halleonard-closerlook/00510424/00510424_samplepage2z.jpg"
+      ]
+    },
+    {
+      "id": "LEVINE-BOOK",
+      "title": "The Jazz Theory Book",
+      "authors": [
+        "Mark Levine"
+      ],
+      "url": "https://www.shermusic.com/products/the-jazz-theory-book",
+      "edition": "Sher Music; ISBN 1883217040; exact sample edition not stated",
+      "reviewedOn": "2026-12-04",
+      "status": "publisher listing AND two instructional PDF samples reviewed",
+      "kind": "publisher-authorized sample",
+      "reviewedSections": [
+        "Publisher metadata",
+        "Authorized Chapter One sample: intervals, inversions and triads, printed pp.3–14",
+        "Authorized Chapter Eight sample: opening discussion of outside and half-step displacement, printed pp.183–192"
+      ],
+      "supportedRuleIds": [
+        "H01",
+        "H13",
+        "H15"
+      ],
+      "notes": "Only these excerpts were accessible/reviewed. Outside is contextual; the engine reserves its outside label for intentional displaced material with an explicit return.",
+      "sampleUrls": [
+        "https://cdn.shopify.com/s/files/1/0684/9524/5503/files/The_Jazz_Theory_Book_-_Sample_Pages_1.pdf?v=1781906598",
+        "https://cdn.shopify.com/s/files/1/0684/9524/5503/files/The_Jazz_Theory_Book_-_Sample_Pages_2.pdf?v=1781906598"
+      ]
+    },
+    {
+      "id": "JAZZ-RESEARCH",
+      "title": "Referents in the Palimpsests of Jazz: Disentangling Theme from Improvisation in Recordings of Standard Jazz Tunes",
+      "authors": [
+        "Sean R. Smither"
+      ],
+      "url": "https://mtosmt.org/issues/mto.24.30.3/mto.24.30.3.smither.html",
+      "edition": "Music Theory Online 30.3 (2024)",
+      "reviewedOn": "2026-12-04",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Paragraph 74 / footnote discussion of the backdoor dominant"
+      ],
+      "supportedRuleIds": [
+        "H05"
+      ],
+      "notes": "Specific open scholarly support for bVII dominant resolving up a whole tone. The referenced Terefenko book was not independently reviewed.",
+      "sampleUrls": []
+    },
+    {
+      "id": "OMT-TON",
+      "title": "Open Music Theory: Tonicization",
+      "authors": [
+        "Megan Lavengood",
+        "John Peterson"
+      ],
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/tonicization/",
+      "edition": null,
+      "reviewedOn": "2026-12-15",
+      "status": "instructional content reviewed",
+      "kind": "open teaching material",
+      "reviewedSections": [
+        "Key Takeaways",
+        "Example 6"
+      ],
+      "supportedRuleIds": [
+        "H19"
+      ],
+      "notes": "Applied dominants and temporary tonics.",
+      "sampleUrls": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "H01",
+      "policy": "Parse explicit quality and spell intervals diatonically. Unsupported syntax produces no suggestions.",
+      "sourceIds": [
+        "LEVINE-BOOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H02",
+      "policy": "Function uses declared key and neighboring harmony, never quality alone.",
+      "sourceIds": [
+        "OMT-CS",
+        "OMT-CAD"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H03",
+      "policy": "Recognize major/minor ii–V–I by root motion and chord families; infer a local arrival, not a proven modulation.",
+      "sourceIds": [
+        "OMT-CAD"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H04",
+      "policy": "A fifth-related dominant targets the actual next different harmony; chains and turnarounds retain that target.",
+      "sourceIds": [
+        "OMT-SUB",
+        "OMT-DIM"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H05",
+      "policy": "Semitone-down dominant suggests subV; bVII7 to I suggests backdoor. Both are contextual interpretations.",
+      "sourceIds": [
+        "OMT-SUB",
+        "BERKLEE-BOOK",
+        "JAZZ-RESEARCH"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H06",
+      "policy": "Borrowing and modal-minor vamps are plausible alternatives; melody is needed to settle many colors.",
+      "sourceIds": [
+        "OMT-CS",
+        "OMT-SUB",
+        "BERKLEE-BURTON"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H07",
+      "policy": "Declared blues context can assign I7/IV7 colors without functional fifth resolution.",
+      "sourceIds": [
+        "OMT-BLUES"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H08",
+      "policy": "Separate leading-tone/common-tone diminished readings; diminished seventh uses whole–half, dominant uses half–whole.",
+      "sourceIds": [
+        "OMT-DIM",
+        "BERKLEE-BURTON",
+        "AEB-HANDBOOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H09",
+      "policy": "Suspension remains a defining tone. Do not silently insert the third.",
+      "sourceIds": [
+        "AEB-HANDBOOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H10",
+      "policy": "Slash note is bass, not automatically harmonic root; repeated bass under changing roots suggests pedal.",
+      "sourceIds": [
+        "BAKER-BOOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H11",
+      "policy": "Full collections must accommodate explicit alterations; conditional fifth omission is disclosed. Fit, tension and difficulty are separate.",
+      "sourceIds": [
+        "OMT-CS",
+        "BERKLEE-BURTON",
+        "BERKLEE-BOOK",
+        "AEB-HANDBOOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H12",
+      "policy": "Connect guide tones and written tensions to nearby target-chord tones; prioritize arrivals on short events.",
+      "sourceIds": [
+        "OMT-CAD",
+        "OMT-BLUES",
+        "BERKLEE-CROOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H13",
+      "policy": "Chromatic enclosure and semitone displacement need an explicit target and return; altered is not inherently outside.",
+      "sourceIds": [
+        "LEVINE-BOOK",
+        "OMT-CS"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H14",
+      "policy": "Occurrence identity and successors follow the actual buildPlan traversal; holds and N.C. match planner carry. Code-audited software policy, not a textbook claim.",
+      "sourceIds": [],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H15",
+      "policy": "Qualitative evidence confidence is not expert certification. Missing melody, ambiguous functions and source-access limits are disclosed.",
+      "sourceIds": [
+        "OMT-CS",
+        "BERKLEE-CROOK",
+        "LEVINE-BOOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H16",
+      "policy": "Chord-tone/arpeggio foundation and useful subsets are allowed; omission alone does not invalidate a melodic subset.",
+      "sourceIds": [
+        "BERKLEE-CROOK",
+        "AEB-HANDBOOK",
+        "BAKER-BOOK"
+      ],
+      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+    },
+    {
+      "id": "H17",
+      "policy": "Recognize contiguous played ii–V–I, turnarounds, subV/backdoor and incomplete ii–V by roots AND chord families. Show phrase strategies with guide-tone paths and a shared tonal map only when written defining tones fit; otherwise disclose local changes. The additional shared-key lens groups contiguous compatible events using the declared or supported local center, with all written chord tones and slash bass checked, without replacing chord-specific modes.",
+      "sourceIds": [
+        "OMT-CAD",
+        "OMT-SUB",
+        "OMT-CS",
+        "BERKLEE-CROOK"
+      ],
+      "implementation": "Original deterministic grouping and UI policy; sources support musical principles, not the exact detection algorithm. Repeated/held events remain members; N.C. and unknown events are barriers. Occurrences are analyzed before written spans are grouped."
+    },
+    {
+      "id": "H18",
+      "policy": "Unaltered dominants resolving in major start with Mixolydian; written b9 into major prioritizes compatible half–whole material rather than implying minor. Target harmonic-minor parent maps are not automatically assigned to secondary dominants in a declared major key. Genuine minor resolutions and explicit altered tones remain respected. The beginner reading lens may name an exact harmonic-minor equivalent when the validated dominant collection resolves to its actual minor target; it does not assert a whole-song key change or carry the raised seventh over a minor-seventh arrival.",
+      "sourceIds": [
+        "AEB-HANDBOOK",
+        "OMT-CS",
+        "BERKLEE-BURTON"
+      ],
+      "implementation": "Contextual recommendation and presentation policy authored by Jazzbook. Sources support dominant vocabulary and contextual choice, not a universal ranking."
+    },
+    {
+      "id": "H19",
+      "policy": "Simple uses the declared major or natural minor as a reference. Mark written chord tones outside it, respect suspended and altered chords, and show nearby resolutions. A brief applied dominant is insufficient evidence of modulation.",
+      "sourceIds": [
+        "OMT-TON",
+        "BERKLEE-BURTON"
+      ],
+      "implementation": "The display, note substitutions and cadence thresholds are Jazzbook teaching heuristics. The reference scale alone does not describe every chord."
+    }
+  ],
+  "recommendationReview": "2026-12-10",
+  "materialCitations": {
+    "mixolydian": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.16, dominant choice 1 (PDF p.17)",
+        "summary": "Mixolydian is the basic dominant sound; treat its fourth carefully.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=17"
+      }
+    ],
+    "phrygianDominant": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.16, dominant choice 7 (PDF p.17)",
+        "summary": "This b9/b13 dominant collection is associated particularly with minor.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=17"
+      }
+    ],
+    "halfWhole": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.16, dominant choice 5 (PDF p.17)",
+        "summary": "Dominant diminished includes altered ninths, natural fifth and thirteenth.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=17"
+      },
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Symmetrical Diminished Scale, including the note after its example",
+        "summary": "Dominants use half–whole ordering; diminished chords use whole–half ordering."
+      }
+    ],
+    "altered": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Altered Scale",
+        "summary": "Altered vocabulary adds changed ninths and fifth-region tensions to dominant guide tones."
+      }
+    ],
+    "wholeHalf": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Symmetrical Diminished Scale, including the note after its example",
+        "summary": "Dominants use half–whole ordering; diminished chords use whole–half ordering."
+      }
+    ],
+    "wholeTone": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.16, dominant choice 4 (PDF p.17)",
+        "summary": "Whole tone supplies raised fourth and fifth dominant colors.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=17"
+      }
+    ],
+    "lydianDominant": [
+      {
+        "sourceId": "BERKLEE-BOOK",
+        "locator": "Authorized sample, printed p.66",
+        "summary": "The sample connects substitute dominants and Lydian-dominant/altered relationships.",
+        "url": "https://s3.amazonaws.com/halleonard-closerlook/00113755/00113755_Page-4z.jpg"
+      },
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Lydian ♭7",
+        "summary": "Lydian dominant combines a raised fourth with a lowered seventh."
+      }
+    ],
+    "ionian": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "Apply What You’ve Learned, major-chord example and its two checks",
+        "summary": "Major colors differ at the fourth; melody and preceding harmony guide the choice."
+      }
+    ],
+    "lydian": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "Apply What You’ve Learned, major-chord example and its two checks",
+        "summary": "Major colors differ at the fourth; melody and preceding harmony guide the choice."
+      }
+    ],
+    "dorian": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Seven Modes Derived from the Diatonic Scale",
+        "summary": "The modes reuse major-scale pitches with different starting tones and tonal focus."
+      }
+    ],
+    "aeolian": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Seven Modes Derived from the Diatonic Scale",
+        "summary": "The modes reuse major-scale pitches with different starting tones and tonal focus."
+      }
+    ],
+    "phrygian": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Seven Modes Derived from the Diatonic Scale",
+        "summary": "The modes reuse major-scale pitches with different starting tones and tonal focus."
+      }
+    ],
+    "locrian": [
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "The Seven Modes Derived from the Diatonic Scale",
+        "summary": "The modes reuse major-scale pitches with different starting tones and tonal focus."
+      }
+    ],
+    "melodicMinor": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed pp.14–15, Scale Syllabus and Nomenclature (PDF pp.15–16)",
+        "summary": "The syllabus distinguishes minor collections and their chord qualities.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=15"
+      }
+    ],
+    "harmonicMinor": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed pp.14–15, Scale Syllabus and Nomenclature (PDF pp.15–16)",
+        "summary": "The syllabus distinguishes minor collections and their chord qualities.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=15"
+      }
+    ],
+    "locrian2": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed pp.14–15, Scale Syllabus and Nomenclature (PDF pp.15–16)",
+        "summary": "The syllabus distinguishes minor collections and their chord qualities.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=15"
+      }
+    ],
+    "majorPentatonic": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.14, Scale Syllabus: major/minor scale choices (PDF p.15)",
+        "summary": "Pentatonic material is listed alongside fuller chord-scale vocabulary.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=15"
+      }
+    ],
+    "minorPentatonic": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.14, Scale Syllabus: major/minor scale choices (PDF p.15)",
+        "summary": "Pentatonic material is listed alongside fuller chord-scale vocabulary.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=15"
+      }
+    ],
+    "susPentatonic": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.14, dominant-seventh suspended-fourth section (PDF p.15)",
+        "summary": "Suspended sounds preserve the fourth rather than silently substituting a third.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=15"
+      }
+    ],
+    "blues": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.14, Scale Syllabus: blues choices (PDF p.15)",
+        "summary": "Blues vocabulary adds expressive colors beyond literal chord-tone agreement.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=15"
+      }
+    ],
+    "arpeggio": [
+      {
+        "sourceId": "BERKLEE-CROOK",
+        "locator": "Opening comparison of chord-tone and chord-scale approaches",
+        "summary": "Chord tones outline harmony; scales add passing tones and tensions. The specific ranking is Jazzbook’s."
+      }
+    ],
+    "connected-arpeggios": [
+      {
+        "sourceId": "BERKLEE-CROOK",
+        "locator": "Opening comparison of chord-tone and chord-scale approaches",
+        "summary": "Chord tones outline harmony; scales add passing tones and tensions. The specific ranking is Jazzbook’s."
+      }
+    ],
+    "Chromatic enclosure": [
+      {
+        "sourceId": "OMT-CS",
+        "locator": "Basic Chord-Scale Relationships; chord tones and passing tones",
+        "summary": "Chord-tone emphasis and connecting tones underpin the phrase. The enclosure here is Jazzbook’s constructed exercise."
+      }
+    ],
+    "Semitone side-slip": [
+      {
+        "sourceId": "LEVINE-BOOK",
+        "locator": "Authorized Chapter Eight sample, printed pp.183–192",
+        "summary": "The reviewed outside-playing excerpt discusses half-step displacement; the target and return here are Jazzbook’s.",
+        "url": "https://cdn.shopify.com/s/files/1/0684/9524/5503/files/The_Jazz_Theory_Book_-_Sample_Pages_2.pdf?v=1781906598"
+      }
+    ],
+    "shared-tonality": [
+      {
+        "sourceId": "OMT-CS",
+        "locator": "Basic Chord-Scale Relationships; Chord Quality vs. Chord Function",
+        "summary": "Related modes can share pitches; harmonic context still matters. Jazzbook computes the actual grouping."
+      }
+    ],
+    "tonal-map": [
+      {
+        "sourceId": "OMT-CS",
+        "locator": "Basic Chord-Scale Relationships; Chord Quality vs. Chord Function",
+        "summary": "Related modes can share pitches; harmonic context still matters. Jazzbook computes the actual grouping."
+      }
+    ],
+    "guide-lines": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.16, opening explanation before the scale choices (PDF p.17)",
+        "summary": "Thirds and sevenths define quality and help direct dominant resolution.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=17"
+      }
+    ],
+    "dominant-release": [
+      {
+        "sourceId": "AEB-HANDBOOK",
+        "locator": "Printed p.16, opening explanation before the scale choices (PDF p.17)",
+        "summary": "Thirds and sevenths define quality and help direct dominant resolution.",
+        "url": "https://www.jazzbooks.com/mm5/download/FQBK-handbook.pdf#page=17"
+      }
+    ],
+    "simple": [
+      {
+        "sourceId": "OMT-TON",
+        "locator": "Key Takeaways · Example 6",
+        "summary": "An applied dominant can point to a temporary tonic without changing the home key."
+      },
+      {
+        "sourceId": "BERKLEE-BURTON",
+        "locator": "Altered scale · dominant chord tones",
+        "summary": "The root, third and flat seventh outline a dominant. Written alterations add color."
+      }
+    ]
+  }
+}

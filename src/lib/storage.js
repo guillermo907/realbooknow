@@ -14,7 +14,11 @@ export async function loadGlobalCatalog(fallback){
  const db=await openDB();
  const cached=await new Promise((resolve,reject)=>{const r=db.transaction('state').objectStore('state').get('global-catalog');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
  let catalog;
- try{let value;for(const url of [(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/api/index.php?action=catalog','data/global-songs.json']){try{const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(10000)});if(response.ok){value=await response.json();if(['jazzbook-global-catalog','vesper-global-catalog'].includes(value.format))break;}}catch{}}if(!value)throw Error('Catalog unavailable');if(!['jazzbook-global-catalog','vesper-global-catalog'].includes(value.format)||value.version!==1||!Array.isArray(value.songs)||value.songs.length>20000)throw Error('Invalid global catalog');const ids=new Set();for(const song of value.songs){validateSong(song);if(typeof song.id!=='string'||!song.id||ids.has(song.id))throw Error('Duplicate catalog ID');ids.add(song.id);}catalog=value.songs;}catch{return cached||fallback;}
+ try{let value;for(const url of [(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/api/index.php?action=catalog',(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/data/global-songs.json']){try{const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(10000)});if(response.ok){value=await response.json();if(['jazzbook-global-catalog','vesper-global-catalog'].includes(value.format))break;}}catch{}}if(!value)throw Error('Catalog unavailable');if(!['jazzbook-global-catalog','vesper-global-catalog'].includes(value.format)||value.version!==1||!Array.isArray(value.songs)||value.songs.length>20000)throw Error('Invalid global catalog');const ids=new Set();for(const song of value.songs){validateSong(song);if(typeof song.id!=='string'||!song.id||ids.has(song.id))throw Error('Duplicate catalog ID');ids.add(song.id);}catalog=value.songs;
+ if(!catalog[0]?.slug&&catalog.length){
+  const response=await fetch((process.env.NEXT_PUBLIC_BASE_PATH||'')+'/data/song-slugs.json');
+  if(response.ok){const slugs=await response.json();for(const s of catalog)if(slugs[s.id])s.slug=slugs[s.id];}
+ }}catch{return cached||fallback;}
  await new Promise((resolve,reject)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(catalog,'global-catalog');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});return catalog;
 }
 

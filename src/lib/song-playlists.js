@@ -10,3 +10,16 @@ export function songPlaylists(song,personal=[],publicLists=[],activeId=''){
  }
  return result.sort((a,b)=>Number(b.id===activeId)-Number(a.id===activeId));
 }
+
+// Keep the first occurrence, matching indexOf even for imported sets with repeats.
+export function playlistOrder(songIds){
+ const order=new Map();
+ for(const id of songIds)if(!order.has(id))order.set(id,order.size);
+ return order;
+}
+
+export function playlistQueue(songs,songIds){
+ const byId=new Map();
+ for(const song of songs)if(!byId.has(song.id))byId.set(song.id,song);
+ return songIds.map(id=>byId.get(id)).filter(song=>song&&!song.trashed);
+}

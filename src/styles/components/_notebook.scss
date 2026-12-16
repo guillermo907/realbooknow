@@ -1,0 +1,67 @@
+// The transparent gutter exposes wire around the actual paper edge.
+// Paper, holes, rear wire, and front wire have separate depth and occlusion.
+@mixin notebook-cover {
+ --notebook-paper-edge:18px;
+ --notebook-page-step:5px;
+ --notebook-stack-depth:calc(var(--notebook-page-step) * 4);
+ --notebook-page-one:var(--search-band-one,var(--mixer-drums,var(--accent)));
+ --notebook-page-two:var(--search-band-two,var(--mixer-bass,var(--section)));
+ --notebook-page-three:var(--search-band-three,var(--mixer-piano,color-mix(in srgb,var(--section) 60%,#ee6aa7)));
+ --notebook-page-four:var(--search-band-four,var(--mixer-record,color-mix(in srgb,var(--highlight) 55%,#f38b55)));
+ --notebook-hole-rim:color-mix(in srgb,var(--text) 28%,var(--surface));
+ position:relative;
+ isolation:isolate;
+ border:0;
+ border-radius:20px;
+ background:transparent;
+ box-shadow:none;
+ &::before {
+  content:'';position:absolute;inset:1px calc(7px + var(--notebook-stack-depth)) calc(7px + var(--notebook-stack-depth)) var(--notebook-paper-edge);z-index:-1;
+  border:1px solid color-mix(in srgb,var(--text) 17%,var(--surface));border-radius:18px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 28%,var(--surface)),var(--surface) 26px);
+  box-shadow:inset 1px 0 0 #ffffff0c,0 2px 3px #0003,0 16px 42px #0005;
+  pointer-events:none;
+ }
+}
+.notebook-pages { position:absolute;inset:0;margin:0;pointer-events:none;z-index:-2; }
+.notebook-pages > i {
+ --page-offset:calc(var(--notebook-page-step) * var(--notebook-page));
+ position:absolute;display:block;
+ top:calc(1px + var(--page-offset));left:calc(var(--notebook-paper-edge) + var(--page-offset));
+ right:calc(7px + var(--notebook-stack-depth) - var(--page-offset));bottom:calc(7px + var(--notebook-stack-depth) - var(--page-offset));
+ z-index:calc(5 - var(--notebook-page));border:1px solid #0003;border-radius:18px;
+ box-shadow:inset 0 1px 0 #ffffff38,inset -1px -1px 1px #0003,0 1px 3px #0004;
+}
+.notebook-pages > i:nth-child(1) { background:var(--notebook-page-one); }
+.notebook-pages > i:nth-child(2) { background:var(--notebook-page-two); }
+.notebook-pages > i:nth-child(3) { background:var(--notebook-page-three); }
+.notebook-pages > i:nth-child(4) { background:var(--notebook-page-four); }
+.notebook-binding { --binding-scale:1;position:absolute;left:0;top:18px;bottom:calc(18px + var(--notebook-stack-depth,0px));width:44px;pointer-events:none;z-index:3; }
+.notebook-binding > svg { display:block;width:44px;height:100%;overflow:hidden;transform:scaleX(var(--binding-scale));transform-origin:left center; }
+.notebook-menu-choices { display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 14px;margin:16px 0;border:1px solid var(--border);padding:12px;border-radius:12px; }
+.notebook-menu-choices .check-row { min-height:44px; }
+.notebook-preview { position:relative;max-width:360px;min-height:180px;padding:30px 22px 30px 56px;margin:22px 12px 20px 0;border:1px solid var(--border); }
+.notebook-preview > strong,.notebook-preview > span:not(.notebook-binding):not(.notebook-pages) { display:block;margin:12px 0; }
+.notebook-preview > strong { font:400 24px/1.2 Georgia,serif; }
+.notebook-preview > span:not(.notebook-binding):not(.notebook-pages) { font-size:12px;color:var(--muted); }
+.notebook-preview.notebook-styled { @include notebook-cover;padding-right:calc(22px + var(--notebook-stack-depth));padding-bottom:calc(30px + var(--notebook-stack-depth)); }
+@media screen {
+ .dialog.notebook-styled { @include notebook-cover;position:fixed;padding-left:56px;padding-right:calc(30px + var(--notebook-stack-depth));padding-bottom:calc(27px + var(--notebook-stack-depth)); }
+ .dialog.notebook-styled .search-scope-band { display:none; }
+ .dialog.notebook-styled .notebook-binding { max-height:calc(90dvh - 36px - var(--notebook-stack-depth)); }
+ .dialog.notebook-styled .dialog-header > .icon-button { position:relative;z-index:4; }
+ @media(max-width:480px) {
+  .dialog.notebook-styled { --notebook-paper-edge:15px;--notebook-page-step:3px;padding-left:43px;padding-right:calc(15px + var(--notebook-stack-depth));padding-bottom:calc(20px + var(--notebook-stack-depth)); }
+  .dialog.notebook-styled .notebook-binding { --binding-scale:.82;width:36px; }
+  .dialog.notebook-styled .search-scope-all { padding:12px 9px;gap:8px; }
+  .dialog.notebook-styled .search-scope-lists { padding-inline:0; }
+ }
+ @media(max-height:540px) {
+  .dialog.notebook-styled .notebook-binding { top:12px;bottom:calc(12px + var(--notebook-stack-depth));max-height:calc(90dvh - 24px - var(--notebook-stack-depth)); }
+ }
+}
+@media(forced-colors:active) {
+ .notebook-styled::before,.notebook-pages > i { background:Canvas;border-color:CanvasText; }
+ .notebook-binding { forced-color-adjust:none; }
+}
+@media print { .notebook-binding,.notebook-pages { display:none; } }

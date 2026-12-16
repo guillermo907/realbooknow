@@ -4,6 +4,12 @@ node_modules/
 out/
 release/
 
+# Rebuilt from the tracked recordings by scripts/build-audio-packs.py
+/public/audio/*/packs/
+
+# Original artwork exports (keep optimized assets under public/)
+/generated_images/
+
 # Original recording downloads and temporary audio preparation
 /recording-source-cache/
 /.recording-source-cache/
@@ -14,10 +20,20 @@ release/
 /backups/
 /archives/
 /*-backup-*/
-/*.zip
-/*.tar
-/*.tar.gz
-/*.tgz
+
+# Downloaded archives and sample libraries, including nested folders
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.xz
+*.tar.bz2
+*.7z
+*.rar
+*.sf2
+*.sf3
+*.sfArk
+*.dmg
 
 # Python-generated cache files
 __pycache__/

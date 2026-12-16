@@ -1,3 +1,4 @@
+@use '../abstracts/mixins' as m;
  .score-tools-row { display:contents; }
 // Mobile: search above the paper; compact controls follow the score.
 .mobile-navigation-toggle { display: none; }
@@ -78,11 +79,7 @@
   .mobile-menu-dialog .mobile-browse-songs { width: 100%; min-height: 44px; }
   .app .mobile-menu-dialog .sidebar:not([hidden]) { display: flex; width: 100%; padding: 16px 0 0; border: 0; max-height: none; overflow: visible; }
   .app .mobile-menu-dialog .sidebar .brand { display: none; }
-  .app .mobile-menu-dialog .sidebar .nav-item { justify-content: flex-start; padding-inline: 12px; }
-  .app .mobile-menu-dialog .sidebar .nav-item span, .app .mobile-menu-dialog .sidebar .nav-item small, .app .mobile-menu-dialog .sidebar .nav-item kbd { display: inline; }
-  .app .mobile-menu-dialog .sidebar .sidebar-section, .app .mobile-menu-dialog .sidebar .new-set { display: flex; }
   .app .mobile-menu-dialog .sidebar .sidebar-bottom { margin-top: 0; }
-  .app .mobile-menu-dialog .sidebar .playlists { min-height: 0; }
   .app .mobile-menu-dialog .library:not([hidden]) { display: flex; width: 100%; flex: none; height: min(65dvh, 650px); min-height: 250px; border: 0; }
   .mobile-menu-dialog .library-heading { padding: 12px 8px; }
   .mobile-menu-dialog .library-heading h2 { font-size: 23px; }
@@ -96,7 +93,7 @@
  .app .score-tools-row .score-side { grid-area:auto; margin:0; padding:0; min-width:0; max-height:none; width:100%; }
  .app .score-tools-row .score-side-left { display:flex; }
  .app .score-tools-row .key-card,
- .app .score-tools-row .score-side-right {
+ .app .score-tools-row .song-tools-card {
    width:100%; border:1px solid var(--border-strong); border-radius:16px;
    background:var(--surface); box-shadow:0 3px 12px color-mix(in srgb,var(--surface) 16%,transparent);
    padding:10px 8px; gap:6px;
@@ -110,28 +107,28 @@
  .app .score-tools-row .key-mode { font-size:10px; }
  .app .score-tools-row .key-step { grid-row:auto; width:32px; height:44px; font-size:24px; border-radius:12px; background:color-mix(in srgb,var(--accent) 10%,var(--surface)); }
  .app .score-tools-row .key-original { grid-area:auto; text-align:center; width:100%; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:10px; line-height:16px; }
- .app .score-tools-row .score-side-right { display:grid; grid-template-rows:auto 1fr; background:var(--surface); position:relative; isolation:isolate; overflow:hidden;
+ .app .score-tools-row .song-tools-card { display:grid; grid-template-rows:auto 1fr; background:var(--surface); position:relative; isolation:isolate; overflow:hidden;
    border-color:color-mix(in srgb,var(--accent) 38%,var(--border-strong));
    align-items:stretch; }
- .app .score-tools-row .score-side-right::before { content:'Song tools'; justify-self:center; padding:2px 9px; border-radius:20px; background:var(--surface); text-align:center; font-size:11px; line-height:16px; font-weight:600; color:var(--text); text-shadow:0 1px 2px color-mix(in srgb,var(--surface) 25%,transparent); }
- .app .score-tools-row .score-side-right .song-actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; gap:5px; width:100%; }
- .app .score-tools-row .score-side-right .song-actions > button {
+ .app .score-tools-row .song-tools-card::before { content:attr(data-heading); justify-self:center; padding:2px 9px; border-radius:20px; background:var(--surface); text-align:center; font-size:11px; line-height:16px; font-weight:600; color:var(--text); text-shadow:0 1px 2px color-mix(in srgb,var(--surface) 25%,transparent); }
+ .app .score-tools-row .song-tools-card .song-actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; gap:5px; width:100%; }
+ .app .score-tools-row .song-tools-card .song-actions > button {
    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
    width:100%; min-width:0; min-height:52px; height:auto; padding:7px 2px;
    border:1px solid var(--border-strong); border-radius:12px;
    background:color-mix(in srgb,var(--accent) 7%,var(--surface)); color:var(--text);
  }
- .app .score-tools-row .score-side-right .song-actions > button::after { content:attr(data-action-label); font-family:inherit; font-weight:500; font-size:10px; line-height:1.2; }
- .app .score-tools-row .score-side-right .song-actions > button svg { width:18px; height:18px; flex:none; }
- .app .score-tools-row .score-side-right .song-actions > button:hover { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 16%,var(--surface)); }
- .app .score-tools-row .score-side-right .song-actions > button:focus-visible,
+ .app .score-tools-row .song-tools-card .song-actions > button::after { content:attr(data-action-label); font-family:inherit; font-weight:500; font-size:10px; line-height:1.2; }
+ .app .score-tools-row .song-tools-card .song-actions > button svg { width:18px; height:18px; flex:none; }
+ .app .score-tools-row .song-tools-card .song-actions > button:hover { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 16%,var(--surface)); }
+ .app .score-tools-row .song-tools-card .song-actions > button:focus-visible,
  .app .score-tools-row .key-step:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
- .app .score-tools-row .score-side-right .song-actions > button.is-favorite { color:var(--accent); border-color:var(--accent); background:color-mix(in srgb,var(--accent) 18%,var(--surface)); }
- .app .score-tools-row .score-side-right .song-actions > button span { display:none; }
+ .app .score-tools-row .song-tools-card .song-actions > button.is-favorite { color:var(--accent); border-color:var(--accent); background:color-mix(in srgb,var(--accent) 18%,var(--surface)); }
+ .app .score-tools-row .song-tools-card .song-actions > button span { display:none; }
  .app .score-tools-row .chart-controls-right { display:none; }
  @media (max-width:420px) {
-   .app .score-tools-row .score-side-right .song-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
-   .app .score-tools-row .score-side-right .song-actions > button { min-height:44px; flex-direction:row; gap:4px; }
+   .app .score-tools-row .song-tools-card .song-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+   .app .score-tools-row .song-tools-card .song-actions > button { min-height:44px; flex-direction:row; gap:4px; }
    .app .score-tools-row .key-stepper { grid-template-columns:28px minmax(0,1fr) 28px; gap:2px; }
    .app .score-tools-row .key-step { width:28px; }
    .app .score-tools-row .key-current { flex-direction:column; align-items:center; }
@@ -149,7 +146,7 @@
 @media screen and (max-width:760px), screen and (max-height:500px) and (pointer:coarse) { .app.mobile-tools-hidden .score-tools-row { display:none; } }
 
 // Theme-colored wave texture: contrasting ink at low opacity on both light/dark surfaces.
-.app .score-tools-row .score-side-right::after {
+.app .score-tools-row .song-tools-card::after {
  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
  background:var(--text); opacity:.06;
  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12C20 0 40 0 60 12S100 24 120 12' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
@@ -158,13 +155,13 @@
 
 // The desktop song tools use the same framed surface and adaptive wave ink.
 @media screen and (min-width:761px) and (min-height:501px) {
- .app .score-tools-row .score-side-right {
+ .app .score-tools-row .song-tools-card {
   align-self:start; height:fit-content; min-height:0;
   position:relative; isolation:isolate; border:1px solid var(--border-strong);
   border-radius:16px; background:var(--surface); padding:12px 8px;
   box-shadow:0 3px 12px color-mix(in srgb,var(--surface) 16%,transparent);
  }
- .app .score-tools-row .score-side-right::after { border-radius:inherit; }
+ .app .score-tools-row .song-tools-card::after { border-radius:inherit; }
 }
 
 // Mobile navigation shows current visibility/selection, not just hover states.
@@ -211,7 +208,7 @@
  box-shadow:0 3px 10px #0001;
 }
 .mobile-display-options .general-settings-trigger > .mobile-settings-icon {
- width:36px;height:36px;padding:8px;border-radius:10px;
+ width:40px;height:40px;padding:2px;border-radius:10px;
  background:var(--search-band-four,var(--section));color:var(--search-lens-ink,var(--surface));
 }
 .mobile-display-options .general-settings-trigger > svg:last-child { color:var(--text);opacity:.8; }
@@ -219,3 +216,95 @@
  background:color-mix(in srgb,var(--search-band-four,var(--section)) 18%,var(--surface));
  border-color:var(--search-band-four,var(--section));
 }
+
+
+// Account access and the same language dropdown lead both mobile menu views.
+.mobile-menu-top { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--border); }
+.mobile-menu-top .mobile-menu-account { flex:1 1 144px;min-width:0;max-width:240px; }
+.mobile-menu-top .navigation-account { margin:0; }
+.mobile-menu-top .language-picker { position:relative;min-height:44px;flex:none; }
+.mobile-menu-top .language-picker-trigger { min-height:44px;padding:8px 10px; }
+.mobile-menu-top .language-picker-menu { right:0;max-width:calc(100vw - 48px); }
+.mobile-menu-top .language-picker-menu button { min-height:44px; }
+
+
+// Live theme accents distinguish the controls without coloring their labels.
+.mobile-menu-dialog {
+ --mobile-song:var(--search-band-two,var(--accent));
+ --mobile-visibility:var(--search-band-four,var(--section));
+ --mobile-player:var(--search-band-one,var(--accent));
+}
+.mobile-menu-dialog [data-mobile-tone='song'] { --mobile-control-color:var(--mobile-song);--mobile-ink:var(--band-ink-two); }
+.mobile-menu-dialog [data-mobile-tone='visibility'] { --mobile-control-color:var(--mobile-visibility);--mobile-ink:var(--band-ink-four); }
+.mobile-menu-dialog [data-mobile-tone='player'] { --mobile-control-color:var(--mobile-player);--mobile-ink:var(--band-ink-one); }
+.mobile-menu-dialog .mobile-quick-tools .button:is([data-mobile-tone='player'],[data-mobile-tone='song'])[aria-pressed='true']::before { background:var(--mobile-ink,var(--surface)); }
+ // Inactive cards reserve color for their icons; active cards carry the fill.
+.mobile-menu-dialog .mobile-quick-tools .button {
+ position:relative;flex-direction:column;gap:9px;min-height:82px;padding:16px 10px 12px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35;color:var(--text);
+ border:1px solid var(--border-strong);border-top:3px solid var(--border-strong);
+ background:var(--surface);box-shadow:none;
+}
+.mobile-menu-dialog .mobile-quick-tools .button svg { color:var(--mobile-ink,var(--mobile-control-color));flex:none; }
+// A visible switch adds a shape/position cue as well as a color change.
+.mobile-menu-dialog .mobile-quick-tools .button[aria-pressed]::after {
+ content:'';position:absolute;top:7px;right:8px;width:26px;height:14px;border-radius:10px;
+ border:1px solid var(--border-strong);background:color-mix(in srgb,var(--text) 9%,var(--surface));
+}
+.mobile-menu-dialog .mobile-quick-tools .button[aria-pressed]::before {
+ content:'';position:absolute;z-index:1;top:10px;right:23px;width:8px;height:8px;border-radius:50%;background:var(--muted);
+}
+.mobile-menu-dialog .mobile-quick-tools .button[aria-pressed='true'] {
+ background:color-mix(in srgb,var(--mobile-control-color) 28%,var(--surface));
+ border-color:var(--mobile-control-color);box-shadow:inset 0 -3px 0 var(--mobile-control-color),0 3px 9px #0002;
+}
+.mobile-menu-dialog .mobile-quick-tools .button[aria-pressed='true'] svg { color:var(--mobile-ink,var(--mobile-control-color)); }
+.mobile-menu-dialog .mobile-quick-tools .button[aria-pressed='true']::after { background:var(--mobile-control-color);border-color:var(--mobile-control-color); }
+.mobile-menu-dialog .mobile-quick-tools .button[aria-pressed='true']::before { right:11px;background:var(--surface); }
+@media(hover:hover) { .mobile-menu-dialog .mobile-quick-tools .button[aria-pressed='false']:hover { background:var(--hover); } }
+.mobile-menu-dialog .mobile-quick-tools .button:focus-visible { outline:2px solid var(--mobile-ink,var(--mobile-control-color));outline-offset:3px; }
+@media(forced-colors:active) { .mobile-menu-dialog .mobile-quick-tools .button { border-color:ButtonText;background:Canvas;box-shadow:none; } }
+
+.mobile-menu-dialog [data-mobile-tone='insights'] { --mobile-control-color:var(--highlight); }
+
+// Use a softer tint when Insights is off.
+.mobile-menu-dialog .mobile-quick-tools .button[data-mobile-tone='insights'] {
+ @include m.insights-gradient(34%,12%);
+ color:var(--insights-ink);
+ &:hover {background:var(--insights-gradient);}
+ :root[data-room-tone=light] & {
+  border-color:#10141f35;
+  &::after {background:#10141f12;border-color:#10141f70;}
+  &::before {background:#10141f;}
+  &[aria-pressed='true'] {
+   --insights-strength:21%;border-color:#10141f70;box-shadow:inset 0 -3px #10141f70;
+   &::after {background:#10141f;border-color:#10141f;}
+   &::before {background:white;}
+  }
+ }
+ border-color:#ffffff30;
+ svg {color:var(--insights-ink);opacity:.8;}
+ &[aria-pressed='true'] {
+  --insights-strength:42%;border-color:#ffffff90;
+  box-shadow:inset 0 -3px #ffffff80,0 4px 14px #0003;
+  svg {color:var(--insights-ink);opacity:1;}
+ }
+ &::after {background:#ffffff20;border-color:#ffffff90;}
+ &::before {background:#fff;}
+ &[aria-pressed='true']::after {background:#fff;border-color:var(--insights-ink);}
+ &[aria-pressed='true']::before {background:#17202b;}
+ &:focus-visible {outline-color:var(--insights-ink);}
+}
+@media(forced-colors:active) {
+ .mobile-menu-dialog .mobile-quick-tools .button[data-mobile-tone='insights'] {
+  color:ButtonText;background:Canvas;border-color:ButtonText;box-shadow:none;
+  &:hover {background:Canvas;}
+  svg {color:ButtonText;opacity:1;}
+  &::after {background:Canvas;border-color:ButtonText;}
+  &::before {background:ButtonText;}
+  &[aria-pressed='true']::after {background:Highlight;}
+  &[aria-pressed='true']::before {background:HighlightText;}
+  &:focus-visible {outline-color:Highlight;}
+ }
+}
+
+.mobile-menu-dialog .mobile-quick-tools > button:last-child:nth-child(odd) { grid-column: 1 / -1; }

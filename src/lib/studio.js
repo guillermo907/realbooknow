@@ -1,7 +1,9 @@
+import {studioBudget,warmRegions,retainInstruments} from './studio-resources.js';
 import {PianoEffects} from './piano-effects.js';
 import {uprightGhostBuffer} from './upright-ghost.js';
 import {instrumentTone} from './instrument-tone.js';
 import {loadSampleBuffer} from './sample-loading.js';
+import {createPackedSampleSource} from './audio-packs.js';
 import {RecordedTakeSelector} from './sample-selection.js';
 import {DRUM_EXTRAS} from './drum-articulations.js';
 import {drumSound} from './drum-sounds.js';
@@ -15,7 +17,7 @@ import calibration from './sample-calibration.json' with {type:'json'};
 // Recorded instruments, hosted with the app. See /audio/studio-v1/CREDITS.md.
 const BASE=(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/audio/studio-v1/';
 let bankPromise,extraManifestPromise;
-const extraLoads=new Map();
+const contextLoads=new WeakMap();
 const EXTRA_BASE=(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/audio/studio-v2/';
 async function responseFor(url,cache){
  // Refresh manifests so an installed recording upgrade is visible on reload.
@@ -31,18 +33,25 @@ async function readInstrumentManifest(url,cache){
  try{const manifest=await(await responseFor(url,cache)).json();if(!manifest?.instruments||typeof manifest.instruments!=='object')throw Error('Invalid instrument list');return manifest;}
  catch(error){throw Error('Instrument list failed: '+url+' — '+error.message);}
 }
-export async function loadStudio(context,onProgress,settings={}){
+export async function loadStudio(context,onProgress,settings={},options={}){
  if(!bankPromise)bankPromise=(async()=>{
   let cache;try{cache=await globalThis.caches?.open('jazzbook-studio-dynamics-20261125');}catch{}
   const manifest=await readInstrumentManifest(BASE+'manifest.json',cache);
   return {...manifest,buffers:new Map(),origins:Object.fromEntries(Object.keys(manifest.instruments).map(part=>[part,BASE]))};
  })().catch(error=>{bankPromise=undefined;throw error;});
- const bank=await bankPromise;
- await loadInstrumentParts(context,bank,settings,onProgress);return bank;
+ const shared=await bankPromise;
+ // An offline render must not lose its samples if the live player changes kits.
+ const bank=options.offline?{...shared,buffers:new Map(shared.buffers)}:shared;
+ if(options.offline)retainInstruments(bank,settings);
+ await loadInstrumentParts(context,bank,settings,onProgress,options);
+ return bank;
 }
 // Only the selected sounds are decoded. Kit switches preload before changing
 // at a bar boundary; recordings already ringing retain their buffers.
-export async function loadInstrumentParts(context,bank,settings,onProgress){
+export async function loadInstrumentParts(context,bank,settings,onProgress,options={}){
+ let extraLoads=contextLoads.get(context);
+ if(!extraLoads){extraLoads=new Map();contextLoads.set(context,extraLoads);}
+ const budget=studioBudget();
  const parts=requiredInstrumentParts(settings),optional=optionalInstrumentParts(settings);
  let cache;try{cache=await globalThis.caches?.open('jazzbook-palette-dynamics-20261125');}catch{}
  if(!extraManifestPromise)extraManifestPromise=readInstrumentManifest(EXTRA_BASE+'manifest.json',cache).catch(error=>{extraManifestPromise=undefined;throw error;});
@@ -52,15 +61,25 @@ export async function loadInstrumentParts(context,bank,settings,onProgress){
  for(const part of optional)if(bank.instruments[part]?.length)parts.push(part);
  for(const part of parts)if(!bank.instruments[part]?.length)throw Error('Missing recorded instrument '+part);
  const regions=[...new Map(parts.flatMap(part=>bank.instruments[part].map(region=>({region,base:bank.origins[part]}))).map(x=>[x.region.file,x])).values()];
- const missing=regions.filter(x=>!bank.buffers.has(x.region.file));let cursor=0,loaded=0;
- onProgress?.({loaded,total:missing.length});
- await Promise.all(Array.from({length:4},async()=>{
-  while(cursor<missing.length){
+ const needed=regions.filter(x=>!bank.buffers.has(x.region.file));
+ const missing=options.warm?warmRegions(needed,budget.warmBytes):needed;
+ let cursor=0,loaded=0,lastReport=performance.now(),failed=false;
+ const packed=createPackedSampleSource(missing);
+ if(missing.length)onProgress?.({loaded,total:missing.length});
+ try{await Promise.all(Array.from({length:Math.min(missing.length,budget.workers)},async()=>{
+  while(!failed&&cursor<missing.length&&!options.cancelled?.()){
    const {region,base}=missing[cursor++];let pending=extraLoads.get(base+region.file);
-   if(!pending){pending=loadSampleBuffer(context,base+region.file,region,cache).catch(error=>{extraLoads.delete(base+region.file);throw error;});extraLoads.set(base+region.file,pending);}
-   bank.buffers.set(region.file,await pending);onProgress?.({loaded:++loaded,total:missing.length});
+   if(!pending){pending=loadSampleBuffer(context,base+region.file,region,cache,()=>packed.response(base+region.file,region,base)).finally(()=>extraLoads.delete(base+region.file));extraLoads.set(base+region.file,pending);}
+   const buffer=await pending;
+   if(failed)return;
+   bank.buffers.set(region.file,buffer);
+   loaded++;
+   if(onProgress&&(loaded===missing.length||performance.now()-lastReport>=80)){
+    lastReport=performance.now();
+    onProgress({loaded,total:missing.length});
+   }
   }
- }));
+ }));}catch(error){failed=true;throw error;}finally{packed.dispose();}
  return bank;
 }
 export function chooseRegion(regions,midi,velocity,sequence=0,lastFile=null){
@@ -76,7 +95,7 @@ export class StudioTrio {
   this.verb=ctx.createConvolver();this.wet=ctx.createGain();this.parts.drums.connect(this.verb);this.pianoEffects=new PianoEffects(ctx,this.parts.chords,this.master);this.verb.connect(this.wet);this.wet.connect(this.master);this.update(settings);
  }
  setMatchGain(value,time=this.ctx.currentTime){this.matchGain.gain.setTargetAtTime(clamp(value,0,1),Math.max(time,this.ctx.currentTime),this.config.render.mixRampSeconds);}
- update(settings,time=this.ctx.currentTime){if(this.takeSelector&&this.takeSelector.seed!==(settings.takeSeed??1783))this.takeSelector=new RecordedTakeSelector(settings.takeSeed??1783);this.settings=settings;this.config=bandConfig(settings.bandTuning);const c=this.config.render,t=Math.max(time,this.ctx.currentTime);this.pianoEffects.update(settings,c,t);
+ update(settings,time=this.ctx.currentTime){if(this.takeSelector&&this.takeSelector.seed!==(settings.takeSeed??1783))this.takeSelector=new RecordedTakeSelector(settings.takeSeed??1783);if(!this.config||this.settings?.bandTuning!==settings.bandTuning)this.config=bandConfig(settings.bandTuning);this.settings=settings;const c=this.config.render,t=Math.max(time,this.ctx.currentTime);this.pianoEffects.update(settings,c,t);
   this.master.gain.setTargetAtTime((settings.master??.65)*c.masterHeadroom,t,c.mixRampSeconds);for(const part of Object.keys(this.parts))this.parts[part].gain.setTargetAtTime(mixerGain(part,settings),t,c.mixRampSeconds);
   this.compressor.threshold.value=c.compressorThreshold;this.compressor.knee.value=c.compressorKnee;this.compressor.ratio.value=c.compressorRatio;this.compressor.attack.value=c.compressorAttack;this.compressor.release.value=c.compressorRelease;
   this.limiter.threshold.value=c.ceilingThreshold;this.limiter.knee.value=0;this.limiter.ratio.value=20;this.limiter.attack.value=.001;this.limiter.release.value=.08;
@@ -89,7 +108,7 @@ export class StudioTrio {
   const start=Math.max(time,ctx.currentTime),natural=source.buffer.duration/source.playbackRate.value,extend=keys&&!region.naturalDecay&&duration>Math.min(natural,(c.sustainLoopStart+c.sustainLoopWindow)/source.playbackRate.value),hold=extend?duration:Math.min(duration,natural),end=Math.max(.008,extend?hold+release:Math.min(hold+release,natural));if(extend){const buffer=source.buffer;let tail=this.sustainTails.get(buffer);if(!tail){const begin=Math.min(buffer.duration*.5,c.sustainLoopStart),finish=Math.min(buffer.duration-.02,begin+c.sustainLoopWindow),fade=Math.min(c.sustainCrossfade,(finish-begin)/4),n=Math.floor(finish*buffer.sampleRate),size=Math.max(1,Math.floor(fade*buffer.sampleRate)),first=Math.floor(begin*buffer.sampleRate);if(n>first+size*2){const copy=ctx.createBuffer(buffer.numberOfChannels,n,buffer.sampleRate);for(let channel=0;channel<copy.numberOfChannels;channel++){const d=copy.getChannelData(channel),raw=buffer.getChannelData(channel);d.set(raw.subarray(0,n));for(let i=0;i<size;i++){const w=(i+1)/size;d[n-size+i]=raw[n-size+i]*(1-w)+raw[first+i]*w;}}tail={buffer:copy,start:(first+size)/buffer.sampleRate,end:n/buffer.sampleRate};this.sustainTails.set(buffer,tail);}}if(tail){source.buffer=tail.buffer;source.loop=true;source.loopStart=tail.start;source.loopEnd=tail.end;}}
   gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(level,start+.001);if(extend&&source.loop)gain.gain.exponentialRampToValueAtTime(Math.max(.00001,level*Math.exp(-c.sustainDecay*hold)),start+Math.max(.002,hold));else gain.gain.setValueAtTime(level,start+Math.max(.002,hold));gain.gain.linearRampToValueAtTime(0,start+end);
   const group=bass?'bass':keys?(output===this.filters.harmony?'harmony:':'piano:')+midi:map.choke; if(group){const previous=this.groups.get(group);if(previous){const fade=bass?Math.max(this.ctx.currentTime,start-c.bassRelease):start;previous.gain.gain.cancelScheduledValues(fade);previous.gain.gain.setTargetAtTime(0,fade,bass?c.bassRelease/3:keys?c.pianoRetriggerRelease:c.hatChokeSeconds);try{previous.source.stop(bass?start:start+(keys?c.pianoRetriggerRelease:c.hatChokeSeconds)*3);}catch{}}this.groups.set(group,{source,gain});}
-  source.connect(gain);gain.connect(output);this.voices.add(source);source.onended=()=>{this.voices.delete(source);source.disconnect();gain.disconnect();};source.start(start,(region.offsetFrames||0)/44100);source.stop(start+end+.01);
+  source.connect(gain);gain.connect(output);this.voices.add(source);source.onended=()=>{this.voices.delete(source);if(group&&this.groups.get(group)?.source===source)this.groups.delete(group);source.disconnect();gain.disconnect();};source.start(start,(region.offsetFrames||0)/44100);source.stop(start+end+.01);
  }
  tone(midi,time,duration,part='chords',level=1,velocity=70,release,articulation){
   if(this.settings.rhythmSectionOnly===true&&['chords','harmony'].includes(part))return;
