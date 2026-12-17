@@ -86,7 +86,10 @@ rejects(fn()=>save_subscription_policy($db,['revision'=>1,'freeDaily'=>-2,'proDa
 check(claim_insight_song($db,$person,$keyB)['allowed'],'Raised limit did not take effect');
 $policy=save_subscription_policy($db,['revision'=>1,'freeDaily'=>0,'proDaily'=>10],$actor);check(!claim_insight_song($db,$person,$keyA)['allowed'],'Disabled tier retained access');
 $policy=save_subscription_policy($db,['revision'=>2,'freeDaily'=>1,'proDaily'=>10],$actor);
-$db->exec("UPDATE jazzbook_insight_songs SET usage_day=date('now','-1 day')");check(claim_insight_song($db,$person,$keyB)['allowed'],'UTC day rollover did not reset quota');
+[$today,$weekStart,$reset,$period]=insight_window('free');
+check($grant['period']==='week'&&$grant['expiresAt']===$reset,'Free quota must reset at the UTC week boundary');
+$db->exec("UPDATE jazzbook_insight_songs SET usage_day=date('now','-7 days')");
+check(claim_insight_song($db,$person,$keyB)['allowed'],'UTC week rollover did not reset quota');
 $db->exec("UPDATE jazzbook_user_access SET plan='pro' WHERE user_id=".$member);
 for($i=0;$i<9;$i++)check(claim_insight_song($db,$person,['songKey'=>hash('sha256',(string)$i)])['allowed'],'Pro daily song missing');
 check(!claim_insight_song($db,$person,['songKey'=>hash('sha256','eleventh')])['allowed'],'Pro limit exceeded');

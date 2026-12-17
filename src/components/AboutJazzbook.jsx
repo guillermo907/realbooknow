@@ -4,6 +4,7 @@ import AboutTabs from './AboutTabs.jsx';
 import PublicTheme from './PublicTheme.jsx';
 import AboutBackLink from './AboutBackLink.jsx';
 import AutumnLeavesGuideLink from './AutumnLeavesGuideLink.jsx';
+import {chartImportCopy, chartImportPath} from '../lib/chart-import-guide.js';
 import ChartDirectoryLink from './ChartDirectoryLink.jsx';
 import Icon from './Icon.jsx';
 import {translate} from '../lib/i18n.js';
@@ -74,7 +75,7 @@ function Turntable(){
   <g stroke="var(--light, #fff1ce)" fill="none" opacity=".4">
    <circle r="220"/><circle r="211"/><circle r="203"/><circle r="182"/><circle r="177"/><circle r="172"/><circle r="154"/><circle r="146"/><circle r="138"/><circle r="130"/><circle r="110"/><circle r="105"/>
   </g>
-  <g className="about-record-label">
+  <g>
   <circle r="83" fill="var(--rose, #f64c2b)"/>
   <path d="M-78 28A83 83 0 0 0 78-28Z" fill="var(--gold, #ffbf58)"/>
   <circle r="11" fill="var(--cover, #101421)" stroke="var(--light, #fff1ce)" strokeWidth="5"/>
@@ -86,9 +87,32 @@ function Turntable(){
 </svg>;
 }
 
+// Select the print inks by channel differences in the original sRGB artwork.
+// The low-chroma photographic midtones pass through unchanged.
+function PosterInks(){
+ const inks=[
+  ['ground','-24 0 24 0 -.46','--cover'],
+  ['blue','-7 0 7 0 -.85','--wash'],
+  ['mint','-5 5 0 0 -.38','--teal'],
+  ['red','4 -4 0 0 -1','--vermillion'],
+  ['yellow','0 5 -5 0 -1.4','--gold'],
+ ];
+ return <svg aria-hidden="true" width="0" height="0" style={{position:'absolute'}}>
+  <defs><filter id="poster-inks" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+   {inks.map(([name,alpha,color])=>[
+
+    <feColorMatrix key={name+'Mask'} in="SourceGraphic" values={'0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  '+alpha} result={name+'Mask'}/>,
+    <feFlood key={name+'Fill'} style={{floodColor:'var('+color+')'}}/>,
+    <feComposite key={name} in2={name+'Mask'} operator="in" result={name}/>
+   ])}
+   <feMerge><feMergeNode in="SourceGraphic"/>{inks.map(([name])=><feMergeNode key={name} in={name}/>)}</feMerge>
+  </filter></defs>
+ </svg>;
+}
+
 function InstrumentDetail({instrument}){
  const src=basePath+'/about/'+instrument;
- return <img className="about-detail" alt="" width="1200" height="800" loading="lazy"
+ return <img className="about-detail" data-art={instrument} alt="" width="1200" height="800" loading="lazy"
   src={src+'-1200.webp'} srcSet={src+'-540.webp 540w, '+src+'-1200.webp 1200w'}
   sizes="(min-width: 1350px) 640px, (min-width: 760px) 46vw, 94vw"/>;
 }
@@ -106,6 +130,7 @@ export default function AboutJazzbook({locale='en'}){
   {id:'privacy',label:legal.privacy,icon:'shield'},
  ];
  return <div className="about-page"><PublicTheme/><main className="about-jazzbook" id="jazzbook-information">
+  <PosterInks/>
   <header className="about-cover">
    <div className="about-top">
     <AboutBackLink href={studio} label={tr('Back to JazzCoda')}/>
@@ -137,6 +162,10 @@ export default function AboutJazzbook({locale='en'}){
       <div><h2>{tabs[0].label}</h2><p>{c.intro}</p></div>
       <Turntable/>
      </div>
+     <section className="about-compat">
+      <h3><a href={chartImportPath(locale)}>{chartImportCopy[locale].link}</a></h3>
+      <p>{chartImportCopy[locale].summary}</p>
+     </section>
      <div className="about-session">
       <div className="about-features">{c.features.map(([title,description],i)=>
        <article key={title}>
@@ -186,7 +215,7 @@ export default function AboutJazzbook({locale='en'}){
     </div>
    </AboutTabs>
   </div>
-  <footer className="about-footer"><span>{c.contact}</span><ChartDirectoryLink locale={locale}/><a href={path}>{legal.title}</a></footer>
+  <footer className="about-footer"><span>{c.contact}</span><ChartDirectoryLink locale={locale}/><a href={chartImportPath(locale)}>{chartImportCopy[locale].link}</a><a href={path}>{legal.title}</a></footer>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(siteSchema(locale,true)).replace(/</g,'\\u003c')}}/>
  </main></div>;
 }

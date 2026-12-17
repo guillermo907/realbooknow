@@ -40,7 +40,9 @@ function render_chart_directory(array $songs,int $page,string $base,string $orig
  <main>
   <header>
    <a class="brand" href="<?= $escape($base.'/') ?>">JazzCoda</a>
-   <a href="<?= $escape($base.'/about/') ?>">About</a>
+   <a href="<?= $escape($base.'/about/') ?>">About JazzCoda</a>
+   <a href="<?= $escape($base.'/import-ireal-charts/') ?>">Import iReal Pro charts</a>
+   <a href="<?= $escape($base.'/plans/') ?>">Plans</a>
   </header>
   <h1>Jazz chord charts</h1>
   <p>Pick a tune to see the changes and practice with the band.</p>

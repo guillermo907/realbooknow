@@ -25,7 +25,7 @@ function plan_catalog(PDO $db): array {
 
     $legacy = subscription_policy($db);
     $freeDaily = $legacy['freeDaily']<0 ? 1 : $legacy['freeDaily'];
-    $proDaily = max($freeDaily,$legacy['proDaily']<0 ? 10 : $legacy['proDaily']);
+    $proDaily = max(intdiv($freeDaily+6,7),$legacy['proDaily']<0 ? 10 : $legacy['proDaily']);
     return ['ready'=>true,'revision'=>0,'plans'=>default_plan_catalog($freeDaily,$proDaily)];
 }
 
@@ -59,7 +59,7 @@ function validate_plan_catalog(mixed $plans): array {
             fail(422,'Invalid monthly price.');
         }
         $daily = $item['daily']??null;
-        if (!is_int($daily) || ($tier==='premium' ? $daily!==-1 : $daily<0||$daily>10000)) fail(422,'Invalid daily Insights limit.');
+        if (!is_int($daily) || ($tier==='premium' ? $daily!==-1 : $daily<0||$daily>10000)) fail(422,'Invalid Insights song limit.');
         $level = $item['level']??null;
         if (!in_array($level,$levels,true)) fail(422,'Invalid Insights level.');
         $follow = $item['follow']??true;
@@ -69,7 +69,8 @@ function validate_plan_catalog(mixed $plans): array {
         $features = array_map(fn($line)=>trim(bounded_string($line,240,'plan feature',true)),$features);
         $validated[$tier] = compact('name','price','annualPrice','mxnPrice','mxnAnnualPrice','currency','promotionCodes','daily','level','follow','features');
     }
-    if ($validated['pro']['daily'] < $validated['free']['daily']
+    // Compare the number of songs each tier can unlock over a full week.
+    if (7 * $validated['pro']['daily'] < $validated['free']['daily']
         || array_search($validated['pro']['level'],$levels) < array_search($validated['free']['level'],$levels)
         || ($validated['free']['follow'] && !$validated['pro']['follow'])
         || ($validated['pro']['follow'] && !$validated['premium']['follow'])

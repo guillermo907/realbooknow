@@ -1,3 +1,4 @@
+import * as importGuide from '../src/lib/chart-import-guide.js';
 import * as seo from '../src/lib/seo.js';
 import * as membership from '../src/lib/membership.js';
 import * as premium from '../src/lib/premium-access.js';
@@ -30,8 +31,8 @@ function setup(compact=false,foldLayout={mode:'off'}){
  const deps={
   react:runtime,'react-dom':{createPortal:x=>x},
   './components/LanguageSwitch.jsx':{__esModule:true,default:'./components/LanguageSwitch.jsx',NativeLanguageSwitch:'NativeLanguageSwitch'},
-  './store/LanguageProvider.jsx':{useI18n:()=>({tr:s=>s,content:(_key,fallback)=>fallback})},
-  './lib/membership.js':membership,'./lib/premium-access.js':premium,'./store/AccountProvider.jsx':{useAccount:()=>account},'./store/SiteProvider.jsx':{useSite:()=>({site})},
+  './store/LanguageProvider.jsx':{useI18n:()=>({tr:s=>s,locale:'en',content:(_key,fallback)=>fallback})},
+  './lib/chart-import-guide.js':importGuide,'./lib/membership.js':membership,'./lib/premium-access.js':premium,'./store/AccountProvider.jsx':{useAccount:()=>account},'./store/SiteProvider.jsx':{useSite:()=>({site})},
   './store/Store.jsx':{useData:()=>data,useActions:()=>({dispatch,uid:()=> 'new-list'}),useSettings:()=>({settings,patchSettings:patch=>Object.assign(settings,patch)})},
   './store/themes.js':themes,'./lib/chords.js':chords,'./lib/samples.js':samples,'./lib/parser.js':parser,'./lib/navbar-appearance.js':navbar,'./lib/search-scope.js':searchScope,'./lib/search-colors.js':searchColors,'./lib/background-styles.js':backgrounds,'./lib/song-playlists.js':songPlaylists,
   './hooks/useFoldableViewport.js':{useFoldableLayout:()=>({layout:foldLayout})},'./hooks/useControlTooltips.js':{useControlTooltips(){}},'./hooks/useAdaptiveNavbar.js':{useAdaptiveNavbar(){}},'./hooks/useIntentionalSnap.js':{useIntentionalSnap(){}},'./hooks/useSongURL.js':{useSongURL(...args){data.applyLink=args.at(-1);}},'./hooks/useUsageTelemetry.js':{useUsageTelemetry(){}},'./hooks/useInsightAccess.js':{useInsightAccess:()=>({grant:premium.canRequestInsights(account)&&account.user.plan==='pro'?{allowed:true,userId:account.user.id,expiresAt:Date.now()+100000,limit:-1}:null})}

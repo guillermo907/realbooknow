@@ -24,19 +24,29 @@ function insight_entitlement(PDO $db,array $policy,string $tier): array {
  return [$limit,null,null];
 }
 
+// Keep actual claim dates so weekly usage includes claims made earlier in the week.
+function insight_window(string $tier): array {
+ $today=new DateTimeImmutable('today',new DateTimeZone('UTC'));
+ $weekly=$tier==='free';
+ $start=$weekly?$today->modify('monday this week'):$today;
+ $end=$start->modify($weekly?'+7 days':'+1 day');
+ return [$today->format('Y-m-d'),$start->format('Y-m-d'),$end->getTimestamp()*1000,$weekly?'week':'day'];
+}
+
 function preview_insight_song(PDO $db,array $actor,string $songKey): array {
  $policy=subscription_policy($db);
  [$limit,$level,$follow]=insight_entitlement($db,$policy,$actor['plan']);
- $day=gmdate('Y-m-d');
- // Preview uses a per-tier session ledger so testing never changes actual usage.
- if(($_SESSION['preview_insights']['day']??null)!==$day)$_SESSION['preview_insights']=['day'=>$day];
- $keys=&$_SESSION['preview_insights'][$actor['plan']];
+ [$day,$start,$expiresAt,$period]=insight_window($actor['plan']);
+ // Preview keeps its own ledger for each tier and window.
+ $ledger=&$_SESSION['preview_insights'][$actor['plan']];
+ if(($ledger['start']??null)!==$start)$ledger=['start'=>$start,'keys'=>[]];
+ $keys=&$ledger['keys'];
  $keys??=[];
  $allowed=$limit!==0&&($limit===-1||isset($keys[$songKey])||count($keys)<$limit);
  if($allowed&&$limit!==-1)$keys[$songKey]=true;
  $used=count($keys);
  return ['allowed'=>$allowed,'songKey'=>$songKey,'day'=>$day,
-  'expiresAt'=>(strtotime($day.' UTC')+86400)*1000,'limit'=>$limit,'used'=>$used,
+  'expiresAt'=>$expiresAt,'period'=>$period,'limit'=>$limit,'used'=>$used,
   'remaining'=>$limit===-1?null:max(0,$limit-$used),'ready'=>$policy['ready'],'level'=>$level,'follow'=>$follow];
 }
 
@@ -53,15 +63,15 @@ function claim_insight_song(PDO $db,array $actor,array $input): array {
  if(billing_schema_ready($db))$tier=account_plan_for_billing($access,account_billing_record($db,$access+['id'=>(int)$actor['id']]));
  [$limit,$level,$follow]=insight_entitlement($db,$policy,$tier);
  // Before schema 4, existing Pro access remains available; Free fails closed.
- $clock=$db->query('SELECT UTC_DATE() usage_day,UNIX_TIMESTAMP(UTC_DATE()+INTERVAL 1 DAY) expires_at')->fetch(PDO::FETCH_ASSOC);$day=$clock['usage_day'];$used=0;$already=false;
+ [$day,$start,$expiresAt,$period]=insight_window($tier);$used=0;$already=false;
  if($policy['ready']){
- $q=$db->prepare('SELECT song_key FROM jazzbook_insight_songs WHERE user_id=? AND usage_day=?');$q->execute([$actor['id'],$day]);$keys=$q->fetchAll(PDO::FETCH_COLUMN);$used=count($keys);$already=in_array($input['songKey'],$keys,true);
+ $q=$db->prepare('SELECT DISTINCT song_key FROM jazzbook_insight_songs WHERE user_id=? AND usage_day BETWEEN ? AND ?');$q->execute([$actor['id'],$start,$day]);$keys=$q->fetchAll(PDO::FETCH_COLUMN);$used=count($keys);$already=in_array($input['songKey'],$keys,true);
  if(!$already&&$limit!==0&&($limit===-1||$used<$limit)){
  // Unlimited accounts need no song ledger. Limited accounts count distinct songs only.
  if($limit!==-1){$q=$db->prepare('INSERT INTO jazzbook_insight_songs(user_id,usage_day,song_key) VALUES (?,?,?)');$q->execute([$actor['id'],$day,$input['songKey']]);$used++;}$already=true;
  }
  }else{$already=$limit===-1;}
- $db->commit();return ['allowed'=>$limit!==0&&$already,'songKey'=>$input['songKey'],'day'=>$day,'expiresAt'=>(int)$clock['expires_at']*1000,'limit'=>$limit,'used'=>$used,'remaining'=>$limit===-1?null:max(0,$limit-$used),'ready'=>$policy['ready'],'level'=>$level,'follow'=>$follow];
+ $db->commit();return ['allowed'=>$limit!==0&&$already,'songKey'=>$input['songKey'],'day'=>$day,'expiresAt'=>$expiresAt,'period'=>$period,'limit'=>$limit,'used'=>$used,'remaining'=>$limit===-1?null:max(0,$limit-$used),'ready'=>$policy['ready'],'level'=>$level,'follow'=>$follow];
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
 }
 function subscription_route(string $action): void {

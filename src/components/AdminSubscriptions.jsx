@@ -66,7 +66,7 @@ export default function AdminSubscriptions(){
      <label key={field}>{tr(label)}<input type="number" inputMode="decimal" min={plan.currency==='USD'?'.50':'10'} max="999999.99" step=".01" value={plan[field]} onChange={e=>update(id,field,e.target.value)}/></label>)}
     {id!=='free'&&plan.currency==='USD'&&[['mxnText','Monthly price in MXN'],['mxnAnnualText','Annual price in MXN']].map(([field,label])=>
      <label key={field}>{tr(label)}<input type="number" inputMode="decimal" min="10" max="999999.99" step=".01" value={plan[field]} onChange={e=>update(id,field,e.target.value)}/></label>)}
-    {id==='premium'?<p>{tr('Unlimited songs with Insights')}</p>:<label>{tr('Daily Insights song limit')}<input type="number" required min="0" max="10000" value={plan.daily} onChange={e=>update(id,'daily',e.target.value===''?'':Number(e.target.value))}/></label>}
+    {id==='premium'?<p>{tr('Unlimited songs with Insights')}</p>:<label>{tr(id==='free'?'Weekly Insights song limit':'Daily Insights song limit')}<input type="number" required min="0" max="10000" value={plan.daily} onChange={e=>update(id,'daily',e.target.value===''?'':Number(e.target.value))}/></label>}
     <label>{tr('Highest Insights level')}<select value={plan.level} onChange={e=>update(id,'level',e.target.value)}>
      {[['beginner','Basic'],['intermediate','Intermediate'],['advanced','Advanced']].map(([value,label])=><option key={value} value={value}>{tr(label)}</option>)}
     </select></label>
@@ -79,6 +79,7 @@ export default function AdminSubscriptions(){
     {['pro','premium'].map(id=><label key={id} className="check-row"><input type="checkbox" checked={draft.plans[id].promotionCodes===true} onChange={e=>update(id,'promotionCodes',e.target.checked)}/>{draft.plans[id].name}</label>)}
     <a href="https://dashboard.stripe.com/coupons" target="_blank" rel="noreferrer">{tr('Manage discounts in Stripe')}</a>
    </fieldset>
+   <p className="small-copy">{tr('Free resets Monday at midnight UTC. Pro resets daily at midnight UTC. Reopening a chart during the same period uses no extra slot, and your allowance is shared across devices.')}</p>
    <p className="small-copy">{tr('Leave a paid price blank to close new sales. Insights limits and levels apply to existing members too.')}</p>
    <button className="button primary" disabled={busy}>{tr('Publish settings')}</button>
   </form>}

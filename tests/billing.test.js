@@ -54,6 +54,9 @@ test('published catalog edits preserve the three tiers, validated cent amounts a
  assert.equal(valid.premium.price,14900);
  assert.deepEqual(valid.premium.features,['Practice library']);
  assert.equal(valid.premium.daily,-1);
+ const weekly=php(`$plans=default_plan_catalog(7,1);echo json_encode(validate_plan_catalog($plans));`);
+ assert.equal(weekly.free.daily,7);
+ assert.ok(php(`$plans=default_plan_catalog(8,1);validate_plan_catalog($plans);`).error);
  for(const invalid of [
   "$plans['premium']['daily']=20;",
   "$plans['pro']['price']='10000';",

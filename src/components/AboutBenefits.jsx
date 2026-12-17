@@ -1,6 +1,7 @@
 import React from 'react';
 import Icon from './Icon.jsx';
 import AboutVideo from './AboutVideo.jsx';
+import {harmonyReading} from '../lib/harmony-sources.js';
 import {membershipPath} from '../lib/membership.js';
 import {translate} from '../lib/i18n.js';
 import {basePath} from '../lib/seo.js';
@@ -106,7 +107,7 @@ export default function AboutBenefits({locale}){
  const c=copy[locale];
  return <div className="why-jazz">
   <header><div><small>{c.by}</small><h2>{c.title}</h2><p>{c.intro}</p></div>
-   <img loading="lazy" alt="" width="1080" height="720" src={basePath+'/about/guitar-1080.webp'} srcSet={basePath+'/about/guitar-480.webp 480w, '+basePath+'/about/guitar-1080.webp 1080w'} sizes="(max-width:700px) 90vw, 44vw"/>
+   <div className="session-art" aria-hidden="true"><img loading="lazy" alt="" width="1080" height="720" src={basePath+'/about/session-1080.webp'} srcSet={basePath+'/about/session-480.webp 480w, '+basePath+'/about/session-1080.webp 1080w'} sizes="(max-width:700px) 90vw, 44vw"/></div>
   </header>
   <AboutVideo poster={basePath+'/about/jazzcoda-video.jpg'} play={translate('Play video',locale)}
    watch={translate('Watch on YouTube',locale)}/>
@@ -115,8 +116,11 @@ export default function AboutBenefits({locale}){
    <article key={title}><Icon name={['sax','list','music'][i]} size={30}/><h4>{title}</h4><p>{body}</p></article>)}</div></section>
   <div className="why-notes"><section><h3>{c.design}</h3><p>{c.layout}</p></section>
    <section><h3>{c.sources}</h3><p>{c.research}</p>
-    <a href="https://viva.pressbooks.pub/openmusictheory/chapter/chord-scale-theory/">Open Music Theory ↗</a>
-    <a href="https://online.berklee.edu/takenote/jazz-improvisation-10-scales/">Berklee Online ↗</a>
+    <ul className="why-reading">
+     {harmonyReading.map(source => <li key={source.id}>
+      <a href={source.url}><strong>{source.authors.join(' · ')}</strong><span>{source.title}</span></a>
+     </li>)}
+    </ul>
    </section></div>
   <section className="why-plans"><div><h3>{c.growth}</h3><p>{c.pitch}</p><p>{c.future}</p></div>
    <a className="button" href={membershipPath('plans',locale)}>{translate('Compare plans',locale)}<Icon name="chevron" size={17}/></a>

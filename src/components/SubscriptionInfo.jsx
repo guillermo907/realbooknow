@@ -13,8 +13,8 @@ export default function SubscriptionInfo(){
  },[]);
  return <section className="subscription-info">
   <h3><Icon name="spark" size={20}/>{tr('Subscriptions and Harmony insights')}</h3>
-  {catalog?.ready&&<div className="subscription-tiers">{Object.entries(catalog.plans).map(([id,plan])=><div key={id}><strong>{plan.name}</strong><p>{insightAllowanceLabel(plan.daily,tr)}</p></div>)}</div>}
-  <p className="small-copy">{tr('Sign in with Google to use your daily allowance. Each distinct chart counts once per day; reopening it does not use another song. Allowances reset at midnight UTC and are shared across your devices. Playback stays available after the Insights limit is reached.')}</p>
+  {catalog?.ready&&<div className="subscription-tiers">{Object.entries(catalog.plans).map(([id,plan])=><div key={id}><strong>{plan.name}</strong><p>{insightAllowanceLabel(plan.daily,tr,id)}</p></div>)}</div>}
+  <p className="small-copy">{tr('Free resets Monday at midnight UTC. Pro resets daily at midnight UTC. Reopening a chart during the same period uses no extra slot, and your allowance is shared across devices.')}</p>
   <a className="button secondary" href={membershipPath('plans',locale)}>{tr('Compare plans')}</a>
  </section>;
 }

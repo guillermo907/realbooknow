@@ -97,7 +97,7 @@ export default function PlanComparison({catalog,locale,selected,subscription,act
       {id!=='free'&&annual!=null&&<div className="membership-price">{formatPlanPrice(annual,locale,plan.currency)}<small> / {tr('year')}</small></div>}
      </header>
      <div className="plan-benefits">
-      <strong><Icon name="harmonyInsights" size={22}/>{included?insightAllowanceLabel(plan.daily,tr):tr('Insights not included')}</strong>
+      <strong><Icon name="harmonyInsights" size={22}/>{included?insightAllowanceLabel(plan.daily,tr,id):tr('Insights not included')}</strong>
       <ul>
        {included&&<li><Icon name="check"/>{tr('Insights up to {0}',{0:tr(insightLevelLabels[plan.level])})}</li>}
        {included&&plan.follow!==false&&<li><Icon name="check"/>{tr('Follow harmony during playback')}</li>}

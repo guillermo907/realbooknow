@@ -12,7 +12,7 @@ export default function AboutTabs({tabs,label,children,plansHref,plansLabel}){
   return()=>window.removeEventListener('hashchange',update);
  },[tabs,plansHref]);
  useEffect(()=>{
-  const elements=document.getElementById(active)?.querySelectorAll('.about-vinyl, .about-chords, .about-story h2, .about-coda');
+  const elements=document.getElementById(active)?.querySelectorAll('.about-chords, .about-story h2, .about-coda');
   const stopLight=whileVisible(document.getElementById(active)?.querySelector('.overture-light'));
   const stops=Array.from(elements||[],element=>onFirstView(element,node=>node.dataset.intro='true'));
   return()=>{

@@ -47,12 +47,12 @@ function fixture(file,{master=true,ready=true}={}){
  }});return {requests,state,render:()=>{cursor=0;return module.exports.default();}};
 }
 function nodes(n,p){return !React.isValidElement(n)?[]:[...(p(n)?[n]:[]),...React.Children.toArray(n.props.children).flatMap(c=>nodes(c,p))];}
-test('subscription admin writes explicit daily limits with CSRF/revision and hides edits from non-owners or pending migrations',async()=>{
+test('subscription admin writes explicit allowance limits with CSRF/revision and hides edits from non-owners or pending migrations',async()=>{
  const f=fixture('AdminSubscriptions.jsx');let tree=f.render();const inputs=nodes(tree,n=>n.type==='input'&&n.props.type!=='checkbox');assert.equal(inputs.length,9);inputs[1].props.onChange({target:{value:'2'}});tree=f.render();await nodes(tree,n=>n.type==='form')[0].props.onSubmit({preventDefault(){}});
  assert.deepEqual(JSON.parse(JSON.stringify(f.requests[0])),{action:'admin-plans',method:'PUT',csrf:'token',body:{revision:3,plans:Object.fromEntries(Object.entries(f.state[0].plans).map(([id,{priceText,annualText,mxnText,mxnAnnualText,...plan}])=>[id,{...plan,annualPrice:null,mxnPrice:null,mxnAnnualPrice:null,daily:id==='free'?2:plan.daily}]))}});
  assert.equal(nodes(fixture('AdminSubscriptions.jsx',{master:false}).render(),n=>n.type==='form').length,0);
  assert.match(renderToStaticMarkup(fixture('AdminSubscriptions.jsx',{ready:false}).render()),/005_billing/);
 });
-test('the public Info section shows the actual configured plan limits and the daily reset rules',()=>{
- const html=renderToStaticMarkup(fixture('SubscriptionInfo.jsx').render());assert.match(html,/1 song with Insights per day/);assert.match(html,/10 songs with Insights per day/);assert.match(html,/Unlimited songs with Insights/);assert.match(html,/midnight UTC/);assert.match(html,/Compare plans/);
+test('the public Info section shows the configured plan limits and their reset periods',()=>{
+ const html=renderToStaticMarkup(fixture('SubscriptionInfo.jsx').render());assert.match(html,/1 song with Insights per week/);assert.match(html,/10 songs with Insights per day/);assert.match(html,/Unlimited songs with Insights/);assert.match(html,/midnight UTC/);assert.match(html,/Compare plans/);
 });

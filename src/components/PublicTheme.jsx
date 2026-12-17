@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef} from 'react';
+import {useLayoutEffect,useRef} from 'react';
 import {accountRequest} from '../lib/account-api.js';
 import {readDeviceKey} from '../lib/legacy-storage.js';
 import {publicTheme} from '../lib/public-theme.js';
@@ -11,10 +11,13 @@ function read(key){
 // Scope the palette to the public page, leaving the studio and its dialogs alone.
 export default function PublicTheme(){
  const marker=useRef(null);
- useEffect(()=>{
-  const root=marker.current.parentElement;
+ useLayoutEffect(()=>{
+  const element=marker.current;
+  const root=element.parentElement;
+  const reveal=()=>element.removeAttribute('data-palette-pending');
   const controller=new AbortController();
-  let site=read('jazzbook-public-site').site;
+  let snapshot=read('jazzbook-public-site');
+  let site=snapshot.site;
   let keys=[];
   function update(){
    const user=read('jazzbook-last-account');
@@ -26,15 +29,21 @@ export default function PublicTheme(){
    root.toggleAttribute('data-player-theme',!!colors);
   }
   function storage(event){
-   if(event.key==='jazzbook-public-site')site=read(event.key).site;
+   if(event.key==='jazzbook-public-site'){snapshot=read(event.key);site=snapshot.site;}
    if(!event.key||['jazzbook-settings','jazzbook-public-site','jazzbook-last-account'].includes(event.key))update();
   }
-  update();
+  if(site){update();reveal();}
   accountRequest('site',{signal:controller.signal}).then(result=>{
-   if(!controller.signal.aborted&&result.site){site=result.site;update();}
-  }).catch(()=>{}); // Offline visits keep the cached palette.
+   if(controller.signal.aborted||!result.site||result.revision<snapshot.revision)return;
+   snapshot=result;
+   site=result.site;
+   update();
+   if(Number.isInteger(result.revision)&&Array.isArray(site.playlists)&&Array.isArray(site.themes)){
+    try{localStorage.setItem('jazzbook-public-site',JSON.stringify(result));}catch{}
+   }
+  }).catch(()=>{}).finally(()=>{if(!controller.signal.aborted)reveal();}); // Offline visits keep the cached palette.
   window.addEventListener('storage',storage);
   return ()=>{controller.abort();window.removeEventListener('storage',storage);};
  },[]);
- return <span ref={marker} hidden/>;
+ return <span ref={marker} data-palette-pending="" hidden/>;
 }
