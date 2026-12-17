@@ -9,7 +9,7 @@ class SongPages(unittest.TestCase):
     def test_catalog(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            for path in ['sitemap.xml','404.html','song-template/index.html','data/site.json','data/song-slugs.json']:
+            for path in ['sitemap.xml','404.html','song-template/index.html','data/site.json','data/song-slugs.json','data/song-seo.json']:
                 (root/path).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy('out/'+path, root/path)
             shutil.copy('server/song.php',root)
@@ -63,6 +63,12 @@ class SongPages(unittest.TestCase):
                 if url.endswith('/autumn-leaves'):
                     self.assertIn('<title>Autumn Leaves Chords &amp; Backing Track | JazzCoda</title>',body)
                     self.assertIn('G minor',body)
+                    self.assertIn('harmonic analysis</h2>',body)
+                    self.assertIn('Related charts</h2>',body)
+                if url.endswith('/blue-bossa'):
+                    self.assertIn('Kenny Dorham',body)
+                    self.assertIn('16-bar',body)
+                    self.assertIn('Play C Natural minor',body)
                 if url in extra:
                     self.assertIn('Autumn Leaves Chords &amp; Backing Track · Alternate chart',body)
                 titles.add(unescape(re.search('<title>(.*?)</title>',body)[1]))
