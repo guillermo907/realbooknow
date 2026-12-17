@@ -33,14 +33,17 @@ export function shiftedRoot(root,key,steps=0,preference='auto'){
 export function teachingChord(raw,key='C',steps=0,preference='auto'){
  const c=parseChord(raw);if(c.kind!=='chord')return {...c,supported:false,reason:'Unsupported chord syntax.'};
  const root=shiftedRoot(c.root,key,steps,preference),bass=c.bass?shiftedRoot(c.bass,key,steps,preference):null;
- const q=canonicalQuality(c.quality).replaceAll('(','').replaceAll(')','');
- const residue=q.replace(/sus[24]?|add(?:2|4|9|11|13)|alt|b13|#11|b9|#9|b5|#5|69|13|11|9|7|6|5|\^|\-|h|o|\+/g,'');
+ const rawQuality=canonicalQuality(c.quality).replaceAll('(','').replaceAll(')','');
+ const q=rawQuality==='2'?'add2':rawQuality;
+ const residue=q.replace(/sus[24]?|add(?:2|3|4|9|11|13)|b6|alt|b13|#11|b9|#9|b5|#5|69|13|11|9|7|6|5|\^|\-|h|o|\+/g,'');
  const minor=q.startsWith('-'),half=q.startsWith('h')||q.includes('-7b5'),dim=q.startsWith('o'),sus=q.includes('sus'),major=q.includes('^'),aug=q.startsWith('+');
  let degrees=['1',minor||half||dim?'b3':'3',half||dim?'b5':aug?'#5':'5'];
  if(sus)degrees[1]=q.includes('sus2')?'2':'4';if(q==='5')degrees=['1','5'];
  const seventh=/7|9|11|13|alt/.test(q)&&!q.startsWith('add')&&!q.includes('69');
  if(seventh||half)degrees.push(dim?'bb7':major?'7':'b7');
- if(/6|69/.test(q))degrees.push('6');
+ if(q.includes('b6'))degrees.push('b6');
+ else if(q.includes('6'))degrees.push('6');
+ if(q.includes('add3'))degrees.push('3');
  if(/9|69|add2/.test(q)&&!q.includes('b9')&&!q.includes('#9')&&!q.includes('alt'))degrees.push('9');
  if(/11/.test(q)&&!q.includes('#11'))degrees.push('11');
  if(/13/.test(q)&&!q.includes('b13'))degrees.push('13');
@@ -54,6 +57,9 @@ export function teachingChord(raw,key='C',steps=0,preference='auto'){
  return {...c,root,bass,pc:pitch(root),quality:q,symbol:root+c.quality+(bass?'/'+bass:''),supported:!residue,family,minor,major,sus,half,dim,dominant:family==='dominant',degrees,chordTones:tones(root,degrees),requiredTones:tones(root,degrees.filter(d=>d!=='5')),optionalTones:tones(root,degrees.filter(d=>d==='5')),guideTones:tones(root,degrees.filter(d=>['3','b3','7','b7','bb7','4','2'].includes(d))),explicit,alt:q.includes('alt')};
 }
 export const MATERIALS={
+ lydianAugmented:['1','2','3','#4','#5','6','7'],
+ mixolydianB6:['1','2','3','4','5','b6','b7'],
+ susB9:['1','b2','4','5','b7'],susB13:['1','2','4','5','b6','b7'],
  ionian:['1','2','3','4','5','6','7'],lydian:['1','2','3','#4','5','6','7'],
  mixolydian:['1','2','3','4','5','6','b7'],lydianDominant:['1','2','3','#4','5','6','b7'],
  dorian:['1','2','b3','4','5','6','b7'],aeolian:['1','2','b3','4','5','b6','b7'],phrygian:['1','b2','b3','4','5','b6','b7'],
@@ -64,4 +70,4 @@ export const MATERIALS={
  wholeTone:['1','2','3','#4','#5','b7'],majorPentatonic:['1','2','3','5','6'],minorPentatonic:['1','b3','4','5','b7'],
  susPentatonic:['1','2','4','5','b7'],blues:['1','b3','4','b5','5','b7']
 };
-export const MATERIAL_NAMES={ionian:'Ionian',lydian:'Lydian',mixolydian:'Mixolydian',lydianDominant:'Lydian dominant',dorian:'Dorian',aeolian:'Aeolian',phrygian:'Phrygian',melodicMinor:'Melodic minor',harmonicMinor:'Harmonic minor',locrian:'Locrian',locrian2:'Locrian natural 2',phrygianDominant:'Phrygian dominant',halfWhole:'Half–whole diminished',altered:'Altered',wholeHalf:'Whole–half diminished',wholeTone:'Whole tone',majorPentatonic:'Major pentatonic',minorPentatonic:'Minor pentatonic',susPentatonic:'Suspended pentatonic',blues:'Blues'};
+export const MATERIAL_NAMES={lydianAugmented:'Lydian augmented',mixolydianB6:'Mixolydian ♭6',susB9:'Suspended pentatonic ♭9',susB13:'Suspended ♭13',ionian:'Ionian',lydian:'Lydian',mixolydian:'Mixolydian',lydianDominant:'Lydian dominant',dorian:'Dorian',aeolian:'Aeolian',phrygian:'Phrygian',melodicMinor:'Melodic minor',harmonicMinor:'Harmonic minor',locrian:'Locrian',locrian2:'Locrian natural 2',phrygianDominant:'Phrygian dominant',halfWhole:'Half–whole diminished',altered:'Altered',wholeHalf:'Whole–half diminished',wholeTone:'Whole tone',majorPentatonic:'Major pentatonic',minorPentatonic:'Minor pentatonic',susPentatonic:'Suspended pentatonic',blues:'Blues'};

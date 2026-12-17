@@ -1,5 +1,5 @@
 import {simpleAnalysis,simpleCue} from './harmony-simple.js';
-import {degreeNote,tones,MATERIALS,teachingChord,harmonyPitch} from './harmony-theory.js';
+import {keyInfo,degreeNote,tones,MATERIALS,teachingChord,harmonyPitch} from './harmony-theory.js';
 import {harmonyLearningLevel} from './harmony-settings.js';
 const msg=(text,params={})=>({text,params});
 
@@ -33,9 +33,21 @@ export function learningMelodicSuggestions(insight,level){
  return (insight.melodicSuggestions||[]).filter(o=>mode==='advanced'||mode==='intermediate'&&o.fit!=='outside');
 }
 
+// A rest has no chord-scale fit. Show the reference key in a separate
+// group, never as an inferred chord or a continuation through N.C.
+function referenceKey(key){
+ const {root,minor}=keyInfo(key),collection=minor?'aeolian':'ionian';
+ return {id:'reference:'+key,reference:true,root,collection,name:minor?'Natural minor':'major',
+  rules:['H15'],notes:tones(root,MATERIALS[collection]),why:msg('Use the key as a reference only. No chord is sounding here.'),
+  caution:msg('N.C. suspends the harmony; no chord-scale recommendation is inferred.')};
+}
+
 export function chordScaleSummary(insight,level){
+ if(!insight.chord&&insight.interpretation?.globalKey)return referenceKey(insight.interpretation.globalKey);
  if(level==='simple')return (insight.simple||simpleCue(insight))?.base||null;
  if(insight.sharedTonality)return insight.sharedTonality;
+ const mapped=localScale(insight,harmonyLearningLevel(level));
+ if(mapped)return mapped;
  const option=learningMaterials(insight,level).find(o=>o.type==='scale');
  if(!option)return null;
  return {root:option.root,name:option.name,notes:option.notes,rules:option.rules,singleChord:true,
@@ -52,18 +64,25 @@ function localScale(event,level){
   return {id:parent.root+':harmonicMinor',root:parent.root,collection:'harmonicMinor',name:parent.name,notes:parent.notes,rules:parent.rules,
    singleChord:true,sourceMaterialId:parent.sourceMaterialId,equivalentMode:parent.parentMode.name,chordRoot:event.chord.root,why:parent.why,caution:parent.parentCaution};
  }
- const collection=parent?'phrygianDominant':event.chord?.family==='diminished'?'wholeHalf':null;
- if(!collection)return null;
- const scale=event.materialOptions.find(o=>o.id===collection&&o.fit==='direct');
+ // Keep a local recommendation distinct from a confirmed key. Prefer a
+ // complete fit (including the written bass), then a qualified upper structure.
+ const c=event.chord;
+ if(!c?.supported)return null;
+ const options=event.materialOptions.filter(o=>o.type==='scale'&&o.id!=='blues');
+ const covers=(o,pc)=>o.notes.some(n=>n.pc===pc);
+ const fits=o=>c.chordTones.every(t=>covers(o,t.pc));
+ const scale=options.find(o=>fits(o)&&(!c.bass||covers(o,harmonyPitch(c.bass))))||
+  options.find(fits)||options[0]||event.materialOptions.find(o=>o.type==='pentatonic'&&fits(o));
  if(!scale)return null;
- const contains=pc=>scale.notes.some(n=>n.pc===pc);
- if(!event.chord.chordTones.every(n=>contains(n.pc))||(event.chord.bass&&!contains(harmonyPitch(event.chord.bass))))return null;
- return {id:scale.root+':'+collection,root:scale.root,collection,name:scale.name,notes:scale.notes,rules:scale.rules,
-  singleChord:true,sourceMaterialId:scale.id,equivalentMode:parent?.name,chordRoot:parent?.root||scale.root,why:scale.why,
-  caution:parent?.parentCaution||scale.qualification||msg('No melody or performed voicing is available. Check these suggestions against what you hear.')};
+ const caution=c.bass&&!covers(scale,harmonyPitch(c.bass))?
+  msg('Keep the slash bass in mind when choosing register and spacing.'):
+  scale.qualification||parent?.parentCaution||msg('No melody or performed voicing is available. Check these suggestions against what you hear.');
+ return {id:scale.root+':'+scale.id,root:scale.root,collection:scale.id,name:scale.name,notes:scale.notes,rules:scale.rules,
+  singleChord:true,sourceMaterialId:scale.id,equivalentMode:parent?.name,chordRoot:parent?.root||scale.root,
+  why:['tritone-substitution','backdoor'].includes(event.interpretation.function)?event.interpretation.why:scale.why,caution};
 }
 
-export function learningAnalysis(analysis,level){
+function mapTraversal(analysis,level){
  const mode=harmonyLearningLevel(level);
  if(mode==='simple')return simpleAnalysis(analysis);
  const added=[],events=analysis.events.map(event=>{
@@ -75,6 +94,31 @@ export function learningAnalysis(analysis,level){
  for(const e of added){const id=e.sharedTonality.id+':'+e.eventId;if(seen.has(id))continue;seen.add(id);groups.push({id,tonality:e.sharedTonality,eventIds:[e.eventId],eventSymbols:[e.displaySymbol],startMeasure:e.measure,endMeasure:e.measure,chords:[e.displaySymbol]});}
  const byEvent={},byOccurrence={};for(const e of events){(byEvent[e.eventId]??=[]).push(e);byOccurrence[e.occurrenceId]=e;}
  return {...analysis,events,byEvent,byOccurrence,sharedTonalityGroups:groups.sort((a,b)=>a.startMeasure-b.startMeasure||byEvent[a.eventIds[0]][0].eventIndex-byEvent[b.eventIds[0]][0].eventIndex)};
+}
+
+// Supplement the written chart only. Playback indices and their exact
+// pass-specific targets must never contain unplayed codas or skipped endings.
+export function learningAnalysis(analysis,level){
+ const traversal=mapTraversal(analysis,level);
+ const rests=Object.values(traversal.byEvent).map(events=>events[0]).filter(e=>!e.chord);
+ const view=rests.length?{...traversal,sharedTonalityGroups:[...traversal.sharedTonalityGroups,...rests.map(e=>({
+  id:'rest:'+e.eventId,tonality:referenceKey(analysis.key),eventIds:[e.eventId],eventSymbols:['N.C.'],chords:['N.C.'],
+  startMeasure:e.measure,endMeasure:e.measure
+ }))].sort((a,b)=>a.startMeasure-b.startMeasure||traversal.byEvent[a.eventIds[0]][0].eventIndex-traversal.byEvent[b.eventIds[0]][0].eventIndex)}:traversal;
+ if(!analysis.written)return view;
+ const written=mapTraversal(analysis.written,level);
+ const byEvent={...view.byEvent},byOccurrence={...view.byOccurrence};
+ const groups=[...view.sharedTonalityGroups];
+ for(const e of written.events){
+  if(byEvent[e.eventId])continue;
+  byEvent[e.eventId]=[e];byOccurrence[e.occurrenceId]=e;
+  const tonality=e.sharedTonality||(!e.chord?referenceKey(analysis.key):null);
+  if(!tonality)continue;
+  groups.push({id:'score:'+e.eventId,tonality,eventIds:[e.eventId],
+   eventSymbols:[e.displaySymbol||'N.C.'],startMeasure:e.measure,endMeasure:e.measure,chords:[e.displaySymbol||'N.C.'],
+   cues:e.simple?.changes.length?[e]:[]});
+ }
+ return {...view,byEvent,byOccurrence,sharedTonalityGroups:groups.sort((a,b)=>a.startMeasure-b.startMeasure||byEvent[a.eventIds[0]][0].eventIndex-byEvent[b.eventIds[0]][0].eventIndex)};
 }
 
 // Compact notation is shared by the chart reader, transport and progression cards.

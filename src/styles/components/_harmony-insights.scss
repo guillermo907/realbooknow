@@ -114,6 +114,11 @@
  &:hover,&:focus-visible,&[aria-expanded=true],&[data-current=true] {background:var(--harmony-ink);color:var(--surface);}
  &:focus-visible {outline:2px solid var(--harmony-ink);outline-offset:2px;}
 }
+.harmony-key-line[data-compact=true] > span {
+  padding-inline: 2px;
+  b { display: none; }
+  .harmony-tag-label {font-size: min(var(--harmony-tag-font,12px),11px);}
+}
 .harmony-key-line::before {border-top-style:dotted;border-top-width:3px;}
 .harmony-progression-line:hover::before {border-top-width:3px;filter:drop-shadow(0 0 2px currentColor);}
 .harmony-shared-chords {display:flex;gap:6px;flex-wrap:wrap;button {min-height:44px;padding:6px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);}}

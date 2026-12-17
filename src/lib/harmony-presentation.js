@@ -125,6 +125,7 @@ export function harmonyBarIndex(analysis){
  }
  for(const [field,groups] of [['scales',analysis.sharedTonalityGroups],['progressions',analysis.progressionGroups]]){
   for(const group of groups){
+   if(group.playbackOnly)continue;
    const measures=new Set(group.eventIds.map(id=>analysis.byEvent[id]?.[0]?.measure));
    for(const measure of measures)bars.get(measure)?.[field].push(group);
   }

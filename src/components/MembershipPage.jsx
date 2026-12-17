@@ -3,11 +3,12 @@
 import React,{useCallback,useEffect,useState} from 'react';
 import {accountRequest,apiURL} from '../lib/account-api.js';
 import {translate} from '../lib/i18n.js';
-import {membershipPath,membershipReturnPath} from '../lib/membership.js';
+import {membershipReturnPath} from '../lib/membership.js';
 import {legalPath} from '../lib/legal.js';
 
 import Icon from './Icon.jsx';
 import AboutBackLink from './AboutBackLink.jsx';
+import PublicTheme from './PublicTheme.jsx';
 import PlanComparison from './PlanComparison.jsx';
 
 const supported=['en','es','fr','de','ja'];
@@ -17,7 +18,7 @@ const billingStatuses={
  trialing:'Trial',paused:'Paused',
 };
 
-export default function MembershipPage({page}){
+export default function MembershipPage(){
  const [locale,setLocale]=useState('en'),[catalog,setCatalog]=useState(null),[session,setSession]=useState(null);
  const [billingCurrency,setBillingCurrency]=useState(null);
  const [portalReturned,setPortalReturned]=useState(false),[selectedPlan,setSelectedPlan]=useState(null);
@@ -31,8 +32,7 @@ export default function MembershipPage({page}){
    const [plans,auth]=await Promise.allSettled([accountRequest('plans'),accountRequest('session')]);
    setCatalog(plans.value||false);
    if(auth.status==='rejected'){
-    if(plans.value?.ready||page==='billing')throw auth.reason;
-    return;
+    throw auth.reason;
    }
    setSession(auth.value);
    if(auth.value.user)setBilling(await accountRequest('billing-status'));
@@ -58,7 +58,7 @@ export default function MembershipPage({page}){
  },[load]);
 
  useEffect(()=>{
-  if(page!=='billing'||!billing?.hasCustomer||!session?.csrf||(!portalReturned&&billing.subscription?.status==='active'))return;
+  if(!billing?.hasCustomer||!session?.csrf||(!portalReturned&&billing.subscription?.status==='active'))return;
   const controller=new AbortController();
   const refresh=()=>accountRequest('billing-refresh',{method:'POST',body:{},csrf:session.csrf,signal:controller.signal})
    .then(next=>{if(!controller.signal.aborted)setBilling(next);}).catch(()=>{});
@@ -66,7 +66,7 @@ export default function MembershipPage({page}){
   const timer=returned?setInterval(refresh,10000):null;
   const stop=returned?setTimeout(()=>clearInterval(timer),60000):null;
   return ()=>{controller.abort();clearInterval(timer);clearTimeout(stop);};
- },[page,billing?.hasCustomer,billing?.subscription?.status,session?.csrf,returned,portalReturned]);
+ },[billing?.hasCustomer,billing?.subscription?.status,session?.csrf,returned,portalReturned]);
 
  async function open(action,input={}){
   setBusy(action);setError('');
@@ -104,19 +104,20 @@ export default function MembershipPage({page}){
  const login=apiURL('login',{return:'billing',lang:locale});
 
  return <main className="membership-page" lang={locale}>
+  <PublicTheme/>
   <header className="membership-cover">
    <img alt="" src={(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/about/studio-piano-1280.webp'}/>
    <nav className="membership-nav">
     <AboutBackLink href={membershipReturnPath(locale)} label={tr('Back to JazzCoda')}/>
-    <a href={membershipPath(page==='billing'?'plans':'billing',locale)}><Icon name={page==='billing'?'list':'shield'} size={18}/>{tr(page==='billing'?'Compare plans':'Billing')}</a>
+    {signedIn&&billing?.hasCustomer&&<a href="#billing-status"><Icon name="shield" size={18}/>{tr('Billing')}</a>}
+    {!signedIn&&session&&<a href={login}>{tr('Sign in with Google')}</a>}
    </nav>
-   <h1>{tr(page==='billing'?'Billing':'JazzCoda plans')}</h1>
+   <h1>{tr('JazzCoda plans')}</h1>
   </header>
   <div className="membership-body">
   {error&&<p className="warning" role="alert">{tr(error)} <button type="button" onClick={load}>{tr('Reload')}</button></p>}
 
-  {page==='billing'&&session&&<>
-   {!signedIn?<p><a className="account-trigger" href={login}>{tr('Sign in with Google')}</a></p>:<section id="billing-status" className="membership-status">
+  {signedIn&&<section id="billing-status" className="membership-status">
     <h2>{tr('Current plan')} · {name(current)}</h2>
     {suspended&&<p>{tr('Account access is suspended.')}</p>}
     {returned&&!billing?.subscription&&<p role="status">{tr('Waiting for Stripe to confirm your subscription. You can refresh this page.')}</p>}
@@ -126,7 +127,6 @@ export default function MembershipPage({page}){
     {billing?.hasCustomer&&<button className="button secondary" disabled={!!busy} onClick={()=>open('billing-portal')}>{tr('Manage billing in Stripe')}</button>}
     {billing?.subscription&&<p className="small-copy">{tr('To change paid plans, cancel in Stripe and choose your new plan after the current subscription ends.')}</p>}
    </section>}
-  </>}
   {testCheckout&&<p className="warning">{tr('Test checkout is enabled. No real payments are collected.')}</p>}
   {currencyOptions.length>1&&<label className="membership-currency">{tr('Currency')}
    <select value={currency} onChange={e=>{
@@ -137,20 +137,20 @@ export default function MembershipPage({page}){
    </select>
   </label>}
   <PlanComparison catalog={regionalCatalog} locale={locale} selected={selectedPlan} onRetry={load}
-   subscription={page==='billing'?billing?.subscription:null} action={(id,plan)=>{
+   subscription={billing?.subscription} action={(id,plan)=>{
     const purchasable=id!=='free'&&checkoutEnabled&&(plan.price!=null||plan.annualPrice!=null);
     const active=signedIn&&!testingOwner&&(current===id||current==='unlimited'&&id==='premium');
     const blocked=!!billing?.subscription||!!session?.user?.previewAs||suspended||(!testingOwner&&(session?.user?.masterAdmin||current==='premium'||current==='unlimited'));
     return active?<div className="membership-current"><Icon name="check"/>{tr('Current plan')}</div>
       :id==='free'?<a className="button secondary" href={membershipReturnPath(locale)}>{tr('Open JazzCoda')}</a>
       :plan.price==null&&plan.annualPrice==null?null
-      :purchasable&&session&&!blocked&&page==='plans'?<a className="button primary" href={membershipPath('billing',locale)+(locale==='en'?'?':'&')+'plan='+id+'#'+id}>{tr('Choose {0}',{0:name(id)})}</a>
-      :purchasable&&session&&!signedIn?<a className="account-trigger" href={login}>{tr('Sign in with Google')}</a>
-      :purchasable&&signedIn&&!blocked?<div className="membership-checkout-options">
+      :purchasable&&session&&!signedIn?<a className="button primary" href={login}>{tr('Sign in with Google')}</a>
+      :session&&!blocked&&(purchasable||!checkoutEnabled)?<div className="membership-checkout-options">
        {[['month',plan.price,'Subscribe monthly'],['year',plan.annualPrice,'Subscribe annually']].map(([interval,price,label])=>price!=null&&
-        <button key={interval} className="button primary" disabled={!!busy||!billing} onClick={()=>open('billing-checkout',{tier:id,interval,testMode:catalog.testMode,currency:plan.currency??'MXN',revision:catalog.revision})}>{tr(label)}</button>)}
+        <button key={interval} className="button primary" disabled={!purchasable||!signedIn||!!busy||!billing} onClick={()=>open('billing-checkout',{tier:id,interval,testMode:catalog.testMode,currency:plan.currency??'MXN',revision:catalog.revision})}>{tr(label)}</button>)}
+       {!checkoutEnabled&&<span className="small-copy">{tr('Checkout unavailable')}</span>}
       </div>
-      :billing?.subscription?<a className="membership-manage" href={page==='billing'?'#billing-status':membershipPath('billing',locale)}>{tr('Manage your current subscription')}</a>
+      :billing?.subscription?<a className="membership-manage" href="#billing-status">{tr('Manage your current subscription')}</a>
       :<span className="small-copy">{tr('Checkout unavailable')}</span>;
    }}/>
   <footer><a href={legalPath(locale)}>{tr('Privacy & licensing')}</a></footer>

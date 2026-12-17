@@ -3,14 +3,14 @@ import React,{useEffect,useState} from 'react';
 import {onFirstView,whileVisible} from '../lib/intro-motion.js';
 import Icon from './Icon.jsx';
 
-export default function AboutTabs({tabs,label,children}){
+export default function AboutTabs({tabs,label,children,plansHref,plansLabel}){
  const [active,setActive]=useState(tabs[0].id);
  useEffect(()=>{
-  const update=()=>{const hash=location.hash.slice(1);setActive(tabs.some(tab=>tab.id===hash)?hash:tabs[0].id);};
+  const update=()=>{const hash=location.hash.slice(1);if(hash==='plans'){location.replace(plansHref);return;}setActive(tabs.some(tab=>tab.id===hash)?hash:tabs[0].id);};
   update();
   window.addEventListener('hashchange',update);
   return()=>window.removeEventListener('hashchange',update);
- },[tabs]);
+ },[tabs,plansHref]);
  useEffect(()=>{
   const elements=document.getElementById(active)?.querySelectorAll('.about-vinyl, .about-chords, .about-story h2, .about-coda');
   const stopLight=whileVisible(document.getElementById(active)?.querySelector('.overture-light'));
@@ -34,10 +34,13 @@ export default function AboutTabs({tabs,label,children}){
   event.currentTarget.parentElement.children[next].focus();
  }
  return <>
-  <nav className="about-tabs" role="tablist" aria-label={label}>
+  <nav className="about-tabs" aria-label={label}>
+   <div role="tablist" aria-label={label}>
    {tabs.map((tab,index)=><button key={tab.id} type="button" role="tab" id={'tab-'+tab.id}
     aria-controls={tab.id} aria-selected={active===tab.id} tabIndex={active===tab.id?0:-1}
     onClick={()=>choose(tab.id)} onKeyDown={event=>navigate(event,index)}><Icon name={tab.icon} size={17}/><span>{tab.label}</span></button>)}
+   </div>
+   <a href={plansHref}><Icon name="list" size={17}/><span>{plansLabel}</span></a>
   </nav>
   {React.Children.toArray(children).map((child,index)=><section key={tabs[index].id}
    id={tabs[index].id} role="tabpanel" aria-labelledby={'tab-'+tabs[index].id} hidden={active!==tabs[index].id} tabIndex={0}>{child}</section>)}

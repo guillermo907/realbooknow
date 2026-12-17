@@ -55,13 +55,16 @@ test('levels expose progressive vocabulary and persisted preferences without cha
  assert.equal(learningAnalysis(base,'intermediate').events[1].sharedTonality.name,'Phrygian dominant');assert.equal(base.events[1].sharedTonality,null);const cached=analyzeHarmony(song);learningAnalysis(cached,'beginner');assert.equal(analyzeHarmony(song),cached);
 });
 
-test('beginner chart maps add only the dominant span and retain actual repeat/ending identities',()=>{
+test('beginner chart maps cover both passes with different scales for minor and major endings',()=>{
  const r=analyzeHarmony({...song,chart:'{G7b9 |N1 C-7 }N2 C^7 |'},{choruses:2}),view=learningAnalysis(r,'beginner');
  assert.equal(view.events.length,r.events.length);assert.equal(Object.keys(view.byOccurrence).length,r.events.length);
- for(const e of view.events){const original=r.byOccurrence[e.occurrenceId];if(e.sharedTonality?.singleChord){assert.ok(dominantParentScale(original));assert.equal(e.chord.symbol,'G7b9');}}
+ for(const e of view.events){
+  assert.ok(e.sharedTonality);
+  if(e.symbol==='G7b9')assert.equal(e.sharedTonality.collection,e.nextChord==='C-7'?'harmonicMinor':'halfWhole');
+ }
  assert.ok(view.events.some(e=>e.chord.symbol==='G7b9'&&e.sharedTonality?.name==='Harmonic minor'));
- assert.ok(view.events.some(e=>e.chord.symbol==='G7b9'&&!e.sharedTonality));
- for(const g of view.sharedTonalityGroups.filter(g=>g.tonality.singleChord))assert.ok(g.eventIds.every(id=>view.byEvent[id].some(e=>e.chord.symbol==='G7b9')));
+ assert.ok(view.events.some(e=>e.chord.symbol==='G7b9'&&e.sharedTonality.collection==='halfWhole'));
+ for(const g of view.sharedTonalityGroups)assert.ok(g.eventIds.every(id=>view.byEvent[id].some(e=>e.sharedTonality.id===g.tonality.id)));
 });
 
 test('plain G7 resolving to minor also gets a continuous beginner map with optional tensions explained',()=>{

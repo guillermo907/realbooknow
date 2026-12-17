@@ -166,7 +166,7 @@ function create_billing_checkout(PDO $db,array $user,array $input): array {
             }
         }
 
-        $return = base_url().'/billing/';
+        $return = base_url().'/plans/';
         $intent = [
             'attempt'=>bin2hex(random_bytes(16)), 'created'=>time(), 'revision'=>$catalog['revision'], 'tier'=>$tier, 'interval'=>$interval, 'currency'=>$currency,
             'body'=>[
@@ -269,7 +269,7 @@ function billing_route(string $action): void {
         });
         answer(billing_status_response($user,$row));
     }
-    answer(stripe_redirect(stripe_request('billing_portal/sessions',['customer'=>$row['stripe_customer'],'return_url'=>base_url().'/billing/?portal=return']),'billing.stripe.com'));
+    answer(stripe_redirect(stripe_request('billing_portal/sessions',['customer'=>$row['stripe_customer'],'return_url'=>base_url().'/plans/?portal=return']),'billing.stripe.com'));
 }
 
 function billing_status_response(array $user,?array $row): array {

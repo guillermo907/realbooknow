@@ -23,10 +23,10 @@ const catalog={ready:true,plans:{
 }};
 const render=props=>renderToStaticMarkup(React.createElement(component.exports.default,{catalog,locale:'en',...props}));
 
-test('About uses the published names, limits, playback settings and features',()=>{
- const html=render({about:true});
- assert.equal(html.match(/<h3>/g).length,3);
- assert.match(html,/<h3>Practice<\/h3>/);
+test('Plans uses the published names, limits, playback settings and features',()=>{
+ const html=render({});
+ assert.equal(html.match(/<h2>/g).length,3);
+ assert.match(html,/<h2>Practice<\/h2>/);
  assert.match(html,/8 songs with Insights per day/);
  assert.match(html,/Insights not included/);
  assert.match(html,/Unlimited songs with Insights/);
@@ -62,9 +62,8 @@ test('all supported locales render the plan benefits and the comparison actions'
  }
 });
 
-test('Plans and About distinguish included sound controls from paid arrangements and recording',()=>{
- for(const about of [true,false]){
-  const html=render({about,locale:'es'});
+test('Plans distinguishes included sound controls from paid arrangements and recording',()=>{
+  const html=render({locale:'es'});
   const cards=html.split('<article').slice(1);
   assert.match(cards[0],/Todos los niveles de volumen/);
   assert.match(cards[0],/Sonidos, tono y efectos/);
@@ -72,5 +71,30 @@ test('Plans and About distinguish included sound controls from paid arrangements
   for(const card of cards.slice(1)){
    for(const feature of ['Arreglos de piano','Práctica con aumentos','Grabación de tomas','afinación y latencia'])assert.ok(card.includes(feature));
   }
- }
+
+});
+
+function plansView({user={plan:'free'},billing={},enabled=true}={}){
+ const state=['en',{...catalog,checkoutEnabled:enabled,testMode:false,plans:{...catalog.plans,pro:{...catalog.plans.pro,annualPrice:84900}}},{user,csrf:'fixture'},'MXN',false,null,billing,'','',false];
+ const hooks={...React,useState:()=>[state.shift(),()=>{}],useCallback:f=>f,useEffect:()=>{}};
+ const target={exports:{}};
+ const script=babel.core().transformSync(readFileSync('src/components/MembershipPage.jsx','utf8'),{
+  babelrc:false,configFile:false,presets:[[babel.presetEnv(),{targets:{node:'current'},modules:'commonjs'}],[babel.presetReact(),{runtime:'classic'}]]
+ }).code;
+ vm.runInNewContext(script,{process:{env:{}},module:target,exports:target.exports,require:name=>({
+  react:hooks,'../lib/membership.js':membership,'../lib/i18n.js':i18n,'../lib/legal.js':{legalPath:()=>'/legal/'},
+  '../lib/account-api.js':{apiURL:()=>'/login'},'./PlanComparison.jsx':component.exports,
+ })[name]||{__esModule:true,default:()=>null}});
+ return renderToStaticMarkup(React.createElement(target.exports.default));
+}
+test('Plans offers direct monthly and annual checkout and keeps subscription management on the same page',()=>{
+ const html=plansView();
+ assert.match(html,/>Subscribe monthly</);
+ assert.match(html,/>Subscribe annually</);
+ assert.doesNotMatch(html,/href="\/billing|disabled=""/);
+ assert.equal(plansView({enabled:false}).match(/disabled=""/g).length,2);
+ assert.match(plansView({user:null}),/href="\/login"/);
+ const member=plansView({user:{plan:'pro'},billing:{hasCustomer:true,subscription:{tier:'pro',status:'active'}}});
+ assert.match(member,/Manage billing in Stripe/);
+ assert.doesNotMatch(member,/Subscribe monthly/);
 });

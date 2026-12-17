@@ -49,7 +49,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
 }
 .about-cover {
   color: var(--paper);
-  background: #0c101b;
+  background: var(--cover, #0c101b);
 }
 .about-top, .about-footer, .about-tabs, .about-content [role="tabpanel"] {
   width: min(100% - 2 * var(--gutter), var(--spread));
@@ -73,7 +73,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     min-height: 44px;
     min-width: 34px;
     position: relative;
-    color: #c9cbd2;
+    color: var(--light, #c9cbd2);
     span { display: none; }
     b { font-size: 12px; letter-spacing: .045em; }
     &:hover, &[aria-current] { color: var(--teal); }
@@ -97,7 +97,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     height: 34px;
     padding: 6px;
     border-radius: 50%;
-    border: 1px solid #f7f1e45c;
+    border: 1px solid var(--divider, #f7f1e45c);
   }
   &:hover { color: var(--teal); }
 }
@@ -108,7 +108,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
   overflow: hidden;
   width: min(100%, 1536px);
   margin-inline: auto;
-  background: radial-gradient(ellipse at 0 80%, #193c48, transparent 62%);
+  background: radial-gradient(ellipse at 0 80%, var(--shade, #193c48), transparent 62%);
 }
 .about-poster {
   position: absolute;
@@ -137,14 +137,14 @@ body:has(.about-page, .membership-page) { min-width: 0; }
       margin: 0 0 .13em .1em;
       font: italic 400 clamp(25px, 5vw, 48px)/1.1 Georgia, serif;
       letter-spacing: -.035em;
-      color: #ffbf58;
+      color: var(--gold, #ffbf58);
     }
     span::before {
       content: '';
       width: 1.15em;
       height: .66em;
       transform: skew(-16deg);
-      background: linear-gradient(90deg, var(--vermillion) 24%, transparent 24% 38%, #ffbf58 38% 62%, transparent 62% 76%, var(--teal) 76%);
+      background: linear-gradient(90deg, var(--vermillion) 24%, transparent 24% 38%, var(--gold, #ffbf58) 38% 62%, transparent 62% 76%, var(--teal) 76%);
     }
   }
   p {
@@ -166,13 +166,13 @@ body:has(.about-page, .membership-page) { min-width: 0; }
   background: var(--teal);
   color: var(--ink);
   &.secondary { background: var(--ink); color: var(--paper); margin-top: 16px; }
-  &:hover { background: #ffbf58; color: var(--ink); }
+  &:hover { background: var(--gold, #ffbf58); color: var(--ink); }
   &:focus-visible { outline-color: var(--vermillion); }
 }
 .about-content, .membership-body {
-  background: radial-gradient(ellipse 68% 25rem at 100% 0, #ffddb866, transparent), var(--paper);
+  background: radial-gradient(ellipse 68% 25rem at 100% 0, var(--glow, #ffddb866), transparent), var(--paper);
   border-top: 5px solid;
-  border-image: linear-gradient(90deg, var(--vermillion) 34%, #ffbf58 34% 51%, var(--teal) 51% 79%, #2544b6 79%) 1;
+  border-image: linear-gradient(90deg, var(--vermillion) 34%, var(--gold, #ffbf58) 34% 51%, var(--teal) 51% 79%, var(--wash, #2544b6) 79%) 1;
 }
 .about-tabs {
   display: flex;
@@ -181,7 +181,9 @@ body:has(.about-page, .membership-page) { min-width: 0; }
   gap: 4px 14px;
   padding-block: 10px;
   border-bottom: 1px solid var(--rule);
-  button {
+  [role="tablist"] {display: contents;}
+  :is(button, a) {
+    text-decoration: none;
     display: flex;
     gap: 6px;
     align-items: center;
@@ -192,13 +194,13 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     line-height: 1.25;
     max-width: 100%;
     text-align: left;
-    color: #444653;
+    color: var(--quiet, #444653);
     svg { flex: none; }
-    &:hover { color: #943119; }
+    &:hover { color: var(--note, #943119); }
     &[aria-selected="true"] {
       box-shadow: inset 0 -3px var(--vermillion);
       color: var(--ink);
-      svg { color: #c4361e; }
+      svg { color: var(--note, #c4361e); }
     }
   }
 }
@@ -212,7 +214,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     text-wrap: balance;
   }
   h3 { font-size: clamp(21px, 1.92vw, 29px); letter-spacing: -.04em; line-height: 1.1; }
-  p { margin-top: 10px; color: #41404a; max-width: 66ch; }
+  p { margin-top: 10px; color: var(--quiet, #41404a); max-width: 66ch; }
   > div > h2 { margin-bottom: 22px; }
   > div > h2 + p, .about-intro p { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.48; letter-spacing: -.012em; }
 }
@@ -235,13 +237,13 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     height: 46px;
     border-radius: 50%;
     padding: 10px;
-    background: #ffc257;
+    background: var(--gold, #ffc257);
   }
-  &:nth-child(2) svg { background: #8cdabf; border-radius: 50% 50% 3px; }
-  &:nth-child(3) svg { background: #f47954; border-radius: 3px 50% 50% 3px; }
+  &:nth-child(2) svg { background: var(--teal, #8cdabf); border-radius: 50% 50% 3px; }
+  &:nth-child(3) svg { background: var(--rose, #f47954); border-radius: 3px 50% 50% 3px; }
 }
 .about-guide {
-  background: #111625;
+  background: var(--cover, #111625);
   color: var(--paper);
   padding: 0 clamp(20px, 3vw, 40px) 28px;
   .about-visual {
@@ -257,11 +259,11 @@ body:has(.about-page, .membership-page) { min-width: 0; }
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(0deg, #111625, #11162500 70%);
+      background: linear-gradient(0deg, var(--cover, #111625), transparent 70%);
     }
   }
 }
-.about-content .about-guide p { color: #cccdd6; }
+.about-content .about-guide p { color: var(--light, #cccdd6); }
 .about-chords {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -270,10 +272,10 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     text-align: center;
     font: 500 clamp(22px, 3vw, 44px)/1.1 Georgia, serif;
     letter-spacing: -.04em;
-    & + span { border-left: 1px solid #eee8d885; }
+    & + span { border-left: 1px solid var(--divider, #eee8d885); }
   }
-  small { color: #ffbf58; font: italic 18px Georgia, serif; }
-  span:nth-child(2) small { color: #ff8967; }
+  small { color: var(--gold, #ffbf58); font: italic 18px Georgia, serif; }
+  span:nth-child(2) small { color: var(--rose, #ff8967); }
   span:nth-child(3) small { color: var(--teal); }
 }
 .about-compat {
@@ -295,7 +297,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     gap: 12px;
     padding-block: 13px;
     font-weight: 600;
-    &::after { content: '↗'; color: #b0331a; }
+    &::after { content: '↗'; color: var(--note, #b0331a); }
     &:hover { text-decoration: underline; }
   }
 }
@@ -334,7 +336,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
     p { margin-block: 22px 28px; max-width: 29ch; }
   }
   .about-tabs { justify-content: space-between; padding: 0; }
-  .about-tabs button { min-height: 70px; font-size: clamp(15px, 1.25vw, 18px); gap: 9px; }
+  .about-tabs :is(button, a) { min-height: 70px; font-size: clamp(15px, 1.25vw, 18px); gap: 9px; }
   .about-intro, .about-session, .about-compat {
     grid-template-columns: 1fr 1.08fr;
     gap: clamp(34px, 6vw, 90px);
@@ -355,22 +357,22 @@ body:has(.about-page, .membership-page) { min-width: 0; }
   align-items: center;
 }
 .about-content [role="tabpanel"] .about-overture {
-  background: #101421;
-  color: #ffc257;
+  background: var(--cover, #101421);
+  color: var(--gold, #ffc257);
   gap: 0;
   > div { padding: clamp(24px, 4vw, 60px); }
-  p { color: #fff3dd; margin: 18px 0 0; text-wrap: pretty; }
+  p { color: var(--light, #fff3dd); margin: 18px 0 0; text-wrap: pretty; }
   h2 { color: inherit; }
   .about-detail { height: 100%; object-fit: cover; }
 }
 .about-content #vision {
-  h2 { color: #ff906c; }
+  h2 { color: var(--rose, #ff906c); }
   .about-duet p { margin: 0; line-height: 1.65; }
   .about-duet + .about-duet {
-    background: #c2ebd9;
+    background: var(--tint, #c2ebd9);
     gap: 0;
-    p { color: #12362f; padding: clamp(22px, 3.3vw, 48px); }
-    p:first-child { background: #101421; color: #fff3dd; align-content: center; align-self: stretch; }
+    p { color: var(--ink, #12362f); padding: clamp(22px, 3.3vw, 48px); }
+    p:first-child { background: var(--cover, #101421); color: var(--light, #fff3dd); align-content: center; align-self: stretch; }
   }
   .about-coda {
     max-width: 43ch;
@@ -383,8 +385,8 @@ body:has(.about-page, .membership-page) { min-width: 0; }
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #ffb231;
-      box-shadow: -20px 0 #e64b27, 20px 0 #219c84;
+      background: var(--gold, #ffb231);
+      box-shadow: -20px 0 var(--rose, #e64b27), 20px 0 var(--teal, #219c84);
       margin: 0 auto 20px;
     }
   }
@@ -401,7 +403,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
   margin-top: .32em;
   width: 2.4em;
   height: .12em;
-  background: linear-gradient(100deg, #ff906c 45%, #ffbf58 45% 75%, #62cbae 75%);
+  background: linear-gradient(100deg, var(--rose, #ff906c) 45%, var(--gold, #ffbf58) 45% 75%, var(--teal, #62cbae) 75%);
   transform: skewX(-14deg);
   transform-origin: left;
 }
@@ -417,10 +419,10 @@ body:has(.about-page, .membership-page) { min-width: 0; }
   }
   .about-story h2[data-intro]::after { animation: palette-stroke .72s cubic-bezier(.18,.75,.24,1); }
   .about-coda[data-intro]::before { animation: coda-bounce .64s ease-out; }
-  .about-tabs button svg { transition: transform .18s ease-out; }
-  .about-tabs button:focus-visible svg { transform: translateY(-2px) rotate(-8deg); }
+  .about-tabs :is(button, a) svg { transition: transform .18s ease-out; }
+  .about-tabs :is(button, a):focus-visible svg { transform: translateY(-2px) rotate(-8deg); }
   @media (hover: hover) {
-    .about-tabs button:hover svg { transform: translateY(-2px) rotate(-8deg); }
+    .about-tabs :is(button, a):hover svg { transform: translateY(-2px) rotate(-8deg); }
   }
 }
 @keyframes vinyl-spin { from { transform: rotate(-360deg); } to { transform: rotate(0); } }
@@ -459,7 +461,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
  position:relative;
  isolation:isolate;
  overflow:hidden;
- background:linear-gradient(115deg,#101421 25%,#152d42 59%,#f25334 90%);
+ background:linear-gradient(115deg,var(--cover, #101421) 25%,var(--shade, #152d42) 59%,var(--rose, #f25334) 90%);
  >div {position:relative;z-index:1;}
  .about-vinyl {position:relative;width:82%;justify-self:end;overflow:visible;}
 }
@@ -474,7 +476,7 @@ body:has(.about-page, .membership-page) { min-width: 0; }
 }
 @media(max-width:759px){
  .about-content [role="tabpanel"] .about-overture {
-  background:linear-gradient(155deg,#101421 42%,#164457 72%,#ef462b);
+  background:linear-gradient(155deg,var(--cover, #101421) 42%,var(--shade, #164457) 72%,var(--rose, #ef462b));
   .about-vinyl {width:85%;margin-top:3%;margin-bottom:3%;}
  }
  .overture-light {inset:30% 0 0;mask-image:linear-gradient(transparent 10%,#0003 32%,#000 61%);}
@@ -512,10 +514,10 @@ body:has(.about-page, .membership-page) { min-width: 0; }
 .about-content #why-jazzbook .why-jazz {
   --space: clamp(22px, 3.6vw, 52px);
   display:grid; gap:var(--space);
-  small {display:block;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:#aa3017;margin-bottom:14px;}
+  small {display:block;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:var(--note, #aa3017);margin-bottom:14px;}
   header,.why-example,.why-notes,.why-people,.why-plans {display:grid;gap:var(--space);}
   header,.why-plans {background:var(--ink);color:var(--paper);align-items:center;overflow:hidden;border-radius:18px;
-    p {color:#ede5d8;}
+    p {color:var(--light, #ede5d8);}
   }
   header {
     gap:0;
@@ -543,29 +545,29 @@ body:has(.about-page, .membership-page) { min-width: 0; }
       &:hover span {background:var(--paper);}
     }
     figcaption {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;margin-top:10px;}
-    a {color:#263884;text-decoration:underline;text-underline-offset:4px;}
+    a {color:var(--link, #263884);text-decoration:underline;text-underline-offset:4px;}
   }
   .why-example {align-items:center;}
   .why-phrase {
-    background:linear-gradient(120deg,#27376b,#18162c 72%);color:white;padding:6% 6% 0;border-radius:15px;
+    background:linear-gradient(120deg,var(--shade, #27376b),var(--cover, #18162c) 72%);color:var(--light, white);padding:6% 6% 0;border-radius:15px;
     >div:first-child {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:clamp(18px,3.1vw,44px);letter-spacing:-.04em;}
-    strong {color:#ff94ae;border-inline:1px solid #ffffff54;}
+    strong {color:var(--rose, #ff94ae);border-inline:1px solid var(--divider, #ffffff54);}
     .why-scale {text-align:center;font-weight:700;color:var(--teal);margin:5% 0;font-size:clamp(15px,1.7vw,24px);}
-    b {padding:.2em .5em;background:#ff94ae;color:var(--ink);border-radius:.4em;}
+    b {padding:.2em .5em;background:var(--rose, #ff94ae);color:var(--ink);border-radius:.4em;}
     svg {display:block;width:100%;height:auto;}
   }
   .why-people {margin-top:26px;
     article {border-top:4px solid var(--vermillion);padding-top:18px;}
-    article:nth-child(2){border-color:#258676;}
-    article:last-child{border-color:#354ab5;}
+    article:nth-child(2){border-color:var(--teal, #258676);}
+    article:last-child{border-color:var(--wash, #354ab5);}
     h4 {font-size:21px;line-height:1.2;letter-spacing:-.03em;margin:10px 0 0;}
   }
   .why-notes {border-top:1px solid var(--rule);padding-top:var(--space);
-    a {display:inline-block;margin:12px 18px 0 0;font-weight:bold;text-decoration:underline;text-underline-offset:4px;color:#263884;}
+    a {display:inline-block;margin:12px 18px 0 0;font-weight:bold;text-decoration:underline;text-underline-offset:4px;color:var(--link, #263884);}
   }
-  .why-plans {padding:var(--space);background:linear-gradient(115deg,#111625 48%,#184f56);
+  .why-plans {padding:var(--space);background:linear-gradient(115deg,var(--cover, #111625) 48%,var(--shade, #184f56));
     a {justify-self:start;text-decoration:none;}
-    p:last-child {color:#addfd4;font-size:15px;}
+    p:last-child {color:var(--light, #addfd4);font-size:15px;}
   }
   @media(min-width:701px){
     header,.why-example,.why-notes {grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -575,9 +577,25 @@ body:has(.about-page, .membership-page) { min-width: 0; }
 }
 @media(max-width:1090px){
   .about-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;
-    button {min-height:48px;overflow-wrap:anywhere;}
+    :is(button, a) {min-height:48px;overflow-wrap:anywhere;}
   }
 }
 @media(max-width:670px){
   .about-tabs {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+// Foreground pairs on photography and art stay independent of page polarity.
+[data-player-theme] {
+  --glow: color-mix(in srgb, var(--wash) 12%, transparent);
+  --divider: color-mix(in srgb, var(--light) 38%, transparent);
+  .about-cover, .about-guide, .membership-cover, .why-jazz header, .why-plans {
+    background-color: var(--cover);
+    color: var(--light);
+  }
+  .about-features article svg, .about-hero .button, .why-scale b, .why-jazz .why-video .why-video-poster span,
+  .why-plans .button {color: var(--cover);}
+  .why-jazz .why-video .why-video-poster:hover span {background: var(--gold);}
+  .about-poster, .about-guide img, .membership-cover img {mix-blend-mode: luminosity; opacity: .68;}
+  .about-hero-copy {text-shadow: 0 1px 6px var(--cover);}
+  .about-hero-copy .button {text-shadow: none;}
 }

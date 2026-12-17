@@ -335,6 +335,28 @@
       ],
       "notes": "Applied dominants and temporary tonics.",
       "sampleUrls": []
+    },
+    {
+      "id": "FISHER-INTERMEDIATE",
+      "title": "Complete Jazz Guitar Method: Intermediate Jazz Guitar",
+      "authors": [
+        "Jody Fisher"
+      ],
+      "url": "https://books.google.com/books?id=d6ikSHxyDvgC",
+      "edition": "Alfred Music, 96 pages",
+      "reviewedOn": "2026-12-17",
+      "status": "Google Books description and contents reviewed",
+      "kind": "method book preview",
+      "reviewedSections": [
+        "Overview of ii–V–I and solo lines",
+        "Contents: Diatonic Arpeggios (p. 12), Chord Connections (pp. 62, 70)"
+      ],
+      "supportedRuleIds": [
+        "H03",
+        "H16"
+      ],
+      "notes": "Pedagogical context for linking chord tones across a phrase. The preview does not establish specific chord-scale rankings.",
+      "sampleUrls": []
     }
   ],
   "rules": [
@@ -359,7 +381,8 @@
       "id": "H03",
       "policy": "Recognize major/minor ii–V–I by root motion and chord families; infer a local arrival, not a proven modulation.",
       "sourceIds": [
-        "OMT-CAD"
+        "OMT-CAD",
+        "FISHER-INTERMEDIATE"
       ],
       "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
@@ -478,7 +501,8 @@
       "sourceIds": [
         "BERKLEE-CROOK",
         "AEB-HANDBOOK",
-        "BAKER-BOOK"
+        "BAKER-BOOK",
+        "FISHER-INTERMEDIATE"
       ],
       "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },

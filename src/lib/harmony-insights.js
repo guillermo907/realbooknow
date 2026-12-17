@@ -1,10 +1,11 @@
+import {measureTiming} from './measure-timing.js';
 import {buildPlan} from './plan.js';
 import {parseChart} from './parser.js';
 import {mod,transposeChord} from './chords.js';
 import {harmonyPitch as pitch,teachingChord,keyInfo,degreeOf,shiftedKey,tones,degreeNote,MATERIALS,MATERIAL_NAMES} from './harmony-theory.js';
 import {detectHarmonyProgressions,sharedTonality} from './harmony-progressions.js';
 
-export const HARMONY_VERSION=6;
+export const HARMONY_VERSION=7;
 const cache=new Map(),MAX_CACHE=3,MAX_CACHED_WEIGHT=2000,MAX_EVENTS=16000;
 const msg=(text,params={})=>({text,params});
 const rootDistance=(a,b)=>a&&b?mod(a.pc-b.pc):null;
@@ -13,25 +14,58 @@ const tonicQuality=c=>c&&['major','major-triad','minor','minor-major'].includes(
 const roman=(c,key)=>{const d=degreeOf(c.root,key);let r=d.text;if(minor(c)||c.dim)r=r.toLowerCase();return r+(c.half?'ø7':c.dim?'°'+(c.degrees.includes('bb7')?'7':''):c.major?'maj7':c.degrees.includes('b7')?'7':c.sus?'sus':'');};
 const rules=(...ids)=>[...new Set(ids)];
 
+// Look through a repeated ii–V or a change in dominant tension, never
+// through a rest. The immediate next chord still drives voice leading.
+function cadenceTarget(events,index,context){
+ const v=events[index]?.chord;
+ if(!v?.dominant)return null;
+ let cursor=context.next[index];
+ for(let pass=0;pass<8;pass++){
+  const c=events[cursor]?.chord;
+  if(!c?.supported)return null;
+  if([1,7].includes(rootDistance(v,c)))return c;
+  if(c.dominant&&c.pc===v.pc){cursor=context.next[cursor];continue;}
+  const next=context.next[cursor],repeat=events[next]?.chord;
+  // A dominant may turn into the related ii before its target V arrives.
+  if(c.minor&&c.pc===v.pc&&repeat?.supported&&repeat.dominant&&rootDistance(v,repeat)===7)return repeat;
+  if(minor(c)&&[1,7].includes(rootDistance(c,v))&&repeat?.supported&&repeat.dominant&&repeat.pc===v.pc){
+   cursor=context.next[next];continue;
+  }
+  return null;
+ }
+ return null;
+}
+
 function interpretation(events,i,key,style,context){
  const e=events[i],c=e.chord,k=keyInfo(key),globalDegree=c?.supported?roman(c,key):null;
  const base={globalKey:key,localKey:null,globalDegree,label:'Unsupported',function:'unsupported',confidence:'unsupported',evidence:[],alternatives:[],rules:['H01','H15']};
  if(!c?.supported){base.why=msg(e.type==='nc'?'N.C. suspends the harmony; no chord-scale recommendation is inferred.':'This symbol is not supported by the teaching engine.');return base;}
  // Do not bridge N.C. A held/rearticulated chord is one harmonic span for function.
  const ni=context.next[i],pi=context.previous[i];
- const n=events[ni]?.chord,p=events[pi]?.chord,nn=events[context.next[ni]]?.chord;
+ const n=events[ni]?.chord,p=events[pi]?.chord;
  const d=mod(c.pc-pitch(k.root)),nextToTonic=n?.pc===pitch(k.root)&&tonicQuality(n);
  const set=(fn,label,why,confidence='supported',localKey=null,ids=['H02'])=>({...base,function:fn,label,why:msg(why),confidence,localKey,rules:rules(...base.rules,...ids),evidence:[]});
  let a;
- if(c.dominant&&n?.supported&&rootDistance(c,n)===7){
+ const target=c.dominant?cadenceTarget(events,i,context):n?.dominant&&minor(c)?cadenceTarget(events,ni,context):null;
+ const localTarget=target&&target.root+(minor(target)?'-':'');
+ const appliedDegree=target&&roman(target,key).replace(/maj7|ø7|7|sus/g,'');
+ if(c.dominant&&target&&target!==n&&rootDistance(c,target)===7){
+  const home=target.pc===pitch(k.root);
+  a=set(home?'dominant':'secondary-dominant','V7'+(home?'':'/'+appliedDegree),'The resolution is delayed. Follow the third and seventh of the dominant toward the eventual arrival.','plausible',localTarget,['H03','H04','H12']);
+ }else if(c.dominant&&n?.supported&&rootDistance(c,n)===7){
   const isGlobal=n.pc===pitch(k.root),target=roman(n,key).replace(/maj7|ø7|7|sus/g,''),suffix=c.quality.replace(/^7/,'');
   a=set(isGlobal?'dominant':'secondary-dominant',isGlobal?'V7'+suffix:'V7'+suffix+'/'+target,'The dominant root falls a fifth to the next harmony. Its third and seventh can resolve into the target chord.','supported',n.root+(minor(n)?'-':''),['H03','H04','H12']);
   if(n.dominant){a.function='dominant-chain';a.why=msg('Successive dominant chords move by descending fifths; this chord points to the next dominant rather than establishing a new tonic.');}
- }else if((c.minor||c.half)&&n?.dominant&&rootDistance(n,c)===5&&((nn?.supported&&rootDistance(n,nn)===7&&tonicQuality(nn))||d===2)){
-  const destination=nn?.supported&&rootDistance(n,nn)===7&&tonicQuality(nn)?nn:null;
-  a=destination?set('predominant',c.half?'iiø7':'ii7','The minor-type chord leads to a dominant and then a local tonic: a ii–V–I cadence.','supported',destination.root+(minor(destination)?'-':''),['H03']):set('predominant',c.half?'iiø7':'ii7','This chord is the diatonic second-degree predominant in the declared key; a following dominant would strengthen the reading.','supported',key,['H03']);
- }else if(c.dominant&&n?.supported&&rootDistance(c,n)===1){
-  a=set('tritone-substitution','subV7','A dominant a semitone above its target can substitute for the dominant a fifth above that target. Follow the descending bass and shared tritone.','plausible',n.root+(minor(n)?'-':''),['H05','H12']);
+ }else if(minor(c)&&n?.dominant&&target?.dominant&&rootDistance(c,target)===7&&rootDistance(n,target)===1){
+  a=set('predominant',c.half?'iiø7':'ii7','A substitute dominant approaches V from a semitone above. Hear the underlying ii–V motion.','plausible',degreeNote(target.root,'4'),['H03','H05','H12']);
+ }else if(minor(c)&&n?.dominant&&target&&rootDistance(c,target)===2){
+  a=set('predominant',c.half?'iiø7':'ii7',rootDistance(n,target)===1?
+   'The predominant leads through a substitute dominant a semitone above the tonic. Hear the descending bass and the voice-leading into the arrival.':
+   'The minor-type chord leads to a dominant and then a local tonic: a ii–V–I cadence.','supported',localTarget,['H03','H12']);
+ }else if(minor(c)&&n?.supported&&n.dominant&&rootDistance(n,c)===5&&d===2){
+  a=set('predominant',c.half?'iiø7':'ii7','This chord is the diatonic second-degree predominant in the declared key; a following dominant would strengthen the reading.','supported',key,['H03']);
+ }else if(c.dominant&&target&&rootDistance(c,target)===1){
+  a=set('tritone-substitution','subV7'+(target.pc===pitch(k.root)?'':'/'+appliedDegree),'A dominant a semitone above its target can substitute for the dominant a fifth above that target. Follow the descending bass and shared tritone.',p?.supported&&minor(p)&&rootDistance(p,target)===2?'supported':'plausible',localTarget,['H05','H12']);
  }else if(c.dominant&&nextToTonic&&d===10){
   a=set('backdoor','bVII7 → I','The flat-seventh dominant moves up a whole step to the tonic. This is a backdoor reading, strengthened by a preceding minor iv chord.','plausible',key,['H05']);
   if(p?.minor&&rootDistance(p,{pc:pitch(k.root)})===5)a.confidence='supported';
@@ -41,7 +75,7 @@ function interpretation(events,i,key,style,context){
   a=set(ascending?'leading-tone-diminished':shared?'common-tone-diminished':'diminished',ascending?'vii°/target':shared?'Common-tone °':'Diminished',ascending?'The diminished root rises by semitone into the next chord; treat it as a leading-tone approach.':shared?'Shared tones with the next harmony suggest a common-tone diminished interpretation. Several functional readings remain possible.':'The diminished sonority is clear, but its harmonic role is not established by the available neighbors.',ascending?'supported':'tentative',ascending?n.root+(minor(n)?'-':''):null,['H08']);
  }else if(c.sus){
   a=set('suspended',globalDegree,'The suspension is a defining tone. Keep it audible; the chord symbol does not authorize replacing it with a major third.','supported',null,['H09']);
- }else if(p?.dominant&&rootDistance(p,c)===7&&tonicQuality(c)){
+ }else if(p?.supported&&p.dominant&&[7,1].includes(rootDistance(p,c))&&tonicQuality(c)){
   a=set('tonic',c.pc===pitch(k.root)?globalDegree:'Local '+(minor(c)?'i':'I'),'The preceding dominant resolves here, supporting a local tonic arrival. A local cadence alone does not prove a lasting modulation.','supported',c.root+(minor(c)?'-':''),['H03']);
  }else if(/blues/i.test(style)&&c.dominant&&[0,5,7].includes(d)){
   a=set('blues',d===0?'I7':d===5?'IV7':'V7','In this declared blues setting, dominant quality can be a tonic or subdominant color rather than a demand to resolve by fifth.','plausible',key,['H07']);
@@ -89,7 +123,7 @@ function playingOptions(c,a,n){
   const degrees=MATERIALS[id],notes=tones(c.root,degrees),pcs=notes.map(t=>t.pc);
   // Arpeggios/pentatonics may be useful subsets. A full scale must retain the
   // written defining tones and explicit alterations; a missing fifth is conditional.
-  if(c.sus&&notes.some(t=>t.degree==='3'))return;
+  if(c.sus&&!c.degrees.includes('3')&&notes.some(t=>t.degree==='3'))return;
   const missing=c.chordTones.filter(t=>!pcs.includes(t.pc));
   const subset=id.includes('Pentatonic')||id==='blues';
   if(!subset&&missing.some(t=>t.degree!=='5'))return;
@@ -105,19 +139,30 @@ function playingOptions(c,a,n){
  };
  const modal=a.function==='modal-minor',d=degreeOf(c.root,a.globalKey),minorKey=keyInfo(a.globalKey).minor;
  if(c.family==='major'||c.family==='major-triad'){
+  if(c.explicit.includes('#5'))add('lydianAugmented');
   if(d.number===4&&!d.alter&&!minorKey){add('lydian');add('ionian','conditional','color','intermediate','The natural fourth may conflict with the major third or the local key. Use it as a moving tone and check the melody.');}
   else{add('ionian');add('lydian','alternative','bright','intermediate','The sharp eleventh changes the diatonic fourth; confirm melody and accompaniment.');}
   add('majorPentatonic','direct','settled','basic');
  }else if(c.family==='minor'){
   if(a.function==='tonic'&&keyInfo(a.localKey||a.globalKey).minor){add('aeolian');add('dorian','alternative');}
+  else if(a.function==='predominant'&&a.localKey&&pitch(keyInfo(a.localKey).root)===mod(c.pc-2)){add('dorian');add('aeolian','alternative');}
   else if(!modal&&d.number===3&&!d.alter&&!minorKey){add('phrygian');add('dorian','conditional');}
   else if(!modal&&d.number===6&&!d.alter&&!minorKey){add('aeolian');add('dorian','alternative');}
   else {add('dorian');add('aeolian','alternative');}
   add('minorPentatonic','direct','settled','basic');
  }else if(c.family==='minor-major'){add('melodicMinor');add('harmonicMinor','alternative','tense');}
  else if(c.half){add('locrian');add('locrian2','alternative','bright');}
- else if(c.dim&&c.degrees.includes('bb7'))add('wholeHalf','direct','tense');
- else if(c.sus){add('susPentatonic','direct','settled','basic');}
+ else if(c.family==='augmented')add('wholeTone');
+ else if(c.dim)add('wholeHalf','direct','tense');
+ else if(c.sus){
+  if(c.degrees.includes('3'))add('mixolydian');
+  else if(c.explicit.includes('b9'))add('susB9');
+  else if(c.explicit.includes('b13'))add('susB13');
+  else {
+   add('susPentatonic','direct','settled','basic');
+   if(c.degrees.includes('13'))add('dorian','alternative');
+  }
+ }
  else if(c.dominant){
   if(c.explicit.includes('b9')){
    if(minor(n)||c.explicit.includes('b13')){add('phrygianDominant','direct','tense');add('halfWhole','alternative','tense','advanced');}
@@ -125,10 +170,34 @@ function playingOptions(c,a,n){
    add('altered','advanced','tense','advanced');
   }
   else if(c.alt){add('altered','direct','tense','advanced');}
-  else if(c.explicit.includes('#5')){add('wholeTone','direct','tense');add('altered','advanced','tense','advanced');}
-  else if(a.function==='tritone-substitution'||a.function==='backdoor'||c.explicit.includes('#11')){add('lydianDominant');add('mixolydian','alternative');add('altered','advanced','tense','advanced');}
+  else if(c.explicit.includes('b13')){add('mixolydianB6');add('phrygianDominant','alternative');add('altered','advanced','tense','advanced');}
+  else if(c.explicit.includes('#5')||c.explicit.includes('b5')&&!c.explicit.includes('#9')){add('wholeTone','direct','tense');add('altered','advanced','tense','advanced');}
+  else if(a.function==='tritone-substitution'||a.function==='backdoor'||c.explicit.includes('#11')||c.explicit.includes('b5')){add('lydianDominant');add('mixolydian','alternative');add('altered','advanced','tense','advanced');}
   else{if(minor(n)){add('phrygianDominant','direct','tense');add('mixolydian','alternative');}else{add('mixolydian');if(minorKey)add('phrygianDominant','alternative','tense');}add('halfWhole','advanced','tense','advanced');add('altered','advanced','tense','advanced');}
   if(a.function==='blues')add('blues','conditional','tense','intermediate','The minor third is an expressive blue note against a major third. Resolve or inflect it deliberately; this is not a literal chord-tone match.');
+ }
+ // Try compatible alternatives before a conditional fit that omits the fifth.
+ if(c.dominant&&!c.alt&&!options.some(o=>o.type==='scale'&&o.fit==='direct')){
+  for(const id of ['halfWhole','lydianDominant','wholeTone','phrygianDominant','altered']){
+   if(!options.some(o=>o.id===id))add(id,'alternative','tense','advanced');
+  }
+ }
+ // Rare composite symbols may have no named mode. Keep every written
+ // pitch and fill open degrees from the nearest family without duplicating
+ // an altered degree. Do not call the resulting collection a standard mode.
+ if(!options.some(o=>o.type==='scale'&&o.id!=='blues'||o.id==='susPentatonic'&&c.chordTones.every(t=>o.notes.some(n=>n.pc===t.pc)))){
+  const family=c.sus?'susPentatonic':c.dim?'wholeHalf':c.half?'locrian':c.minor?'dorian':c.dominant?'mixolydian':'ionian';
+  const degrees=[...c.degrees],pitches=new Set(c.chordTones.map(t=>t.pc));
+  const number=d=>(parseInt(d.replace(/[b#]/g,''),10)-1)%7;
+  for(const t of tones(c.root,MATERIALS[family])){
+   if(pitches.has(t.pc)||degrees.some(d=>number(d)===number(t.degree)))continue;
+   if([1,11].some(delta=>pitches.has(mod(t.pc+delta))))continue;
+   degrees.push(t.degree);pitches.add(t.pc);
+  }
+  degrees.sort((x,y)=>mod(pitch(degreeNote(c.root,x))-c.pc)-mod(pitch(degreeNote(c.root,y))-c.pc));
+  const adjusted=make('adjusted',degrees,'scale','conditional','color','intermediate','Keep the written chord tones and use the extra notes only in passing.');
+  adjusted.name='Adjusted scale';
+  options.push(adjusted);
  }
  const primary=options.find(o=>o.type==='scale')||options[0];
  for(const o of options){o.comparedWith=primary.name;o.added=o.notes.filter(t=>!primary.notes.some(x=>x.pc===t.pc));o.omitted=primary.notes.filter(t=>!o.notes.some(x=>x.pc===t.pc));o.colors=o.notes.filter(t=>!c.chordTones.some(x=>x.pc===t.pc));}
@@ -144,27 +213,45 @@ function playingOptions(c,a,n){
 }
 
 function freeze(value){if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);for(const x of Object.values(value))freeze(x);}return value;}
-export function analyzeHarmony(song,{displayTranspose=0,spelling='auto',choruses=1,range=null,start=0}={}){
- const cacheKey=JSON.stringify([HARMONY_VERSION,song.chart,song.key,song.meter,song.style,displayTranspose,spelling,choruses,range,start]);
+// Read every printed change even when a form jump omits an ending or a
+// malformed navigation sign blocks playback. Never feed these visits to audio.
+function writtenVisits(parsed,song){
+ let meter=song.meter||[4,4];
+ const history=[];
+ return parsed.measures.flatMap((measure,index)=>{
+  meter=measure.meter||meter;
+  const beats=meter[0]*4/meter[1],rep=measure.events.find(e=>e.type.startsWith('repeat'));
+  const events=rep?(rep.type==='repeat2'?history.at(-2):null)||history.at(-1)||[]:measure.events;
+  if(!events.length)return [];
+  history.push(events);
+  return [{index,measure,chorus:0,events:measureTiming({...measure,events},meter).map(e=>({...e,beat:e.startFraction*beats,duration:e.durationFraction*beats}))}];
+ });
+}
+
+export function analyzeHarmony(song,{writtenOnly=false,displayTranspose=0,spelling='auto',choruses=1,range=null,start=0}={}){
+ const cacheKey=JSON.stringify([HARMONY_VERSION,writtenOnly,song.chart,song.key,song.meter,song.style,displayTranspose,spelling,choruses,range,start]);
  if(cache.has(cacheKey)){const hit=cache.get(cacheKey);cache.delete(cacheKey);cache.set(cacheKey,hit);return hit;}
  const key=shiftedKey(song.key||'C',displayTranspose,spelling),events=[],byEvent={},byOccurrence={},chordCache=new Map(),optionCache=new Map();let error=null;
  const parsed=parseChart(song.chart);let plan=[];
- try{plan=buildPlan(song,{choruses,range,start});}catch(e){error=e.message;}
+ try{plan=writtenOnly?writtenVisits(parsed,song):buildPlan(song,{choruses,range,start});}catch(e){error=e.message;}
  let last=null;
  for(const [barIndex,v] of plan.entries()){
   if(barIndex===0)last=v.priorSymbol;
   for(const [j,event] of v.events.entries()){
    if(events.length>=MAX_EVENTS){error='Harmony analysis exceeds the first-version event limit.';break;}
-   if(event.type==='nc')last=null;else if(event.symbol)last=event.symbol;
-   const id=`m${v.index}:e${j}`,barId=`${barIndex}:${v.index}:${v.chorus}`,occurrenceId=`${barId}:e${j}`;
+   if(event.type==='nc')last=null;else if(event.symbol){
+    const bass=/^W\/([A-G][#b]?)$/.exec(event.symbol);
+    last=bass&&last&&!last.startsWith('W/')?last.split('/')[0]+'/'+bass[1]:event.symbol;
+   }
+   const id=`m${v.index}:e${j}`,barId=(writtenOnly?'score:':'')+`${barIndex}:${v.index}:${v.chorus}`,occurrenceId=`${barId}:e${j}`;
    if(last&&!chordCache.has(last))chordCache.set(last,teachingChord(last,song.key||'C',displayTranspose,spelling));const chord=last?chordCache.get(last):null;
-   events.push({eventId:id,occurrenceId,barId,measure:v.index,eventIndex:j,chorus:v.chorus,visit:barIndex,type:event.type,symbol:last,displaySymbol:last?transposeChord(last,displayTranspose,song.key||'C',spelling):null,chord,beat:event.beat,duration:event.duration,phraseStart:j===0&&(barIndex===0||!!v.measure.section||plan[barIndex-1].index!==v.index-1||plan[barIndex-1].chorus!==v.chorus),writtenAlternate:event.alternate||null,repeatedMeasure:parsed.measures[v.index]?.events.some(e=>e.type.startsWith('repeat'))});
+   events.push({eventId:id,occurrenceId,barId,measure:v.index,eventIndex:j,chorus:v.chorus,visit:barIndex,type:event.type,symbol:last,displaySymbol:last?transposeChord(last,displayTranspose,song.key||'C',spelling):null,chord,beat:event.beat,duration:event.duration,startFraction:event.startFraction,durationFraction:event.durationFraction,phraseStart:j===0&&(barIndex===0||!!v.measure.section||plan[barIndex-1].index!==v.index-1||plan[barIndex-1].chorus!==v.chorus),writtenAlternate:event.alternate||null,repeatedMeasure:parsed.measures[v.index]?.events.some(e=>e.type.startsWith('repeat'))});
   }
   if(events.length>=MAX_EVENTS){if(barIndex<plan.length-1)error='Harmony analysis exceeds the first-version event limit.';break;}
  }
  const context={next:[],previous:[],counts:{},dominantTargets:new Set()};
  for(let i=events.length-1;i>=0;i--)context.next[i]=i+1<events.length&&events[i].chord?.symbol===events[i+1].chord?.symbol?context.next[i+1]:i+1;
- for(let i=0;i<events.length;i++){context.previous[i]=i>0&&events[i].chord?.symbol===events[i-1].chord?.symbol?context.previous[i-1]:i-1;const c=events[i].chord;if(c?.supported){context.counts[c.pc]=(context.counts[c.pc]||0)+1;if(c.dominant)context.dominantTargets.add(mod(c.pc-7));}}
+ for(let i=0;i<events.length;i++){context.previous[i]=i>0&&events[i].chord?.symbol===events[i-1].chord?.symbol?context.previous[i-1]:i-1;const c=events[i].chord;if(c?.supported){context.counts[c.pc]=(context.counts[c.pc]||0)+1;if(c.dominant){context.dominantTargets.add(mod(c.pc-7));const next=events[context.next[i]]?.chord;if(next?.supported&&rootDistance(c,next)===1)context.dominantTargets.add(next.pc);}}}
  for(const [i,event] of events.entries()){
   const a=interpretation(events,i,key,song.style||'',context),n=a.nextIndex==null?null:events[a.nextIndex]?.chord,optionKey=JSON.stringify([event.chord?.symbol,a.function,a.globalKey,a.localKey,n?.symbol]);
   if(!optionCache.has(optionKey))optionCache.set(optionKey,playingOptions(event.chord,a,n));
@@ -179,10 +266,12 @@ export function analyzeHarmony(song,{displayTranspose=0,spelling='auto',choruses
  }
  const analyzedEvents=Object.values(byOccurrence);
  const sharedTonalityGroups=sharedTonality(analyzedEvents);
- const result=freeze({sharedTonalityGroups,version:HARMONY_VERSION,key,events:analyzedEvents,byEvent,byOccurrence,...detectHarmonyProgressions(analyzedEvents),warnings:parsed.warnings,error,sourceKey:song.key||'C'});
+ const missing=!writtenOnly&&!range&&!start&&events.length<MAX_EVENTS&&parsed.measures.some((m,i)=>m.events.length&&!byEvent['m'+i+':e0']);
+ const written=missing?analyzeHarmony(song,{displayTranspose,spelling,writtenOnly:true}):null;
+ const result=freeze({written,sharedTonalityGroups,version:HARMONY_VERSION,key,events:analyzedEvents,byEvent,byOccurrence,...detectHarmonyProgressions(analyzedEvents),warnings:parsed.warnings,error,sourceKey:song.key||'C'});
  // Count retained musical structures, not just cache entries: six large form
  // graphs should not stay alive after a player tries several transpositions.
- const weight=value=>value.events.length+value.progressions.length*6+(value.sharedTonalityGroups?.length||0)*2;
+ const weight=value=>(value.written?weight(value.written):0)+value.events.length+value.progressions.length*6+(value.sharedTonalityGroups?.length||0)*2;
  if(weight(result)<=MAX_CACHED_WEIGHT){
   cache.set(cacheKey,result);
   let total=[...cache.values()].reduce((sum,value)=>sum+weight(value),0);

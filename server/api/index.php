@@ -40,6 +40,7 @@ try {
  if($action==='admin-site'){
   $u=require_user(true);$db=database();if($_SERVER['REQUEST_METHOD']==='GET')answer(site_row($db));write_request('PUT');$data=body();if(!is_int($data['revision']??null)||!is_array($data['site']??null))fail(422,'Missing site revision or settings.');$db->beginTransaction();$current=site_row($db,true);if($data['revision']!==$current['revision']){$db->rollBack();fail(409,'Site settings changed. Reload before saving again.');}$master=$u['masterAdmin']??false;
   $value=protect_all_panels_toggle($data['site'],$current['site'],$master);
+  $value=protect_about_theme($value,$current['site'],$master);
   $value=protect_welcome($value,$current['site'],$master);
   $value=protect_navbar_intensity($value,$current['site'],$master);
   $value=protect_room_gradient_settings($value,$current['site'],$master);
@@ -71,7 +72,7 @@ try {
   $sub=bounded_string($identity['sub']??null,255,'Google identity',true);$email=bounded_string($identity['email']??null,320,'email',true);$name=bounded_string($identity['name']??'',200,'name');
   $loginStage='account-database';
   $db=database();$id=register_google_user($db,$sub,$email,$name);session_regenerate_id(true);$_SESSION=['user_id'=>$id,'google_picture'=>google_picture($identity['picture']??''),'csrf'=>bin2hex(random_bytes(32)),'expires'=>time()+(config()['session_seconds']??604800)];
-  header('Location: '.base_url().(($o['return']??null)==='billing'?'/billing/?lang='.($o['lang']??'en'):'/'),true,303);exit;
+  header('Location: '.base_url().(($o['return']??null)==='billing'?'/plans/?lang='.($o['lang']??'en'):'/'),true,303);exit;
  }
  if($action==='logout'){write_request('POST');$_SESSION=[];$cookie=session_get_cookie_params();unset($cookie['lifetime']);setcookie(session_name(),'',array_merge($cookie,['expires'=>time()-3600]));session_destroy();answer(['ok'=>true]);}
  if($action==='library'){

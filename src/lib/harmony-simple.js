@@ -17,7 +17,7 @@ function centers(events,original){
  const changes=new Map();
  for(let i=1;i<events.length;i++){
   const c=events[i].chord,v=events[i-1].chord;
-  if(!c?.supported||!v?.dominant||(v.pc-c.pc+12)%12!==7)continue;
+  if(!c?.supported||!v?.dominant||![1,7].includes((v.pc-c.pc+12)%12))continue;
   const k=home(c.root+(c.minor?'-':''));
   if(!tonic(c,k))continue;
   const ii=events[i-2]?.chord;
@@ -74,6 +74,17 @@ export function simpleAnalysis(analysis){
   group.endMeasure=e.measure;
   group.eventIds.push(e.eventId);group.eventSymbols.push(e.displaySymbol);group.chords.push(e.displaySymbol);
   if(e.simple.changes.length||e.simple.focus)group.cues.push(e);
+ }
+ // A repeat can enter the same written chord from a different center.
+ // Retain its playback map without drawing a second label on the printed cell.
+ const alternate=new Set();
+ for(const e of events){
+  if(!e.simple||written.get(e.eventId).sharedTonality?.id===e.sharedTonality.id)continue;
+  const id='pass:'+e.sharedTonality.id+':'+e.eventId;
+  if(alternate.has(id))continue;
+  alternate.add(id);
+  groups.push({id,playbackOnly:true,tonality:e.sharedTonality,startMeasure:e.measure,endMeasure:e.measure,
+   eventIds:[e.eventId],eventSymbols:[e.displaySymbol],chords:[e.displaySymbol],cues:[e]});
  }
  const progressions=analysis.progressions.map(p=>({...p,steps:p.steps.map(e=>byOccurrence[e.occurrenceId]||e),strategies:[]}));
  return {...analysis,byEvent,byOccurrence,events,sharedTonalityGroups:groups,progressions,byProgression:Object.fromEntries(progressions.map(p=>[p.id,p]))};

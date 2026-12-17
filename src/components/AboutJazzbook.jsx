@@ -1,7 +1,7 @@
 import React from 'react';
 import AboutBenefits,{benefitsLabel} from './AboutBenefits.jsx';
 import AboutTabs from './AboutTabs.jsx';
-import AboutPrices from './AboutPrices.jsx';
+import PublicTheme from './PublicTheme.jsx';
 import AboutBackLink from './AboutBackLink.jsx';
 import AutumnLeavesGuideLink from './AutumnLeavesGuideLink.jsx';
 import ChartDirectoryLink from './ChartDirectoryLink.jsx';
@@ -17,43 +17,43 @@ function OvertureLight(){
   <svg viewBox="0 0 900 500" preserveAspectRatio="none">
    <defs>
     <linearGradient id="overture-spectrum" x1="0" y1=".8" x2=".88" y2=".18">
-     <stop stopColor="#101421"/><stop offset=".21" stopColor="#136270"/>
-     <stop offset=".34" stopColor="var(--teal)"/><stop offset=".46" stopColor="#ffdf87"/>
-     <stop offset=".59" stopColor="#ff9424"/><stop offset=".72" stopColor="var(--vermillion)"/>
-     <stop offset=".9" stopColor="#fb7580"/><stop offset="1" stopColor="#47285f"/>
+     <stop stopColor="var(--cover, #101421)"/><stop offset=".21" stopColor="var(--wash, #136270)"/>
+     <stop offset=".34" stopColor="var(--teal)"/><stop offset=".46" stopColor="var(--gold, #ffdf87)"/>
+     <stop offset=".59" stopColor="var(--gold, #ff9424)"/><stop offset=".72" stopColor="var(--vermillion)"/>
+     <stop offset=".9" stopColor="var(--rose, #fb7580)"/><stop offset="1" stopColor="var(--wash, #47285f)"/>
     </linearGradient>
     <linearGradient id="overture-edge" x2=".95" y2=".32">
-     <stop stopColor="#85ffef" stopOpacity="0"/><stop offset=".49" stopColor="#fff8bc"/>
-     <stop offset=".55" stopColor="#ffae32"/><stop offset="1" stopColor="#ff412c" stopOpacity="0"/>
+     <stop stopColor="var(--teal, #85ffef)" stopOpacity="0"/><stop offset=".49" stopColor="var(--light, #fff8bc)"/>
+     <stop offset=".55" stopColor="var(--gold, #ffae32)"/><stop offset="1" stopColor="var(--rose, #ff412c)" stopOpacity="0"/>
     </linearGradient>
    </defs>
    <path fill="url(#overture-spectrum)" d="M20 0H900V500H620Q165 360 20 0"/>
    <path fill="url(#overture-edge)" opacity=".7" d="M90 0C240 360 540 305 810 500H650C490 325 184 290 90 0"/>
-   <path fill="#fffbd3" opacity=".42" d="M135 0Q285 318 790 462Q272 290 135 0"/>
-   {Array.from({length:18},(_,i)=><path key={i} fill="none" stroke="#fff3be" strokeOpacity={.07+i%4*.035}
+   <path fill="var(--light, #fffbd3)" opacity=".42" d="M135 0Q285 318 790 462Q272 290 135 0"/>
+   {Array.from({length:18},(_,i)=><path key={i} fill="none" stroke="var(--light, #fff3be)" strokeOpacity={.07+i%4*.035}
     strokeWidth={i%3+1} d={`M${150+i*7} 0 Q${270+i*9} ${285-i*4} 828 495`}/>)}
   </svg>
   <svg viewBox="0 0 900 500" preserveAspectRatio="none">
    <defs>
     <linearGradient id="overture-flare" x1=".2" y1=".64" x2=".95" y2=".3">
-     <stop stopColor="#e03427" stopOpacity="0"/><stop offset=".34" stopColor="#ff5631"/>
-     <stop offset=".48" stopColor="#ffb439"/><stop offset=".505" stopColor="#fff6a1"/>
-     <stop offset=".56" stopColor="#ff8c2b"/><stop offset=".78" stopColor="#ef344b"/>
-     <stop offset="1" stopColor="#ff8ca2" stopOpacity="0"/>
+     <stop stopColor="var(--rose, #e03427)" stopOpacity="0"/><stop offset=".34" stopColor="var(--rose, #ff5631)"/>
+     <stop offset=".48" stopColor="var(--gold, #ffb439)"/><stop offset=".505" stopColor="var(--light, #fff6a1)"/>
+     <stop offset=".56" stopColor="var(--gold, #ff8c2b)"/><stop offset=".78" stopColor="var(--rose, #ef344b)"/>
+     <stop offset="1" stopColor="var(--rose, #ff8ca2)" stopOpacity="0"/>
     </linearGradient>
    </defs>
    <path fill="url(#overture-flare)" d="M145 0H835C735 235 602 280 900 500H535C726 240 309 286 145 0"/>
    <path fill="url(#overture-edge)" d="M222 0C390 260 833 110 650 500H552C791 132 382 290 222 0"/>
-   <path fill="#fffbc5" opacity=".7" d="M243 0C355 189 762 165 580 500C741 161 351 211 243 0"/>
+   <path fill="var(--light, #fffbc5)" opacity=".7" d="M243 0C355 189 762 165 580 500C741 161 351 211 243 0"/>
   </svg>
   <svg viewBox="0 0 900 500" preserveAspectRatio="none">
    <defs>
     <linearGradient id="overture-silk" x1=".16" y1=".86" x2=".72" y2=".13">
-     <stop stopColor="#35daba" stopOpacity="0"/>
-     <stop offset=".28" stopColor="#78ffe4" stopOpacity=".65"/>
-     <stop offset=".52" stopColor="#fff4ab"/>
-     <stop offset=".72" stopColor="#ffae57" stopOpacity=".55"/>
-     <stop offset="1" stopColor="#fe623c" stopOpacity="0"/>
+     <stop stopColor="var(--teal, #35daba)" stopOpacity="0"/>
+     <stop offset=".28" stopColor="var(--teal, #78ffe4)" stopOpacity=".65"/>
+     <stop offset=".52" stopColor="var(--light, #fff4ab)"/>
+     <stop offset=".72" stopColor="var(--gold, #ffae57)" stopOpacity=".55"/>
+     <stop offset="1" stopColor="var(--rose, #fe623c)" stopOpacity="0"/>
     </linearGradient>
    </defs>
    <path fill="url(#overture-silk)" opacity=".48" d="M30 0C140 385 450 65 750 500H810C490 35 260 370 30 0"/>
@@ -66,23 +66,23 @@ function Turntable(){
  return <svg className="about-detail about-vinyl" aria-hidden="true" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
  <defs>
   <linearGradient id="about-vinyl-shine" x2="1" y2=".6">
-   <stop stopColor="#090f1b"/><stop offset=".42" stopColor="#101421"/><stop offset=".52" stopColor="#35445a"/><stop offset=".65" stopColor="#101421"/>
+   <stop stopColor="var(--cover, #090f1b)"/><stop offset=".42" stopColor="var(--cover, #101421)"/><stop offset=".52" stopColor="var(--shade, #35445a)"/><stop offset=".65" stopColor="var(--cover, #101421)"/>
   </linearGradient>
  </defs>
  <g transform="translate(307 182)">
   <circle r="231" fill="url(#about-vinyl-shine)"/>
-  <g stroke="#fff1ce" fill="none" opacity=".4">
+  <g stroke="var(--light, #fff1ce)" fill="none" opacity=".4">
    <circle r="220"/><circle r="211"/><circle r="203"/><circle r="182"/><circle r="177"/><circle r="172"/><circle r="154"/><circle r="146"/><circle r="138"/><circle r="130"/><circle r="110"/><circle r="105"/>
   </g>
   <g className="about-record-label">
-  <circle r="83" fill="#f64c2b"/>
-  <path d="M-78 28A83 83 0 0 0 78-28Z" fill="#ffbf58"/>
-  <circle r="11" fill="#101421" stroke="#fff1ce" strokeWidth="5"/>
+  <circle r="83" fill="var(--rose, #f64c2b)"/>
+  <path d="M-78 28A83 83 0 0 0 78-28Z" fill="var(--gold, #ffbf58)"/>
+  <circle r="11" fill="var(--cover, #101421)" stroke="var(--light, #fff1ce)" strokeWidth="5"/>
   </g>
  </g>
- <path d="M554 -10L522 144L441 241" stroke="#101421" strokeWidth="22" fill="none"/>
- <path d="M554 -10L522 144L441 241" stroke="#fff1ce" strokeWidth="12" fill="none"/>
- <rect x="417" y="207" width="34" height="68" rx="4" fill="#fff1ce" transform="rotate(40 434 241)"/>
+ <path d="M554 -10L522 144L441 241" stroke="var(--cover, #101421)" strokeWidth="22" fill="none"/>
+ <path d="M554 -10L522 144L441 241" stroke="var(--light, #fff1ce)" strokeWidth="12" fill="none"/>
+ <rect x="417" y="207" width="34" height="68" rx="4" fill="var(--light, #fff1ce)" transform="rotate(40 434 241)"/>
 </svg>;
 }
 
@@ -102,11 +102,10 @@ export default function AboutJazzbook({locale='en'}){
   {id:'how-it-works',label:tr('How it works'),icon:'music'},
   {id:'why-jazzbook',label:benefitsLabel(locale),icon:'sax'},
   {id:'vision',label:tr('Vision'),icon:'spark'},
-  {id:'plans',label:tr('Plans'),icon:'list'},
   {id:'rights',label:tr('Rights & licensing'),icon:'score'},
   {id:'privacy',label:legal.privacy,icon:'shield'},
  ];
- return <div className="about-page"><main className="about-jazzbook" id="jazzbook-information">
+ return <div className="about-page"><PublicTheme/><main className="about-jazzbook" id="jazzbook-information">
   <header className="about-cover">
    <div className="about-top">
     <AboutBackLink href={studio} label={tr('Back to JazzCoda')}/>
@@ -131,7 +130,7 @@ export default function AboutJazzbook({locale='en'}){
    </div>
   </header>
   <div className="about-content">
-   <AboutTabs tabs={tabs} label={c.about}>
+   <AboutTabs tabs={tabs} label={c.about} plansHref={membershipPath('plans',locale)} plansLabel={tr('Plans')}>
     <div>
      <div className="about-overture">
       <OvertureLight/>
@@ -175,14 +174,7 @@ export default function AboutJazzbook({locale='en'}){
      </div>
      <p className="about-quote about-coda">{tr('You decide how far to go. Sometimes two colors are enough. Sometimes you want every shade you can find. How big your palette grows depends on what you want to paint.')}</p>
     </div>
-    <div>
-     <div className="about-intro"><h2>{tabs[3].label}</h2>
-      <p>{tr('Practice with the band for free. Choose how many songs you want to explore with Harmony Insights each day.')}</p>
-     </div>
-     <AboutPrices locale={locale}/>
-     <a className="button secondary" href={membershipPath('plans',locale)}>{tr('Compare plans')}<Icon name="chevron" size={17}/></a>
-    </div>
-    <div><h2>{tabs[4].label}</h2><p>{tr('JazzCoda’s source is available under PolyForm Noncommercial. Recordings and third-party components have their own licenses, and using the app does not grant rights to a composition or arrangement.')}</p>
+    <div><h2>{tabs[3].label}</h2><p>{tr('JazzCoda’s source is available under PolyForm Noncommercial. Recordings and third-party components have their own licenses, and using the app does not grant rights to a composition or arrangement.')}</p>
      <ul className="about-links"><li><a href={path+'#legal-public-license'}>{legal.source}</a></li>
       <li><a href={path+'#legal-public-commercial'}>{legal.commercial}</a></li>
       <li><a href={path+'#legal-public-credits'}>{legal.credits}</a></li>

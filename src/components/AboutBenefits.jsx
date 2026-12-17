@@ -94,10 +94,10 @@ function Phrase({keyName}){
   <div><span>Gmaj7</span><strong>E7♭9</strong><span>Am7</span></div>
   <div className="why-scale">{keyName} <b>+ G♯</b> → A</div>
   <svg viewBox="0 0 440 108">
-   {Array.from({length:11},(_,i)=><rect key={i} x={40*i+1} width="38" height="108" rx="4" fill={i===5?'#68d7b2':'#fff4df'}/>)}
-   {[1,2,4,5,6,8,9].map(i=><rect key={i} x={40*i-12} width="24" height="65" rx="3" fill={i===5?'#ff819e':'#10141f'}/>)}
-   <path d="M200 48 Q200 78 220 86" fill="none" stroke="#10141f" strokeWidth="2" strokeDasharray="3 3"/>
-   <circle cx="200" cy="48" r="5"/><circle cx="220" cy="86" r="5"/>
+   {Array.from({length:11},(_,i)=><rect key={i} x={40*i+1} width="38" height="108" rx="4" fill={i===5?'var(--teal, #68d7b2)':'var(--light, #fff4df)'}/>)}
+   {[1,2,4,5,6,8,9].map(i=><rect key={i} x={40*i-12} width="24" height="65" rx="3" fill={i===5?'var(--rose, #ff819e)':'var(--cover, #10141f)'}/>)}
+   <path d="M200 48 Q200 78 220 86" fill="none" stroke="var(--cover, #10141f)" strokeWidth="2" strokeDasharray="3 3"/>
+   <circle fill="var(--cover, #000)" cx="200" cy="48" r="5"/><circle fill="var(--cover, #000)" cx="220" cy="86" r="5"/>
   </svg>
  </div>;
 }

@@ -57,7 +57,7 @@ export function detectHarmonyProgressions(events){
  const add=(kind,label,start,length,key,closed,confidence='supported')=>{
   const selected=spans.slice(start,start+length),steps=selected.map(x=>x.event),members=selected.flatMap((x,i)=>closed&&i===selected.length-1?[x.event]:x.members),first=members[0],last=members.at(-1);
   const eventIds=[...new Set(members.map(x=>x.eventId))],writtenId=kind+':'+members.map(x=>x.eventId).join('>'),id=kind+':'+first.occurrenceId+'>'+last.occurrenceId;
-  const why=kind==='turnaround'?msg('The tonic moves through a sixth-degree harmony and ii toward V. Hear the whole span as a route back to the tonic; a dominant on VI adds a temporary pull toward ii.'):kind==='backdoor'?msg('The minor iv and flat-seventh dominant form one approach to the tonic. Their shared colors connect the phrase without a conventional V–I bass motion.'):kind==='tritone-cadence'?msg('The predominant leads through a substitute dominant a semitone above the tonic. Hear the descending bass and the voice-leading into the arrival.'):closed?msg('The predominant prepares the dominant; the dominant creates directed tension, and the tonic supplies the arrival. Shape one phrase across all three functions.'):msg('The minor-type predominant and dominant point toward a tonic that is not reached inside this bracket. Treat the destination as an expectation, not a confirmed arrival.');
+  const why=kind==='approach-v'?msg('A substitute dominant approaches V from a semitone above. Hear the underlying ii–V motion.'):kind==='turnaround'?msg('The tonic moves through a sixth-degree harmony and ii toward V. Hear the whole span as a route back to the tonic; a dominant on VI adds a temporary pull toward ii.'):kind==='backdoor'?msg('The minor iv and flat-seventh dominant form one approach to the tonic. Their shared colors connect the phrase without a conventional V–I bass motion.'):kind==='tritone-cadence'?msg('The predominant leads through a substitute dominant a semitone above the tonic. Hear the descending bass and the voice-leading into the arrival.'):closed?msg('The predominant prepares the dominant; the dominant creates directed tension, and the tonic supplies the arrival. Shape one phrase across all three functions.'):msg('The minor-type predominant and dominant point toward a tonic that is not reached inside this bracket. Treat the destination as an expectation, not a confirmed arrival.');
   const globalKey=first.interpretation.globalKey,k=keyInfo(key),global=keyInfo(globalKey),applied=harmonyPitch(k.root)!==harmonyPitch(global.root)||k.minor!==global.minor,targetDegree=degreeOf(k.root,globalKey).text;
   const p={id,writtenId,kind,label,key,globalKey,applied,targetDegree:k.minor?targetDegree.toLowerCase():targetDegree,closed,confidence,steps,members:members.map(x=>({eventId:x.eventId,occurrenceId:x.occurrenceId,measure:x.measure,eventIndex:x.eventIndex,visit:x.visit,chorus:x.chorus})),eventIds,firstOccurrenceId:first.occurrenceId,lastOccurrenceId:last.occurrenceId,startIndex:start,endIndex:start+length-1,startMeasure:first.measure,endMeasure:last.measure,why,strategies:strategies(steps,key,closed),rules:['H03','H04','H12','H14','H15','H17'],assumptions:[msg('No melody or performed voicing is available. Check these suggestions against what you hear.')]};
   if(!closed)p.assumptions.push(msg('The expected tonic is not present in this detected span.'));
@@ -71,7 +71,24 @@ export function detectHarmonyProgressions(events){
    add('turnaround',(minor(a)?'i':'I')+'–'+sixth+'–'+(c.half?'iiø':'ii')+'–V'+(closed?(minor(a)?'–i':'–I'):''),i,closed?5:4,a.root+(minor(a)?'-':''),closed,closed?'supported':'plausible');
   }
   if(!c?.supported)continue;
-  if(predominant(a)&&b.dominant&&tonic(c)&&relative(a,c.pc)===2&&[7,1].includes(relative(b,c.pc))){
+  // ii – (V) – subV/V – V – I. The chromatic approach resolves to
+  // the dominant, so the local target of the entire phrase is a fifth below.
+  if(predominant(a)&&b.dominant&&c.dominant){
+   const decorated=relative(b,a.pc)===5&&relative(c,b.pc)===1;
+   const sub=decorated?c:b,v=decorated?d:c,arrival=decorated?e:d;
+   if(v?.supported&&v.dominant&&relative(sub,v.pc)===1&&relative(v,a.pc)===5){
+    const closed=!!arrival?.supported&&tonic(arrival)&&relative(v,arrival.pc)===7;
+    const key=(closed?arrival.root:degreeNote(v.root,'4'))+((closed?minor(arrival):a.half)?'-':'');
+    add('approach-v',(a.half?'iiø':'ii')+(decorated?'–V':'')+'–subV/V–V'+(closed?(minor(arrival)?'–i':'–I'):''),i,3+Number(decorated)+Number(closed),key,closed,'plausible');
+   }
+  }
+  if(predominant(a)&&b.dominant&&tonic(c)&&relative(b,c.pc)===1&&relative(a,c.pc)===8){
+   add('tritone-cadence',(a.half?'♭viø':'♭vi')+'–subV–'+(minor(c)?'i':'I'),i,3,c.root+(minor(c)?'-':''),true,'plausible');
+  }
+  if(predominant(a)&&b.dominant&&c.dominant&&relative(a,c.pc)===2&&[1,7].includes(relative(b,c.pc))){
+   const sub=relative(b,c.pc)===1;
+   add(sub?'tritone-cadence':'ii-v',(a.half?'iiø':'ii')+'–'+(sub?'subV':'V')+'–I7',i,3,c.root,true,'plausible');
+  }else if(predominant(a)&&b.dominant&&tonic(c)&&relative(a,c.pc)===2&&[7,1].includes(relative(b,c.pc))){
    const sub=relative(b,c.pc)===1,mixed=(minor(c)&&!a.half)||(!minor(c)&&a.half);
    add(sub?'tritone-cadence':'ii-v-i',(a.half?'iiø':'ii')+'–'+(sub?'subV':'V')+'–'+(minor(c)?'i':'I'),i,3,c.root+(minor(c)?'-':''),true,mixed?'plausible':'supported');
   }else if(a.family==='minor'&&b.dominant&&tonic(c)&&!minor(c)&&relative(a,c.pc)===5&&relative(b,c.pc)===10)add('backdoor','iv–bVII–I',i,3,c.root,true);
@@ -82,6 +99,8 @@ export function detectHarmonyProgressions(events){
  const covered=[],cadenceCovered=[];for(let i=0;i<spans.length;i++){covered[i]=Math.max(covered[i-1]??-1,maxEndAt[i]);cadenceCovered[i]=Math.max(cadenceCovered[i-1]??-1,cadenceEndAt[i]);}
  for(let i=0;i<spans.length-1;i++){
   const a=spans[i].event.chord,b=spans[i+1].event.chord;
+  if(a?.supported&&b?.supported&&predominant(a)&&b.dominant&&relative(b,a.pc)===11&&(cadenceCovered[i]??-1)<i+1)
+   add('ii-subv',(a.half?'iiø':'ii')+'–subV',i,2,degreeNote(a.root,'b7')+(a.half?'-':''),false,'plausible');
   if(a?.supported&&b?.supported&&predominant(a)&&b.dominant&&relative(b,a.pc)===5&&(cadenceCovered[i]??-1)<i+1)add('ii-v',a.half?'iiø–V':'ii–V',i,2,degreeNote(b.root,'4')+(a.half?'-':''),false,'plausible');
  }
  // Prefer the largest coherent phrase as the visible bracket. Embedded
@@ -162,9 +181,9 @@ export function sharedTonality(events){
  };
  for(const [index,e] of events.entries()){
   const c=e.chord,a=e.interpretation;let shared=null;
-  if(c?.supported&&!c.alt&&!['unresolved','unsupported','blues','dominant-chain'].includes(a.function)){
+  if(c?.supported&&!c.alt&&!['unresolved','unsupported','blues','dominant-chain','tritone-substitution','backdoor'].includes(a.function)){
    const local=a.localKey&&a.localKey!==a.globalKey?a.localKey:null;
-   const keys=local&&a.function==='tonic'?[local,a.globalKey]:[a.globalKey,...(local?[local]:[])];
+   const keys=local&&['tonic','predominant'].includes(a.function)?[local,a.globalKey]:[a.globalKey,...(local?[local]:[])];
    if(a.function==='modal-interchange'&&!keyInfo(a.globalKey).minor)keys.push(keyInfo(a.globalKey).root+'-');
    for(const key of keys){
     // In a major passage, do not turn a secondary dominant into an automatic
