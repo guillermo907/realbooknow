@@ -1,6 +1,6 @@
-# Jazzbook third-party rights
+# JazzCoda third-party rights
 
-Jazzbook's source-available license applies only to original covered work owned by Guillermo López. It does not relicense third-party recordings, software, datasets, imported charts or prior releases. A commercial agreement with Guillermo cannot sell rights he does not own.
+JazzCoda's source-available license applies only to original covered work owned by Guillermo López. It does not relicense third-party recordings, software, datasets, imported charts or prior releases. A commercial agreement with Guillermo cannot sell rights he does not own.
 
 Complete assembled notices are generated at `public/legal/third-party-notices.txt`; `public/legal/dependency-inventory.json` records installed versions and declared licenses, including build tools. Generation also preserves Next.js's compiled dependency notices. This is an inventory, not legal certification. Missing standalone license texts are flagged rather than invented.
 

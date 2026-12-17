@@ -31,13 +31,28 @@ function chart_text(string $raw): string {
     return trim(strtr($text,['^'=>'maj','-'=>'m','h7'=>'m7b5','o7'=>'dim7',' x '=>' % ',' n '=>' N.C. ']),' |');
 }
 
+function chart_title_parts(string $title): array {
+    $name=trim(preg_replace('/\s*\(DGM\)(?:\s+\d+\b)?/i','',$title,-1,$alternate));
+    $name=preg_replace('/^(.+),\s+(The|An|A)$/i','$2 $1',$name);
+    return [$name!==''?$name:$title,$alternate>0];
+}
+
+function chart_context(array $song): string {
+    $key=$song['key']??'';
+    if(preg_match('/^([A-G])([b#]?)(-?)$/D',$key,$parts)){
+        $key=$parts[1].strtr($parts[2],['b'=>'♭','#'=>'♯']).($parts[3]==='-'?' minor':' major');
+    }
+    return implode(' · ',array_filter([$song['composer']??'',$key,$song['style']??'']));
+}
+
 function render_chart(string $template,array $song): string {
-    $name=trim(preg_replace('/\s*\(DGM\)/i','',$song['title']));
+    [$name,$alternate]=chart_title_parts($song['title']);
     $slug=$song['slug'];
-    $version=str_contains($slug,'--')?' · '.substr($slug,-8):(preg_match('/-(\d+)$/D',$slug,$match)?' · '.$match[1]:'');
-    $values=['JB_TITLE_TOKEN'=>$name.' Chord Chart'.$version.' | Jazzbook','JB_HEADING_TOKEN'=>$name,
-        'JB_DESCRIPTION_TOKEN'=>'Practice '.$name.$version.' in '.$song['key'].' with a '.($song['style']??'jazz').' backing track. Read the chords, transpose and loop sections in Jazzbook.',
-        'JB_SLUG_TOKEN'=>$slug,'JB_CHART_TOKEN'=>chart_text($song['chart'])];
+    $context=chart_context($song);
+    $edition=$alternate?' · Alternate chart':'';
+    $values=['JB_TITLE_TOKEN'=>$name.' Chords & Backing Track'.$edition.' | JazzCoda','JB_HEADING_TOKEN'=>$name.$edition,
+        'JB_DESCRIPTION_TOKEN'=>'Practice '.$name.' with a backing track. '.($context===''?'':$context.'. ').'View the chord progression, change the key and adjust the tempo.',
+        'JB_CONTEXT_TOKEN'=>$context,'JB_SLUG_TOKEN'=>$slug,'JB_CHART_TOKEN'=>chart_text($song['chart'])];
     $html=$flight=[];
     foreach($values as $k=>$v){
         $html[$k]=htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -54,12 +69,27 @@ function render_chart(string $template,array $song): string {
 function song_response(array $songs,string $path,string $base=''): never {
     $root=dirname(__DIR__);
     header('Cache-Control: public, max-age=0, must-revalidate');
-    if($path==='/sitemap.xml'){
+    $isDirectory=preg_match('~^/charts(?:/([1-9][0-9]{0,3}))?/?$~D',$path,$directory);
+    if($isDirectory||$path==='/sitemap.xml'){
         $xml=file_get_contents($root.'/sitemap.xml');
-        preg_match('~<loc>(https://[^/]+)~',$xml,$m);
-        $prefix=$m[1].$base.'/songs/';
+        if($xml===false||!preg_match('~<loc>(https://[^/]+)~',$xml,$m))throw new RuntimeException('Missing sitemap origin');
+        $origin=$m[1];
+    }
+    if($isDirectory){
+        $page=(int)($directory[1]??1);
+        $canonical=chart_directory_path($page);
+        if($path!==$canonical){
+            header('Location: '.$base.$canonical,true,301);
+            exit;
+        }
+        header('Content-Type: text/html; charset=utf-8');
+        render_chart_directory($songs,$page,$base,$origin);
+        exit;
+    }
+    if($path==='/sitemap.xml'){
+        $prefix=$origin.$base.'/songs/';
         $xml=preg_replace('~<url>\s*<loc>'.preg_quote($prefix,'~').'[^<]+</loc>\s*</url>\s*~','',$xml);
-        $lines='';
+        $lines='<url><loc>'.$origin.$base.chart_directory_path()."</loc></url>\n";
         foreach($songs as $song)$lines.='<url><loc>'.$prefix.$song['slug']."</loc></url>\n";
         header('Content-Type: application/xml; charset=utf-8');
         exit(str_replace('</urlset>',$lines.'</urlset>',$xml));

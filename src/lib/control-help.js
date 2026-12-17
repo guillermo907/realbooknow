@@ -1,7 +1,8 @@
 import spanish from './locales/control-help-es.json' with {type:'json'};
 import french from './locales/control-help-fr.json' with {type:'json'};
 import german from './locales/control-help-de.json' with {type:'json'};
-const translations={es:spanish,fr:french,de:german};
+import japanese from './locales/control-help-ja.json' with {type:'json'};
+const translations={es:spanish,fr:french,de:german,ja:japanese};
 export const CONTROL_HELP={
  pianoAttack:'50% is normal touch, with occasional firmer accents when the band intensifies. Lower values soften the pianist; higher values make short stabs and rhythmic pushes more aggressive. Held support, inner voices and ornaments stay softer. Changes enter on the next unscheduled bar.',
  pianoReverb:'Adds room ambience to the selected piano only. At 0%, no extra piano reverb is added. It is independent of Drum room reverb in Levels, preserves the dry attack, and changes live without replanning the music.',

@@ -2,10 +2,11 @@
 import React,{useEffect,useState} from 'react';
 
 const messages={
- en:['Loading Jazzbook…','Jazzbook couldn’t load.','Try again'],
- es:['Cargando Jazzbook…','No se pudo cargar Jazzbook.','Reintentar'],
- fr:['Chargement de Jazzbook…','Impossible de charger Jazzbook.','Réessayer'],
- de:['Jazzbook wird geladen…','Jazzbook konnte nicht geladen werden.','Erneut versuchen']
+ en:['Loading JazzCoda…','JazzCoda couldn’t load.','Try again'],
+ es:['Cargando JazzCoda…','No se pudo cargar JazzCoda.','Reintentar'],
+ fr:['Chargement de JazzCoda…','Impossible de charger JazzCoda.','Réessayer'],
+ ja:['JazzCodaを読み込み中…','JazzCodaを読み込めませんでした。','もう一度試す'],
+ de:['JazzCoda wird geladen…','JazzCoda konnte nicht geladen werden.','Erneut versuchen']
 };
 
 // Keep the server-rendered overview or chord chart available without JavaScript.
@@ -22,7 +23,7 @@ export default function StudioBoot({children,locale='en'}){
   {failed?<div className="seo-retry" role="alert">{error} <button className="button secondary" onClick={()=>location.reload()}>{retry}</button></div>:
    <div className="studio-intro" role="status">
     <div className="studio-disc" aria-hidden="true"><i/></div>
-    <strong aria-hidden="true">Jazzbook</strong>
+    <strong aria-hidden="true">JazzCoda</strong>
     <span>{loading}</span>
    </div>}
   {children}

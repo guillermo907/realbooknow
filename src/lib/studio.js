@@ -16,7 +16,16 @@ import {SAMPLE_MAP} from './sample-map.js';
 import calibration from './sample-calibration.json' with {type:'json'};
 // Recorded instruments, hosted with the app. See /audio/studio-v1/CREDITS.md.
 const BASE=(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/audio/studio-v1/';
-let bankPromise,extraManifestPromise;
+let bankPromise,extraManifestPromise,paletteCache;
+function openPaletteCache(){
+ return paletteCache??=(async()=>{
+  try{return await globalThis.caches?.open('jazzbook-palette-dynamics-20261125');}catch{return undefined;}
+ })();
+}
+function extraManifest(){
+ return extraManifestPromise??=openPaletteCache().then(cache=>readInstrumentManifest(EXTRA_BASE+'manifest.json',cache))
+  .catch(error=>{extraManifestPromise=undefined;throw error;});
+}
 const contextLoads=new WeakMap();
 const EXTRA_BASE=(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/audio/studio-v2/';
 async function responseFor(url,cache){
@@ -33,13 +42,28 @@ async function readInstrumentManifest(url,cache){
  try{const manifest=await(await responseFor(url,cache)).json();if(!manifest?.instruments||typeof manifest.instruments!=='object')throw Error('Invalid instrument list');return manifest;}
  catch(error){throw Error('Instrument list failed: '+url+' — '+error.message);}
 }
+// Allow network requests to overlap without multiplying simultaneous AAC decodes.
+const decoders=new WeakMap();
+function limitedDecoder(context,limit){
+ if(decoders.has(context))return decoders.get(context);
+ let running=0;
+ const waiting=[];
+ const decoder={async decodeAudioData(bytes){
+  if(running>=limit)await new Promise(resolve=>waiting.push(resolve));
+  else running++;
+  try{return await context.decodeAudioData(bytes);}
+  finally{if(waiting.length)waiting.shift()();else running--;}
+ }};
+ decoders.set(context,decoder);
+ return decoder;
+}
 export async function loadStudio(context,onProgress,settings={},options={}){
  if(!bankPromise)bankPromise=(async()=>{
   let cache;try{cache=await globalThis.caches?.open('jazzbook-studio-dynamics-20261125');}catch{}
   const manifest=await readInstrumentManifest(BASE+'manifest.json',cache);
   return {...manifest,buffers:new Map(),origins:Object.fromEntries(Object.keys(manifest.instruments).map(part=>[part,BASE]))};
  })().catch(error=>{bankPromise=undefined;throw error;});
- const shared=await bankPromise;
+ const [shared]=await Promise.all([bankPromise,extraManifest()]);
  // An offline render must not lose its samples if the live player changes kits.
  const bank=options.offline?{...shared,buffers:new Map(shared.buffers)}:shared;
  if(options.offline)retainInstruments(bank,settings);
@@ -53,23 +77,26 @@ export async function loadInstrumentParts(context,bank,settings,onProgress,optio
  if(!extraLoads){extraLoads=new Map();contextLoads.set(context,extraLoads);}
  const budget=studioBudget();
  const parts=requiredInstrumentParts(settings),optional=optionalInstrumentParts(settings);
- let cache;try{cache=await globalThis.caches?.open('jazzbook-palette-dynamics-20261125');}catch{}
- if(!extraManifestPromise)extraManifestPromise=readInstrumentManifest(EXTRA_BASE+'manifest.json',cache).catch(error=>{extraManifestPromise=undefined;throw error;});
- const manifest=await extraManifestPromise;
+ const manifest=await extraManifest();
  bank.origins??=Object.fromEntries(Object.keys(bank.instruments).map(part=>[part,BASE]));
  for(const part of [...parts,...optional])if(manifest.instruments[part]?.length){bank.instruments[part]=manifest.instruments[part];bank.origins[part]=EXTRA_BASE;}
  for(const part of optional)if(bank.instruments[part]?.length)parts.push(part);
  for(const part of parts)if(!bank.instruments[part]?.length)throw Error('Missing recorded instrument '+part);
  const regions=[...new Map(parts.flatMap(part=>bank.instruments[part].map(region=>({region,base:bank.origins[part]}))).map(x=>[x.region.file,x])).values()];
- const needed=regions.filter(x=>!bank.buffers.has(x.region.file));
+ if(options.cancelled?.())return bank;
+ const selection=options.select?.(bank);
+ const needed=regions.filter(x=>(!selection||selection.has(x.region.file))&&!bank.buffers.has(x.region.file));
  const missing=options.warm?warmRegions(needed,budget.warmBytes):needed;
  let cursor=0,loaded=0,lastReport=performance.now(),failed=false;
- const packed=createPackedSampleSource(missing);
+ if(!missing.length)return bank;
+ const cache=await openPaletteCache();
+ const packed=createPackedSampleSource(missing,{selective:!!selection});
+ const decoder=limitedDecoder(context,budget.workers);
  if(missing.length)onProgress?.({loaded,total:missing.length});
- try{await Promise.all(Array.from({length:Math.min(missing.length,budget.workers)},async()=>{
+ try{await Promise.all(Array.from({length:Math.min(missing.length,selection?6:budget.workers)},async()=>{
   while(!failed&&cursor<missing.length&&!options.cancelled?.()){
    const {region,base}=missing[cursor++];let pending=extraLoads.get(base+region.file);
-   if(!pending){pending=loadSampleBuffer(context,base+region.file,region,cache,()=>packed.response(base+region.file,region,base)).finally(()=>extraLoads.delete(base+region.file));extraLoads.set(base+region.file,pending);}
+   if(!pending){pending=loadSampleBuffer(decoder,base+region.file,region,cache,()=>packed.response(base+region.file,region,base)).finally(()=>extraLoads.delete(base+region.file));extraLoads.set(base+region.file,pending);}
    const buffer=await pending;
    if(failed)return;
    bank.buffers.set(region.file,buffer);

@@ -1,12 +1,13 @@
 import spanish from './locales/es.json' with {type:'json'};
 import french from './locales/fr.json' with {type:'json'};
+import japanese from './locales/ja.json' with {type:'json'};
 import german from './locales/de.json' with {type:'json'};
 import {preferredBrowserLanguage} from './browser-language.js';
 
 // Extend this list when another complete interface catalog is available.
 // The picker and browser matching use this registry rather than a two-way toggle.
-export const LANGUAGE_OPTIONS=Object.freeze([{code:'en',name:'English'},{code:'es',name:'Español'},{code:'fr',name:'Français'},{code:'de',name:'Deutsch'}].map(Object.freeze));
-export const TRANSLATIONS=Object.freeze({es:spanish,fr:french,de:german});
+export const LANGUAGE_OPTIONS=Object.freeze([{code:'en',name:'English'},{code:'es',name:'Español'},{code:'fr',name:'Français'},{code:'de',name:'Deutsch'},{code:'ja',name:'日本語'}].map(Object.freeze));
+export const TRANSLATIONS=Object.freeze({es:spanish,fr:french,de:german,ja:japanese});
 export const LANGUAGES=Object.freeze(LANGUAGE_OPTIONS.map(option=>option.code));
 export const language=value=>LANGUAGES.includes(value)?value:'en';
 export const languagePreference=value=>['auto','site',...LANGUAGES].includes(value)?value:'auto';
@@ -32,6 +33,6 @@ export function translate(value,locale='en',params){
 // account names and other user content are never passed through translation.
 export function localizedSiteContent(site,key,locale){
  const content=site?.content||{};
- const suffix={es:'Es',fr:'Fr',de:'De'}[locale];
+ const suffix={es:'Es',fr:'Fr',de:'De',ja:'Ja'}[locale];
  return suffix&&content[key+suffix]?content[key+suffix]:content[key]||'';
 }

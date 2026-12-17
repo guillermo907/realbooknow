@@ -1,11 +1,12 @@
 // Packed downloads retain per-recording integrity checks and independent-file
 // fallback. Only missing recordings request packs; decoded warm banks do no I/O.
-export function createPackedSampleSource(regions){
- const pending=new Map(),remaining=new Map();
- for(const {region,base} of regions)if(region.pack){const key=base+region.pack.file;remaining.set(key,(remaining.get(key)||0)+1);}
+export function createPackedSampleSource(regions,{selective=false}={}){
+ const pending=new Map(),remaining=new Map(),requested=new Map();
+ for(const {region,base} of regions)if(region.pack){const key=base+region.pack.file;remaining.set(key,(remaining.get(key)||0)+1);if(selective)requested.set(key,(requested.get(key)||0)+region.bytes);}
  async function response(url,region,base){
   const p=region.pack,key=p&&base+p.file;
-  if(!p||!/^packs\/[a-f0-9]{24}\.bin$/.test(p.file)||!Number.isSafeInteger(p.offset)||p.offset<0||!Number.isSafeInteger(p.bytes)||p.bytes<=0||p.bytes!==region.bytes||p.offset+p.bytes>p.total)return fetch(url,{cache:'default',signal:AbortSignal.timeout(45000)});
+  // A single note from a large pack costs less as its original recording.
+  if(!p||(selective&&requested.get(key)<p.total*.65)||!/^packs\/[a-f0-9]{24}\.bin$/.test(p.file)||!Number.isSafeInteger(p.offset)||p.offset<0||!Number.isSafeInteger(p.bytes)||p.bytes<=0||p.bytes!==region.bytes||p.offset+p.bytes>p.total)return fetch(url,{cache:'default',signal:AbortSignal.timeout(45000)});
   try{
    if(!pending.has(key))pending.set(key,(async()=>{
     const result=await fetch(key,{cache:'default',signal:AbortSignal.timeout(45000)});

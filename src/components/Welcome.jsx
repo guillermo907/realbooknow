@@ -53,7 +53,7 @@ export default function Welcome({ready,account,onDemo,policy={}}){
    </ol>
    <div className="welcome-actions">
     <button className="button primary" onClick={()=>dismiss(true)}>{tr('Try it — search a song')} <span aria-hidden="true">→</span></button>
-    <a href={publicPath(locale,true)} onClick={()=>dismiss()}>{tr('About Jazzbook')}</a>
+    <a href={publicPath(locale,true)} onClick={()=>dismiss()}>{tr('About JazzCoda')}</a>
     <button className="button" onClick={()=>dismiss()}>{tr('Skip')}</button>
    </div>
    {onDemo&&<button className="welcome-demo" onClick={()=>{dismiss();onDemo();}}>{tr('Try Insights free')} <span>· Copper After Midnight ↗</span></button>}

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'public/legal'
 TARGET.mkdir(exist_ok=True)
 (TARGET / 'JAZZBOOK-LICENSE.txt').write_text((ROOT / 'LICENSE').read_text())
-sections = ['Jazzbook third-party notices\nOriginal third-party terms control their respective material.\nThis inventory includes installed build tools as well as runtime dependencies.\n']
+sections = ['JazzCoda third-party notices\nOriginal third-party terms control their respective material.\nThis inventory includes installed build tools as well as runtime dependencies.\n']
 for bank in ('studio-v1', 'studio-v2'):
     for item in sorted((ROOT / 'public/audio' / bank).iterdir()):
         if item.suffix.lower() in ('.md', '.txt'):
@@ -17,7 +17,7 @@ Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck and David Bamman,
 Learning to Groove with Inverse Sequence Transformations, ICML 2019.
 https://magenta.tensorflow.org/datasets/groove
 https://creativecommons.org/licenses/by/4.0/
-Jazzbook adaptation: aggregate timing/velocity statistics from 291 training-set,
+JazzCoda adaptation: aggregate timing/velocity statistics from 291 training-set,
 beat-only, 4/4 performances. No raw MIDI performances or note sequences shipped.
 ''')
 packages, missing = [], []

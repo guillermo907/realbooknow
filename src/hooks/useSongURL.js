@@ -1,6 +1,7 @@
 import {useEffect,useRef} from 'react';
 import {songURL,readSongURL,linkInsights} from '../lib/songLinks.js';
 import {songSignature} from '../lib/libraryScopes.js';
+import {songSearchMetadata} from '../lib/seo.js';
 
 export function useSongURL(data,song,dispatch,uid,onNotice,onNavigate,enabled,onInsights){
  const current=useRef(),pending=useRef(null),last=useRef(null),navigationHref=useRef(null);
@@ -63,16 +64,14 @@ export function useSongURL(data,song,dispatch,uid,onNotice,onNavigate,enabled,on
    else history.replaceState(history.state,'',href);
   }
   if(song.scope==='global'&&song.slug&&typeof document!=='undefined'){
-   const canonical=new URL(href);canonical.search='';
-   const title=song.title.replace(/\s*\(DGM\)/ig,'')+' Chord Chart | Jazzbook';
-   const description='Practice '+song.title+' in '+song.key+' with a '+song.style+' backing track. Read the chords, transpose and loop sections in Jazzbook.';
+   const {title,description,url}=songSearchMetadata(song);
    document.title=title;
-   document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical.href);
+   document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
    for(const el of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]'))el.content=description;
    for(const el of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]'))el.content=title;
-   document.querySelector('meta[property="og:url"]')?.setAttribute('content',canonical.href);
+   document.querySelector('meta[property="og:url"]')?.setAttribute('content',url);
   }
   navigationHref.current=href;
   last.current=song.id;
- },[data.ready,song.id,song.title,song.chart,song.scope,enabled,data.active]);
+ },[data.ready,song.id,song.title,song.chart,song.scope,song.slug,song.key,song.composer,song.style,enabled,data.active]);
 }

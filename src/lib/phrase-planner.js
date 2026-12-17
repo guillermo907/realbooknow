@@ -15,8 +15,11 @@ const musicalKey=(song,opts,seed)=>JSON.stringify([song.chart,song.style,song.te
 function freshSeed(){const a=new Uint32Array(1);if(globalThis.crypto?.getRandomValues){crypto.getRandomValues(a);return a[0];}return Math.floor(Math.random()*4294967295);}
 export function initialBandState(c){return {bass:makeBassState(c),comp:makeCompState(),drums:makeDrumState(),energy:c.variation.openingEnergy,lastPhrase:null};}
 export class PhraseSession{
- constructor(song,style,options={},seed=options.takeSeed,retained=null){this.song=typeof song==='string'?{chart:song,style,tempo:options.tempo||120,key:'C'}:song;this.style=style||this.song.style;this.options={...options};this.config=bandConfig(options.bandTuning);this.seed=seed??this.config.seed;this.mode=options.performanceMode||'fixed';this.ledger={...(options.phraseSeeds||{})};this.events=[];this.fragments=[];this.states=[];this.nextBar=0;this.state=initialBandState(this.config);this.revision=0;this.metrics={phraseTimes:[]};this.countTicks=0;this.prepareBars();
+ constructor(song,style,options={},seed=options.takeSeed,retained=null,preview=false){this.song=typeof song==='string'?{chart:song,style,tempo:options.tempo||120,key:'C'}:song;this.style=style||this.song.style;this.options={...options};this.config=bandConfig(options.bandTuning);this.seed=seed??this.config.seed;this.mode=options.performanceMode||'fixed';this.ledger={...(options.phraseSeeds||{})};this.events=[];this.fragments=[];this.states=[];this.nextBar=0;this.state=initialBandState(this.config);this.revision=0;this.metrics={phraseTimes:[]};this.countTicks=0;this.prepareBars();
   if(retained){this.events=retained.events.map(e=>({...e}));this.nextBar=retained.nextBar;this.state=structuredClone(retained.state);this.states=retained.states.map(s=>structuredClone(s));for(const [k,v] of Object.entries(retained.ledger))if(!(k in this.ledger))this.ledger[k]=v;this.retainedBars=retained.bars;for(let i=0;i<this.nextBar;i++)this.bars[i]=structuredClone(retained.bars[i]);let tick=this.nextBar?this.bars[this.nextBar-1].tick+this.bars[this.nextBar-1].beats*this.config.ppq:this.countTicks,seconds=this.nextBar?this.bars[this.nextBar-1].seconds+this.bars[this.nextBar-1].beats*60/this.bars[this.nextBar-1].tempo:this.countSeconds;for(let i=this.nextBar;i<this.bars.length;i++){this.bars[i].tick=tick;this.bars[i].seconds=seconds;tick+=this.bars[i].beats*this.config.ppq;seconds+=this.bars[i].beats*60/this.bars[i].tempo;}this.duration=seconds;this.lastVoices=new Map();for(const e of this.events)this.lastVoices.set(e.role==='bass'?'bass':e.role+':'+e.midi,e);}
+  if(!preview)this.activate();
+ }
+ activate(){
   liveRegistry.set(musicalKey(this.song,this.options,this.seed),this);if(liveRegistry.size>this.config.phrase.cacheTakes)liveRegistry.delete(liveRegistry.keys().next().value);
  }
  seedFor(id){if(this.ledger[id]===undefined)this.ledger[id]=this.mode==='live'?freshSeed():Math.floor(rngFor(this.seed,id,'phrase')()*4294967295);return this.ledger[id];}
@@ -75,7 +78,18 @@ export class PhraseSession{
 }
 const takeReference=new Map();
 function reference(song,style,options,seed){const key=JSON.stringify([song.chart,style||song.style,song.tempo,song.transpose]);if(!takeReference.has(key)){if(takeReference.size>=8)takeReference.delete(takeReference.keys().next().value);takeReference.set(key,{options:structuredClone(options),seed});}const saved=takeReference.get(key);return options.bandVersion==='original'?{...saved,options:{...saved.options,range:options.range,start:options.start,choruses:options.choruses,bandVersion:'original',performanceMode:'fixed'}}:{options,seed};}
-export function createPerformanceSession(song,style,options={},seed=options.takeSeed){if(typeof song==='string')song={chart:song,style,tempo:options.tempo||120};const take=reference(song,style,options,seed);return new PhraseSession(song,style,take.options,take.seed);}
+export function createPerformanceSession(song,style,options={},seed=options.takeSeed,prepared=null){
+ if(typeof song==='string')song={chart:song,style,tempo:options.tempo||120};
+ const take=reference(song,style,options,seed);
+ if(prepared&&prepared.mode==='fixed'&&take.options.bandVersion!=='original'&&
+    prepared.song.key===song.key&&prepared.song.id===song.id&&prepared.style===style&&
+    prepared.options.click===take.options.click&&
+    musicalKey(prepared.song,prepared.options,prepared.seed)===musicalKey(song,take.options,take.seed??prepared.config.seed)){
+  prepared.activate();
+  return prepared;
+ }
+ return new PhraseSession(song,style,take.options,take.seed);
+}
 export function planPerformance(song,style,options={},seed=options.takeSeed){if(typeof song==='string')song={chart:song,style,tempo:options.tempo||120};const take=reference(song,style,options,seed),key=musicalKey(song,take.options,take.seed);const active=liveRegistry.get(key);if(active)return active.planAll();if(!fixedCache.has(key)){if(fixedCache.size>=8)fixedCache.delete(fixedCache.keys().next().value);fixedCache.set(key,new PhraseSession(song,style,take.options,take.seed).planAll());}return fixedCache.get(key);}
 export function devPerformance(plan){return JSON.stringify(plan,null,2);}
 export function renderEvent(synth,e,time){if(e.role==='drums')synth.drum(e.instrument,time,1,e.velocity,e);else if(e.role==='click')synth.drum(e.instrument,time,e.level??.6,e.velocity);else synth.tone(e.midi,time,e.seconds,e.role==='bass'?'bass':e.role==='harmony'?'harmony':'chords',1,e.velocity,e.release,e.role==='bass'?{ghost:e.intent==='ghost',slap:e.articulation==='slap',bassSound:e.bassSound}:undefined);}

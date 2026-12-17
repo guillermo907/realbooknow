@@ -10,7 +10,7 @@ import Icon from './Icon.jsx';
 import AboutBackLink from './AboutBackLink.jsx';
 import PlanComparison from './PlanComparison.jsx';
 
-const supported=['en','es','fr','de'];
+const supported=['en','es','fr','de','ja'];
 
 const billingStatuses={
  active:'Active',past_due:'Payment past due',unpaid:'Unpaid',incomplete:'Payment pending',
@@ -107,10 +107,10 @@ export default function MembershipPage({page}){
   <header className="membership-cover">
    <img alt="" src={(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/about/studio-piano-1280.webp'}/>
    <nav className="membership-nav">
-    <AboutBackLink href={membershipReturnPath(locale)} label={tr('Back to Jazzbook')}/>
+    <AboutBackLink href={membershipReturnPath(locale)} label={tr('Back to JazzCoda')}/>
     <a href={membershipPath(page==='billing'?'plans':'billing',locale)}><Icon name={page==='billing'?'list':'shield'} size={18}/>{tr(page==='billing'?'Compare plans':'Billing')}</a>
    </nav>
-   <h1>{tr(page==='billing'?'Billing':'Jazzbook plans')}</h1>
+   <h1>{tr(page==='billing'?'Billing':'JazzCoda plans')}</h1>
   </header>
   <div className="membership-body">
   {error&&<p className="warning" role="alert">{tr(error)} <button type="button" onClick={load}>{tr('Reload')}</button></p>}
@@ -142,7 +142,7 @@ export default function MembershipPage({page}){
     const active=signedIn&&!testingOwner&&(current===id||current==='unlimited'&&id==='premium');
     const blocked=!!billing?.subscription||!!session?.user?.previewAs||suspended||(!testingOwner&&(session?.user?.masterAdmin||current==='premium'||current==='unlimited'));
     return active?<div className="membership-current"><Icon name="check"/>{tr('Current plan')}</div>
-      :id==='free'?<a className="button secondary" href={membershipReturnPath(locale)}>{tr('Open Jazzbook')}</a>
+      :id==='free'?<a className="button secondary" href={membershipReturnPath(locale)}>{tr('Open JazzCoda')}</a>
       :plan.price==null&&plan.annualPrice==null?null
       :purchasable&&session&&!blocked&&page==='plans'?<a className="button primary" href={membershipPath('billing',locale)+(locale==='en'?'?':'&')+'plan='+id+'#'+id}>{tr('Choose {0}',{0:name(id)})}</a>
       :purchasable&&session&&!signedIn?<a className="account-trigger" href={login}>{tr('Sign in with Google')}</a>

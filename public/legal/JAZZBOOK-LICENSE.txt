@@ -1,18 +1,18 @@
-Jazzbook — source-available software
+JazzCoda — source-available software
 Copyright (c) 2026 Guillermo López.
-Required Notice: Jazzbook — Copyright (c) 2026 Guillermo López. Creator and developer: Guillermo López. Commercial licensing: guillermolopezdev@gmail.com.
+Required Notice: JazzCoda — Copyright (c) 2026 Guillermo López. Creator and developer: Guillermo López. Commercial licensing: guillermolopezdev@gmail.com.
 
 SCOPE
-The original Jazzbook software and original project documentation owned by Guillermo López are offered under the unmodified PolyForm Noncommercial License 1.0.0 reproduced below. This is source-available, not an OSI open-source license. Third-party code, recordings, datasets, user content and previously licensed material are excluded and retain their own licenses; see THIRD_PARTY_NOTICES.md and public/legal/third-party-notices.txt. This notice does not assert ownership of those materials or replace any earlier third-party license.
+The original JazzCoda software and original project documentation owned by Guillermo López are offered under the unmodified PolyForm Noncommercial License 1.0.0 reproduced below. This is source-available, not an OSI open-source license. Third-party code, recordings, datasets, user content and previously licensed material are excluded and retain their own licenses; see THIRD_PARTY_NOTICES.md and public/legal/third-party-notices.txt. This notice does not assert ownership of those materials or replace any earlier third-party license.
 
 COMMERCIAL LICENSING
-Uses outside the purposes permitted by PolyForm require a separately signed commercial agreement with the copyright holder. No commercial permission, royalty rate or automatic revenue-sharing contract is created merely by contacting the author, publishing credit or buying a hosted Jazzbook plan. Fees and/or royalties, accounting and scope must be agreed in writing before the use. Contact guillermolopezdev@gmail.com.
+Uses outside the purposes permitted by PolyForm require a separately signed commercial agreement with the copyright holder. No commercial permission, royalty rate or automatic revenue-sharing contract is created merely by contacting the author, publishing credit or buying a hosted JazzCoda plan. Fees and/or royalties, accounting and scope must be agreed in writing before the use. Contact guillermolopezdev@gmail.com.
 
 ADDITIONAL HOSTED-USE PERMISSION
-As an alternative limited permission, end users may execute the unmodified client delivered by the official Jazzbook service at https://jazzbook.guillermolopez-music.com/ to access that service within their account entitlements. They may practice, teach, perform and create or sell their own music/recordings using the service, including professionally, subject to rights in underlying music and third-party recordings. This permission grants no right to rehost, resell, white-label, embed or redistribute the Jazzbook software as a commercial product. A hosted Free/Pro subscription is service access, not a commercial source-code license. No royalty on a musician's own music is imposed by this permission. Third-party recording licenses remain controlling.
+As an alternative limited permission, end users may execute the unmodified client delivered by the official JazzCoda service at https://jazzcoda.com/ to access that service within their account entitlements. They may practice, teach, perform and create or sell their own music/recordings using the service, including professionally, subject to rights in underlying music and third-party recordings. This permission grants no right to rehost, resell, white-label, embed or redistribute the JazzCoda software as a commercial product. A hosted Free/Pro subscription is service access, not a commercial source-code license. No royalty on a musician's own music is imposed by this permission. Third-party recording licenses remain controlling.
 
 BRANDING
-Jazzbook branding is not licensed for impersonation or endorsement. Truthful attribution and legally permitted references remain allowed. No registration of a trademark is claimed.
+JazzCoda branding is not licensed for impersonation or endorsement. Truthful attribution and legally permitted references remain allowed. No registration of a trademark is claimed.
 
 STANDARD NONCOMMERCIAL LICENSE (unmodified text)
 

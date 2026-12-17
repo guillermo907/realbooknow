@@ -7,7 +7,7 @@ test('automatic language follows supported browser preferences in order, without
  assert.equal(resolveLanguage('auto','en',['es-MX','en-US']),'es');
  assert.equal(resolveLanguage('auto','en',['fr-FR','es-AR','en-US']),'fr');
  assert.equal(resolveLanguage('auto','es',['en-US','es-MX']),'en');
- assert.equal(resolveLanguage('auto','en',['zh-Hans-CN','ja-JP']),'en');
+ assert.equal(resolveLanguage('auto','en',['zh-Hans-CN','ja-JP']),'ja');
  assert.equal(resolveLanguage('auto','es',[]),'es','admin default remains the fallback');
  assert.equal(resolveLanguage('auto',undefined,[]),'en');
  assert.equal(resolveLanguage('en','es',['es-MX']),'en','explicit choices win');

@@ -53,7 +53,7 @@ try {
   $_SESSION['oauth']=['state'=>bin2hex(random_bytes(32)),'verifier'=>bin2hex(random_bytes(32)),'expires'=>time()+600];$o=$_SESSION['oauth'];
   if(($_GET['return']??null)==='billing'){
    $_SESSION['oauth']['return']='billing';
-   if(in_array($_GET['lang']??null,['en','es','fr','de'],true))$_SESSION['oauth']['lang']=$_GET['lang'];
+   if(in_array($_GET['lang']??null,['en','es','fr','de','ja'],true))$_SESSION['oauth']['lang']=$_GET['lang'];
   }
   $query=['client_id'=>config()['google_client_id'],'redirect_uri'=>base_url().'/api/index.php?action=callback','response_type'=>'code','scope'=>'openid email profile','state'=>$o['state'],'prompt'=>'select_account','code_challenge'=>rtrim(strtr(base64_encode(hash('sha256',$o['verifier'],true)),'+/','-_'),'='),'code_challenge_method'=>'S256'];
   header('Location: https://accounts.google.com/o/oauth2/v2/auth?'.http_build_query($query),true,302);exit;
@@ -95,12 +95,12 @@ try {
 } catch (Throwable $e) {
  if(isset($db)&&$db->inTransaction())$db->rollBack();
  $reference=bin2hex(random_bytes(6));
- error_log('Jazzbook API ['.$reference.'] stage='.$loginStage.' type='.get_class($e).' code='.$e->getCode().' '.$e->getMessage());
+ error_log('JazzCoda API ['.$reference.'] stage='.$loginStage.' type='.get_class($e).' code='.$e->getCode().' '.$e->getMessage());
  if(($action??'')==='callback'){
   http_response_code(503);header('Content-Type: text/html; charset=utf-8');
   header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
   $back='./index.php?action=login';
-  echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jazzbook sign-in</title><style>body{margin:0;background:#182321;color:#eee9df;font:17px/1.6 system-ui;display:grid;min-height:100dvh;place-items:center}main{max-width:32rem;padding:32px}a{color:#79d4aa}small{opacity:.7}</style><main><h1>Sign-in could not finish</h1><p>Your charts and device library are safe. The account server could not complete this sign-in.</p><p><a href="'.$back.'">Try Google sign-in again</a> · <a href="../">Back to Jazzbook</a></p><small>Support reference: '.$reference.'</small></main></html>';exit;
+  echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JazzCoda sign-in</title><style>body{margin:0;background:#182321;color:#eee9df;font:17px/1.6 system-ui;display:grid;min-height:100dvh;place-items:center}main{max-width:32rem;padding:32px}a{color:#79d4aa}small{opacity:.7}</style><main><h1>Sign-in could not finish</h1><p>Your charts and device library are safe. The account server could not complete this sign-in.</p><p><a href="'.$back.'">Try Google sign-in again</a> · <a href="../">Back to JazzCoda</a></p><small>Support reference: '.$reference.'</small></main></html>';exit;
  }
  fail(503,'The account service is temporarily unavailable. Your device copy is safe. Reference: '.$reference);
 }

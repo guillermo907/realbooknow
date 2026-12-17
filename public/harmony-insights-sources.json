@@ -344,7 +344,7 @@
       "sourceIds": [
         "LEVINE-BOOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H02",
@@ -353,7 +353,7 @@
         "OMT-CS",
         "OMT-CAD"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H03",
@@ -361,7 +361,7 @@
       "sourceIds": [
         "OMT-CAD"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H04",
@@ -370,7 +370,7 @@
         "OMT-SUB",
         "OMT-DIM"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H05",
@@ -380,7 +380,7 @@
         "BERKLEE-BOOK",
         "JAZZ-RESEARCH"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H06",
@@ -390,7 +390,7 @@
         "OMT-SUB",
         "BERKLEE-BURTON"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H07",
@@ -398,7 +398,7 @@
       "sourceIds": [
         "OMT-BLUES"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H08",
@@ -408,7 +408,7 @@
         "BERKLEE-BURTON",
         "AEB-HANDBOOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H09",
@@ -416,7 +416,7 @@
       "sourceIds": [
         "AEB-HANDBOOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H10",
@@ -424,7 +424,7 @@
       "sourceIds": [
         "BAKER-BOOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H11",
@@ -435,7 +435,7 @@
         "BERKLEE-BOOK",
         "AEB-HANDBOOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H12",
@@ -445,7 +445,7 @@
         "OMT-BLUES",
         "BERKLEE-CROOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H13",
@@ -454,13 +454,13 @@
         "LEVINE-BOOK",
         "OMT-CS"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H14",
       "policy": "Occurrence identity and successors follow the actual buildPlan traversal; holds and N.C. match planner carry. Code-audited software policy, not a textbook claim.",
       "sourceIds": [],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H15",
@@ -470,7 +470,7 @@
         "BERKLEE-CROOK",
         "LEVINE-BOOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H16",
@@ -480,7 +480,7 @@
         "AEB-HANDBOOK",
         "BAKER-BOOK"
       ],
-      "implementation": "Jazzbook deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
+      "implementation": "JazzCoda deterministic first-version heuristic; source supports musical principle, not numerical code thresholds."
     },
     {
       "id": "H17",
@@ -501,7 +501,7 @@
         "OMT-CS",
         "BERKLEE-BURTON"
       ],
-      "implementation": "Contextual recommendation and presentation policy authored by Jazzbook. Sources support dominant vocabulary and contextual choice, not a universal ranking."
+      "implementation": "Contextual recommendation and presentation policy authored by JazzCoda. Sources support dominant vocabulary and contextual choice, not a universal ranking."
     },
     {
       "id": "H19",
@@ -510,7 +510,7 @@
         "OMT-TON",
         "BERKLEE-BURTON"
       ],
-      "implementation": "The display, note substitutions and cadence thresholds are Jazzbook teaching heuristics. The reference scale alone does not describe every chord."
+      "implementation": "The display, note substitutions and cadence thresholds are JazzCoda teaching heuristics. The reference scale alone does not describe every chord."
     }
   ],
   "recommendationReview": "2026-12-10",
@@ -681,28 +681,28 @@
       {
         "sourceId": "BERKLEE-CROOK",
         "locator": "Opening comparison of chord-tone and chord-scale approaches",
-        "summary": "Chord tones outline harmony; scales add passing tones and tensions. The specific ranking is Jazzbook’s."
+        "summary": "Chord tones outline harmony; scales add passing tones and tensions. The specific ranking is JazzCoda’s."
       }
     ],
     "connected-arpeggios": [
       {
         "sourceId": "BERKLEE-CROOK",
         "locator": "Opening comparison of chord-tone and chord-scale approaches",
-        "summary": "Chord tones outline harmony; scales add passing tones and tensions. The specific ranking is Jazzbook’s."
+        "summary": "Chord tones outline harmony; scales add passing tones and tensions. The specific ranking is JazzCoda’s."
       }
     ],
     "Chromatic enclosure": [
       {
         "sourceId": "OMT-CS",
         "locator": "Basic Chord-Scale Relationships; chord tones and passing tones",
-        "summary": "Chord-tone emphasis and connecting tones underpin the phrase. The enclosure here is Jazzbook’s constructed exercise."
+        "summary": "Chord-tone emphasis and connecting tones underpin the phrase. The enclosure here is JazzCoda’s constructed exercise."
       }
     ],
     "Semitone side-slip": [
       {
         "sourceId": "LEVINE-BOOK",
         "locator": "Authorized Chapter Eight sample, printed pp.183–192",
-        "summary": "The reviewed outside-playing excerpt discusses half-step displacement; the target and return here are Jazzbook’s.",
+        "summary": "The reviewed outside-playing excerpt discusses half-step displacement; the target and return here are JazzCoda’s.",
         "url": "https://cdn.shopify.com/s/files/1/0684/9524/5503/files/The_Jazz_Theory_Book_-_Sample_Pages_2.pdf?v=1781906598"
       }
     ],
@@ -710,14 +710,14 @@
       {
         "sourceId": "OMT-CS",
         "locator": "Basic Chord-Scale Relationships; Chord Quality vs. Chord Function",
-        "summary": "Related modes can share pitches; harmonic context still matters. Jazzbook computes the actual grouping."
+        "summary": "Related modes can share pitches; harmonic context still matters. JazzCoda computes the actual grouping."
       }
     ],
     "tonal-map": [
       {
         "sourceId": "OMT-CS",
         "locator": "Basic Chord-Scale Relationships; Chord Quality vs. Chord Function",
-        "summary": "Related modes can share pitches; harmonic context still matters. Jazzbook computes the actual grouping."
+        "summary": "Related modes can share pitches; harmonic context still matters. JazzCoda computes the actual grouping."
       }
     ],
     "guide-lines": [

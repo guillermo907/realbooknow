@@ -53,9 +53,9 @@ function stripe_subscription_snapshot(array $subscriptions, int $userId): array 
         if (in_array($sub['status']??null,['canceled','incomplete_expired'],true)) continue;
         $tier = $sub['metadata']['jazzbook_tier']??null;
         if (($sub['metadata']['jazzbook_user']??null)!==(string)$userId || !in_array($tier,['pro','premium'],true)) {
-            throw new RuntimeException('Unrecognized Stripe subscription on a Jazzbook customer.');
+            throw new RuntimeException('Unrecognized Stripe subscription on a JazzCoda customer.');
         }
-        if ($snapshot['stripe_subscription']!==null) throw new RuntimeException('Multiple Stripe subscriptions on a Jazzbook customer.');
+        if ($snapshot['stripe_subscription']!==null) throw new RuntimeException('Multiple Stripe subscriptions on a JazzCoda customer.');
         $snapshot = [
             'stripe_subscription'=>$sub['id'],
             'tier'=>$tier,
@@ -103,7 +103,7 @@ function stripe_price_for_plan(PDO $db,string $tier,array $plan,string $interval
 
     $price = stripe_request('prices',[
         'currency'=>$currency,'unit_amount'=>$amount,'recurring'=>['interval'=>$interval],
-        'product_data'=>['name'=>'Jazzbook '.$plan['name']],
+        'product_data'=>['name'=>'JazzCoda '.$plan['name']],
     ],'jb-price-'.$key);
     $db->prepare('INSERT IGNORE INTO jazzbook_stripe_prices(live_mode,quote_key,stripe_price) VALUES (?,?,?)')
         ->execute([$live,$key,$price['id']]);
@@ -122,7 +122,7 @@ function create_billing_checkout(PDO $db,array $user,array $input): array {
     if (!in_array($tier,['pro','premium'],true)||!is_int($input['revision']??null)) fail(422,'Choose a paid plan.');
     $id = $user['id'];
     if (!($test&&$user['masterAdmin']) && (($user['manualPlan']??'free')==='unlimited'||$user['masterAdmin']||($user['manualPlan']??'free')===$tier)) {
-        fail(409,'Your plan is already assigned by Jazzbook.');
+        fail(409,'Your plan is already assigned by JazzCoda.');
     }
     return with_billing_lock($db,$id,function()use($db,$id,$input,$tier,$interval){
         $catalog = plan_catalog($db);

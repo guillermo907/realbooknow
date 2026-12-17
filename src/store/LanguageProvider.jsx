@@ -15,7 +15,7 @@ export function LanguageProvider({children}){
  const siteDefault=site.appearance?.defaultLanguage||'en',locale=routeLanguage||resolveLanguage(settings.language,siteDefault,browserLanguages);
  const flagMode=site.appearance?.languageFlagMode||(site.appearance?.languageFlags===false?'globe':'dynamic');
  const detectedLocale=resolveLanguage('auto',siteDefault,browserLanguages);
- const regionForLanguage=useCallback(code=>flagMode==='always'?({en:'US',es:'MX',de:'DE',fr:'FR'}[code]||null):flagMode==='dynamic'&&code===detectedLocale?browserRegion(browserLanguages,code):null,[flagMode,detectedLocale,browserLanguages]);
+ const regionForLanguage=useCallback(code=>flagMode==='always'?({en:'US',es:'MX',de:'DE',fr:'FR',ja:'JP'}[code]||null):flagMode==='dynamic'&&code===detectedLocale?browserRegion(browserLanguages,code):null,[flagMode,detectedLocale,browserLanguages]);
  const region=regionForLanguage(locale),flag=region?countryFlag(region):null;
  const tr=useCallback((value,params)=>translate(value,locale,params),[locale]);
  const setLanguage=useCallback(language=>{

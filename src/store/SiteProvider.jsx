@@ -9,7 +9,13 @@ export function SiteProvider({children}){const [siteReady,setSiteReady]=useState
  if(!loader.current)loader.current=createSiteRefresher({
   request:()=>accountRequest('site',{signal:AbortSignal.timeout(10000)}),
   seed:async()=>{const response=await fetch((process.env.NEXT_PUBLIC_BASE_PATH||'')+'/data/site.json');if(!response.ok)throw Error('Site unavailable');return response.json();},
-  onValue:next=>{applyStockThemes(next.site.themes);setValue(next);},
+  onValue:next=>{
+   applyStockThemes(next.site.themes);
+   const {site}=next;
+   const content=Object.fromEntries(Object.entries(site.content||{}).map(([key,value])=>
+    [key,typeof value==='string'?value.replace(/\bJazzbook\b/gi,'JazzCoda'):value]));
+   setValue({...next,site:{...site,content}});
+  },
   persist:next=>localStorage.setItem('jazzbook-public-site',JSON.stringify(next))
  });
  // The settings dialog is portaled outside the app shell.

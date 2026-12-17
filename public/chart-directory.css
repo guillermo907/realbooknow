@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  background: #151823;
+  color: #f4f0e8;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+body { margin: 0; }
+main { max-width: 68rem; margin-inline: auto; padding: clamp(16px, 5vw, 48px); }
+header, nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+header { padding-bottom: 16px; border-bottom: 1px solid #414658; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.04em; line-height: 1.1; margin: 36px 0 8px; }
+p { margin: 0 0 20px; }
+a { color: #a3e9cb; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid #a3e9cb; outline-offset: 4px; }
+.brand { color: #f4f0e8; font-size: 1.3rem; font-weight: 850; text-decoration: none; }
+.count, .chart-list span, nav span { color: #c4c8d6; font-size: .875rem; }
+.chart-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chart-list a {
+  display: grid;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #222635;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.chart-list a:hover { background: #2a3143; text-decoration: underline; }
+nav { justify-content: center; margin-top: 24px; }
+nav a { padding: 12px; }

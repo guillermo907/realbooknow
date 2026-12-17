@@ -1,4 +1,4 @@
-// Read compatibility for existing device data; all new writes use Jazzbook names.
+// Read compatibility for existing device data; all new writes use JazzCoda names.
 export function readDeviceKey(key){try{return localStorage.getItem(key)??localStorage.getItem(key.replace(/^jazzbook/,'vesper'));}catch{return null;}}
 export function removeDeviceKey(key){localStorage.removeItem(key);localStorage.removeItem(key.replace(/^jazzbook/,'vesper'));}
 export async function readPreviousDeviceLibrary(profile){

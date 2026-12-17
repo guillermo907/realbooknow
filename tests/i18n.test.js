@@ -127,6 +127,32 @@ test('the navbar language menu supports selection with native names and accessib
  }
 });
 
+test('compact navigation uses a native language picker and commits the selected locale',()=>{
+ let selected;
+ const {NativeLanguageSwitch}=loadComponent('src/components/LanguageSwitch.jsx',{
+  '../store/LanguageProvider.jsx':{useI18n:()=>({locale:'ja',tr:value=>translate(value,'ja'),region:'JP',setLanguage:value=>{selected=value;}})},
+  '../lib/i18n.js':{LANGUAGE_OPTIONS}
+ });
+ const element=NativeLanguageSwitch(),select=React.Children.toArray(element.props.children).at(-1);
+ assert.equal(select.type,'select');
+ assert.equal(select.props.value,'ja');
+ assert.equal(select.props['aria-label'],'言語を選択');
+ assert.match(renderToStaticMarkup(element),/日本語/);
+ select.props.onChange({currentTarget:{value:'es'}});
+ assert.equal(selected,'es');
+});
+
+test('Japanese covers the interface catalog and preserves interpolation markers',()=>{
+ for(const key of Object.keys(spanish)){
+  const value=TRANSLATIONS.ja[key];
+  assert.ok(typeof value==='string'&&value.trim(),key);
+  assert.deepEqual((value.match(/\{\d+\}/g)||[]).sort(),(key.match(/\{\d+\}/g)||[]).sort(),key);
+ }
+ for(const key of Object.keys(CONTROL_HELP))assert.notEqual(controlHelp(key,'ja'),CONTROL_HELP[key],key);
+ assert.equal(translate('Play {0} on {1}','ja',{0:'G♯',1:'E7♭9'}),'E7♭9でG♯を弾く');
+ assert.equal(translate('Copper After Midnight','ja'),'Copper After Midnight');
+});
+
 test('language menu uses flat regional artwork only for the detected language in dynamic mode',()=>{
  const {default:Picker}=loadComponent('src/components/LanguageSwitch.jsx',{
   '../store/LanguageProvider.jsx':{useI18n:()=>({locale:'es',tr:(s,p)=>translate(s,'es',p),setLanguage:()=>{},region:'MX',regionForLanguage:code=>code==='es'?'MX':null})},
@@ -134,15 +160,15 @@ test('language menu uses flat regional artwork only for the detected language in
  });
  const html=renderToStaticMarkup(React.createElement(Picker));assert.ok(html.includes('/flags/mx.svg'));assert.doesNotMatch(html,/🇲🇽/);
  assert.equal((html.match(/data-flag="true"/g)||[]).length,2,'selected trigger and detected menu option');
- assert.equal((html.match(/data-flag="false"/g)||[]).length,3,'other menu options show globes');
+ assert.equal((html.match(/data-flag="false"/g)||[]).length,LANGUAGE_OPTIONS.length-1,'other menu options show globes');
 });
 
 test('always mode displays the requested fixed flag in every menu option',()=>{
  const {default:Picker}=loadComponent('src/components/LanguageSwitch.jsx',{
-  '../store/LanguageProvider.jsx':{useI18n:()=>({locale:'fr',tr:s=>s,setLanguage:()=>{},regionForLanguage:code=>({en:'US',es:'MX',de:'DE',fr:'FR'}[code])})},
+  '../store/LanguageProvider.jsx':{useI18n:()=>({locale:'fr',tr:s=>s,setLanguage:()=>{},regionForLanguage:code=>({en:'US',es:'MX',de:'DE',fr:'FR',ja:'JP'}[code])})},
   '../lib/i18n.js':{LANGUAGE_OPTIONS}
  });
- const html=renderToStaticMarkup(React.createElement(Picker));for(const code of ['us','mx','de','fr'])assert.ok(html.includes(`/flags/${code}.svg`));assert.doesNotMatch(html,/<circle/);
+ const html=renderToStaticMarkup(React.createElement(Picker));for(const code of ['us','mx','de','fr','jp'])assert.ok(html.includes(`/flags/${code}.svg`));assert.doesNotMatch(html,/<circle/);
 });
 
 test('the actual language provider propagates the admin default and keeps an explicit user override',()=>{
@@ -216,8 +242,8 @@ test('language menu arrow keys, Escape and focus exit work without triggering pl
  const details={open:false,ownerDocument:doc,querySelectorAll:()=>items,querySelector:()=>({focus(){triggerFocused=true;}})};
  const key=value=>element.props.onKeyDown({key:value,currentTarget:details,stopPropagation(){stopped++;},preventDefault(){prevented++;}});
  key('ArrowDown');assert.equal(details.open,true);assert.equal(doc.activeElement,items[0]);
- key('ArrowUp');assert.equal(doc.activeElement,items[3]);
- key('Home');assert.equal(doc.activeElement,items[0]);key('End');assert.equal(doc.activeElement,items[3]);
+ key('ArrowUp');assert.equal(doc.activeElement,items.at(-1));
+ key('Home');assert.equal(doc.activeElement,items[0]);key('End');assert.equal(doc.activeElement,items.at(-1));
  key('Escape');assert.equal(details.open,false);assert.equal(triggerFocused,true);assert.equal(stopped,5);assert.equal(prevented,5);
  details.open=true;details.contains=value=>items.includes(value);element.props.onBlur({currentTarget:details,relatedTarget:items[0]});assert.equal(details.open,true);
  element.props.onBlur({currentTarget:details,relatedTarget:null});assert.equal(details.open,true,'null Safari focus destination must not cancel the pending tap');

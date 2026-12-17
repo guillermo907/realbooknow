@@ -1,7 +1,10 @@
 import React from 'react';
+import AboutBenefits,{benefitsLabel} from './AboutBenefits.jsx';
 import AboutTabs from './AboutTabs.jsx';
 import AboutPrices from './AboutPrices.jsx';
 import AboutBackLink from './AboutBackLink.jsx';
+import AutumnLeavesGuideLink from './AutumnLeavesGuideLink.jsx';
+import ChartDirectoryLink from './ChartDirectoryLink.jsx';
 import Icon from './Icon.jsx';
 import {translate} from '../lib/i18n.js';
 import {legalCopy,legalContact,legalPath} from '../lib/legal.js';
@@ -91,12 +94,13 @@ function InstrumentDetail({instrument}){
 }
 
 export default function AboutJazzbook({locale='en'}){
- const c=seoCopy[locale],legal=legalCopy[locale],path=legalPath(locale);
+ const c=seoCopy[locale],legal=legalCopy[locale]||legalCopy.en,path=legalPath(locale);
  const tr=key=>translate(key,locale);
  const studio=publicPath(locale);
  const art=basePath+'/about/';
  const tabs=[
   {id:'how-it-works',label:tr('How it works'),icon:'music'},
+  {id:'why-jazzbook',label:benefitsLabel(locale),icon:'sax'},
   {id:'vision',label:tr('Vision'),icon:'spark'},
   {id:'plans',label:tr('Plans'),icon:'list'},
   {id:'rights',label:tr('Rights & licensing'),icon:'score'},
@@ -105,7 +109,7 @@ export default function AboutJazzbook({locale='en'}){
  return <div className="about-page"><main className="about-jazzbook" id="jazzbook-information">
   <header className="about-cover">
    <div className="about-top">
-    <AboutBackLink href={studio} label={tr('Back to Jazzbook')}/>
+    <AboutBackLink href={studio} label={tr('Back to JazzCoda')}/>
     <nav aria-label={c.language}>{SEO_LANGUAGES.map(code=>
      <a key={code} href={publicPath(code,true)} hrefLang={code} lang={code}
       aria-label={seoCopy[code].name} title={seoCopy[code].name} aria-current={code===locale?'page':undefined}>
@@ -120,7 +124,7 @@ export default function AboutJazzbook({locale='en'}){
      src={art+'drums-1080.webp'} srcSet={art+'drums-480.webp 480w, '+art+'drums-1080.webp 1080w'}
      sizes="(min-width: 1550px) 1024px, (min-width: 760px) 67vw, 100vw"/>
     <div className="about-hero-copy">
-     <h1><span>{c.about.replace('Jazzbook','').trim()}</span>{' '}Jazzbook</h1>
+     <h1>{locale==='ja'?c.about:<><span>{c.about.replace('JazzCoda','').trim()}</span>{' '}JazzCoda</>}</h1>
      <p>{c.heading}</p>
      <a className="button primary" href={studio}><Icon name="play" size={18}/>{c.open}</a>
     </div>
@@ -148,35 +152,37 @@ export default function AboutJazzbook({locale='en'}){
         </div>
        </div>
        <h3>{c.guideTitle}</h3><p>{c.guide}</p>
+       <AutumnLeavesGuideLink locale={locale}/>
       </section>
      </div>
      <section className="about-compat"><h3>{c.compatTitle}</h3><p>{c.compat}</p></section>
     </div>
+    <AboutBenefits locale={locale}/>
     <div className="about-story">
      <header className="about-overture">
-      <div><h2>{tabs[1].label}</h2>
+      <div><h2>{tabs[2].label}</h2>
        <p className="about-quote">{tr('You can play professionally for years and still feel like a beginner the first time someone hands you a jazz chart.')}</p>
       </div>
       <InstrumentDetail instrument="palette"/>
      </header>
      <div className="about-duet">
-      <p>{tr('I created Jazzbook because I know how wide the gap can be between knowing chords, scales and rhythmic figures and turning them into a phrase you actually want to play. It can take years to make that connection. And while you’re still deciding what to play over the first chord, the band is already on the next one.')}</p>
+      <p>{tr('I created JazzCoda because I know how wide the gap can be between knowing chords, scales and rhythmic figures and turning them into a phrase you actually want to play. It can take years to make that connection. And while you’re still deciding what to play over the first chord, the band is already on the next one.')}</p>
       <p>{tr('One question can be especially daunting at first. Do I have to change scales every time the chord changes? A single scale won’t always carry you through a whole tune, but it can often take you through several chords. Harmony Insights shows you where they share a key and where you might try a different sound.')}</p>
      </div>
      <div className="about-duet">
       <p>{tr('I wanted you to spend less time looking up scales and more time listening with your instrument in hand. Loop two bars. Play a short phrase. The next time around, change just one note. Can you hear how it pulls you toward the next chord?')}</p>
-      <p>{tr('We use AI to help us write and review code. Jazzbook itself uses no AI to create the accompaniment or suggest what to play. The software applies musical rules we’ve programmed to the chords in your chart. Those rules shape how the bass moves between chords and which scales Insights suggests. We can trace each choice back to a rule, listen to the result and refine it.')}</p>
+      <p>{tr('We use AI to help us write and review code. JazzCoda itself uses no AI to create the accompaniment or suggest what to play. The software applies musical rules we’ve programmed to the chords in your chart. Those rules shape how the bass moves between chords and which scales Insights suggests. We can trace each choice back to a rule, listen to the result and refine it.')}</p>
      </div>
      <p className="about-quote about-coda">{tr('You decide how far to go. Sometimes two colors are enough. Sometimes you want every shade you can find. How big your palette grows depends on what you want to paint.')}</p>
     </div>
     <div>
-     <div className="about-intro"><h2>{tabs[2].label}</h2>
+     <div className="about-intro"><h2>{tabs[3].label}</h2>
       <p>{tr('Practice with the band for free. Choose how many songs you want to explore with Harmony Insights each day.')}</p>
      </div>
      <AboutPrices locale={locale}/>
      <a className="button secondary" href={membershipPath('plans',locale)}>{tr('Compare plans')}<Icon name="chevron" size={17}/></a>
     </div>
-    <div><h2>{tabs[3].label}</h2><p>{tr('Jazzbook’s source is available under PolyForm Noncommercial. Recordings and third-party components have their own licenses, and using the app does not grant rights to a composition or arrangement.')}</p>
+    <div><h2>{tabs[4].label}</h2><p>{tr('JazzCoda’s source is available under PolyForm Noncommercial. Recordings and third-party components have their own licenses, and using the app does not grant rights to a composition or arrangement.')}</p>
      <ul className="about-links"><li><a href={path+'#legal-public-license'}>{legal.source}</a></li>
       <li><a href={path+'#legal-public-commercial'}>{legal.commercial}</a></li>
       <li><a href={path+'#legal-public-credits'}>{legal.credits}</a></li>
@@ -188,7 +194,7 @@ export default function AboutJazzbook({locale='en'}){
     </div>
    </AboutTabs>
   </div>
-  <footer className="about-footer"><span>{c.contact}</span><a href={path}>{legal.title}</a></footer>
+  <footer className="about-footer"><span>{c.contact}</span><ChartDirectoryLink locale={locale}/><a href={path}>{legal.title}</a></footer>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(siteSchema(locale,true)).replace(/</g,'\\u003c')}}/>
  </main></div>;
 }

@@ -29,6 +29,7 @@ function setup(compact=false,foldLayout={mode:'off'}){
  const dispatch=action=>{actions.push(action);if(action.type==='COLLECTION')data.collection=action.id;};
  const deps={
   react:runtime,'react-dom':{createPortal:x=>x},
+  './components/LanguageSwitch.jsx':{__esModule:true,default:'./components/LanguageSwitch.jsx',NativeLanguageSwitch:'NativeLanguageSwitch'},
   './store/LanguageProvider.jsx':{useI18n:()=>({tr:s=>s,content:(_key,fallback)=>fallback})},
   './lib/membership.js':membership,'./lib/premium-access.js':premium,'./store/AccountProvider.jsx':{useAccount:()=>account},'./store/SiteProvider.jsx':{useSite:()=>({site})},
   './store/Store.jsx':{useData:()=>data,useActions:()=>({dispatch,uid:()=> 'new-list'}),useSettings:()=>({settings,patchSettings:patch=>Object.assign(settings,patch)})},
@@ -218,7 +219,7 @@ test('account access and the real language picker lead both mobile menu views',(
   const app=setup(true);app.states[16]=view;const tree=app.render();
   const menu=find(tree,n=>n.props.className==='mobile-menu-dialog');assert.ok(menu);
   const children=React.Children.toArray(menu.props.children),top=children[0];assert.equal(top.props.className,'mobile-menu-top');
-  assert.ok(nodes(top).some(n=>n.type==='./components/LanguageSwitch.jsx'));
+  assert.ok(nodes(top).some(n=>n.type==='NativeLanguageSwitch'));
   const accounts=nodes(menu).filter(n=>n.type==='./components/AccountNavButton.jsx');assert.equal(accounts.length,1);
   assert.ok(nodes(top).includes(accounts[0]));assert.equal(accounts[0].props.menu,true);
   assert.ok(!nodes(menu).some(n=>n.type==='footer'));

@@ -23,17 +23,33 @@ class SongPages(unittest.TestCase):
                 _,raw=fetch('/sitemap.xml')
                 entries=[x.text for x in ET.fromstring(raw).findall('{*}url/{*}loc')]
                 self.assertEqual(len(entries),len(set(entries)))
+                self.assertIn('https://jazzcoda.com/learn/autumn-leaves-chords/',entries)
+                self.assertIn('https://jazzcoda.com/charts/',entries)
                 return [x for x in entries if '/songs/' in x]
+            def crawl_directory():
+                path='/charts/'
+                charts=[]
+                while path:
+                    headers,body=fetch(path)
+                    self.assertNotIn('Status:',headers)
+                    self.assertIn('rel="canonical" href="https://jazzcoda.com'+path+'"',body)
+                    charts.extend(re.findall('href="(/songs/[^"]+)"',body))
+                    next_page=re.search('href="(/charts/[^"]+)">Next',body)
+                    path=next_page[1] if next_page else None
+                return charts
             data=json.loads(Path('public/data/global-songs.json').read_text())
-            hidden=json.loads((root/'data/site.json').read_text()).get('hiddenCharts',[])
+            site=json.loads((root/'data/site.json').read_text())
+            hidden=site.get('hiddenCharts',[])
             (root/'data/global-songs.json').write_text(json.dumps(data))
             before=sitemap()
             self.assertEqual(len(before),sum(s['id'] not in hidden for s in data['songs']))
             song=next(s for s in data['songs'] if s['title']=='Autumn Leaves')
-            data['songs'].append(dict(song,id='duplicate',title='Autumn Leaves (DGM)'))
+            data['songs'].append(dict(song,id='duplicate',title='Autumn Leaves (DGM) 501'))
             (root/'data/global-songs.json').write_text(json.dumps(data))
-            extra=set(sitemap())-set(before)
+            after=sitemap()
+            extra=set(after)-set(before)
             self.assertEqual(len(extra),1)
+            self.assertCountEqual(crawl_directory(),[urlsplit(url).path for url in after])
             titles=set()
             for url in list(extra)+[u for u in before if u.endswith(('/autumn-leaves','/blue-bossa','/copper-after-midnight'))]:
                 headers,body=fetch(urlsplit(url).path)
@@ -42,7 +58,13 @@ class SongPages(unittest.TestCase):
                 self.assertIn('name="description" content="Practice ',body)
                 self.assertRegex(body,r'<h1>[^<]+</h1>')
                 self.assertRegex(body,r'<p data-progression="">[^<]+\|[^<]+</p>')
+                self.assertIn('href="/charts/"',body)
                 self.assertNotIn('_TOKEN',body)
+                if url.endswith('/autumn-leaves'):
+                    self.assertIn('<title>Autumn Leaves Chords &amp; Backing Track | JazzCoda</title>',body)
+                    self.assertIn('G minor',body)
+                if url in extra:
+                    self.assertIn('Autumn Leaves Chords &amp; Backing Track · Alternate chart',body)
                 titles.add(unescape(re.search('<title>(.*?)</title>',body)[1]))
             self.assertEqual(len(titles),4)
             headers,body=fetch('/songs/copper-after-midnight/?harmonyInsights=true')
@@ -52,5 +74,13 @@ class SongPages(unittest.TestCase):
             self.assertIn('Status: 301',headers)
             self.assertIn('Location: /songs/copper-after-midnight?harmonyInsights=true',headers)
             self.assertIn('Status: 404',fetch('/songs/missing')[0])
+            self.assertIn('Status: 404',fetch('/charts/999/')[0])
+            self.assertIn('Location: /charts/',fetch('/charts/1/')[0])
+            site['hiddenCharts']=[*hidden,'duplicate']
+            (root/'data/site.json').write_text(json.dumps(site))
+            excluded=urlsplit(extra.pop()).path
+            self.assertNotIn(excluded,crawl_directory())
+            self.assertEqual(sitemap(),before)
+            self.assertIn('Status: 404',fetch(excluded)[0])
             print('Public songs:',len(before),'plus one duplicate fixture verified')
 if __name__=='__main__':unittest.main()

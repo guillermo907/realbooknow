@@ -23,9 +23,9 @@ DirectoryIndex index.html
  RewriteCond %{HTTPS} !=on
  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
  RewriteRule ^song-template(?:/|$) - [R=404,L]
- RewriteRule ^(songs/[a-z0-9-]+/?|sitemap\.xml)$ song.php [END]
+ RewriteRule ^(songs/[a-z0-9-]+/?|charts(?:/[1-9][0-9]{0,3})?/?|sitemap\.xml)$ song.php [END]
  RewriteCond %{QUERY_STRING} (^|&)song= [NC]
- RewriteRule ^((en|es|fr|de)/?)?$ song.php [END]
+ RewriteRule ^((en|es|fr|de|ja)/?)?$ song.php [END]
 </IfModule>
 # Deliberately no SPA catch-all: real /api/index.php must reach PHP.
 

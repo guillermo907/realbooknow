@@ -23,7 +23,7 @@ export default function FoldableSettings(){
     <option value="auto">{tr('Adaptive workspace (recommended)')}</option><option value="focus">{tr('Focus on chart + player')}</option>
    </select></label>
   </fieldset>
-  <p className="small-copy">{tr('Fold detection depends on your browser. If screen regions are unavailable, Jazzbook uses the available window size. Changing the layout keeps your song and playback in place.')}</p>
+  <p className="small-copy">{tr('Fold detection depends on your browser. If screen regions are unavailable, JazzCoda uses the available window size. Changing the layout keeps your song and playback in place.')}</p>
   <button type="button" className="button secondary" onClick={()=>patchSettings(FOLDABLE_DEFAULTS)}>{tr('Restore foldable defaults')}</button>
  </section>;
 }

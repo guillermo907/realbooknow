@@ -1,4 +1,4 @@
-Jazzbook third-party notices
+JazzCoda third-party notices
 Original third-party terms control their respective material.
 This inventory includes installed build tools as well as runtime dependencies.
 
@@ -1376,7 +1376,7 @@ Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck and David Bamman,
 Learning to Groove with Inverse Sequence Transformations, ICML 2019.
 https://magenta.tensorflow.org/datasets/groove
 https://creativecommons.org/licenses/by/4.0/
-Jazzbook adaptation: aggregate timing/velocity statistics from 291 training-set,
+JazzCoda adaptation: aggregate timing/velocity statistics from 291 training-set,
 beat-only, 4/4 performances. No raw MIDI performances or note sequences shipped.
 
 

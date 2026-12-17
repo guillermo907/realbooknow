@@ -12,8 +12,8 @@ export function appleStartupImages(base=''){
  media:`screen and (device-width: ${width}px) and (device-height: ${height}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: ${orientation})`
  })));
 }
-export function installManifest(base='') {return {id:`${base}/`,name:'Jazzbook',short_name:'Jazzbook',description:'Chord charts and a band to practice with.',lang:'en',start_url:`${base}/`,scope:`${base}/`,display:'standalone',background_color:INSTALL_BACKGROUND,theme_color:INSTALL_BACKGROUND,icons:[
- {src:`${base}/icons/jazzbook-192.png`,sizes:'192x192',type:'image/png',purpose:'any'},
- {src:`${base}/icons/jazzbook-512.png`,sizes:'512x512',type:'image/png',purpose:'any'},
- {src:`${base}/icons/jazzbook-maskable-512.png`,sizes:'512x512',type:'image/png',purpose:'maskable'}
+export function installManifest(base='') {return {id:`${base}/`,name:'JazzCoda',short_name:'JazzCoda',description:'Chord charts and a band to practice with.',lang:'en',start_url:`${base}/`,scope:`${base}/`,display:'standalone',background_color:INSTALL_BACKGROUND,theme_color:INSTALL_BACKGROUND,icons:[
+ {src:`${base}/icons/jazzcoda-192.png`,sizes:'192x192',type:'image/png',purpose:'any'},
+ {src:`${base}/icons/jazzcoda-512.png`,sizes:'512x512',type:'image/png',purpose:'any'},
+ {src:`${base}/icons/jazzcoda-maskable-512.png`,sizes:'512x512',type:'image/png',purpose:'maskable'}
  ]};}
