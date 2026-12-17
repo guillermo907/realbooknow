@@ -10,6 +10,7 @@ export default function SongTemplate(){
   <p>JB_CONTEXT_TOKEN</p>
   <h2>Chord progression</h2>
   <p data-progression="">JB_CHART_TOKEN</p>
+  <section>JB_SEO_HTML_TOKEN</section>
   <a href={basePath+'/charts/'}>Browse the chart library</a>
  </article></main></StudioBoot>;
 }
