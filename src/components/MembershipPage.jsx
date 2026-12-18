@@ -108,7 +108,7 @@ export default function MembershipPage(){
 
  const testCheckout=catalog?.ready&&catalog.testMode===true&&billing?.testCheckoutEnabled===true;
  const testingOwner=testCheckout&&session?.user?.masterAdmin;
- const checkoutEnabled=testCheckout||(paddle?billing?.paddle?.enabled===true:(catalog?.testMode===false&&catalog.checkoutEnabled));
+ const checkoutEnabled=testCheckout||(paddle?(billing?.paddle?.enabled===true||catalog?.checkoutEnabled===true):(catalog?.testMode===false&&catalog.checkoutEnabled));
  const current=billing?.plan||session?.user?.plan||'free';
  const login=apiURL('login',{return:'billing',lang:locale});
 
@@ -160,6 +160,7 @@ export default function MembershipPage(){
        {!checkoutEnabled&&<span className="small-copy">{tr('Checkout coming soon')}</span>}
       </div>
       :billing?.subscription?<a className="membership-manage" href="#billing-status">{tr('Manage your current subscription')}</a>
+      :blocked?<span className="small-copy">{tr('Current plan')}</span>
       :<span className="small-copy">{tr('Checkout coming soon')}</span>;
    }}/>
   <footer><a href={legalPath(locale)}>{tr('Privacy & licensing')}</a></footer>
