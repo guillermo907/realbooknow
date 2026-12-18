@@ -160,7 +160,7 @@ export default function MembershipPage(){
        {!checkoutEnabled&&<span className="small-copy">{tr('Checkout coming soon')}</span>}
       </div>
       :billing?.subscription?<a className="membership-manage" href="#billing-status">{tr('Manage your current subscription')}</a>
-      :blocked?<span className="small-copy">{tr('Current plan')}</span>
+      :blocked?<span className="small-copy">{tr('Included with your account')}</span>
       :<span className="small-copy">{tr('Checkout coming soon')}</span>;
    }}/>
   <footer><a href={legalPath(locale)}>{tr('Privacy & licensing')}</a></footer>
