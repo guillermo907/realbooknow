@@ -1,3 +1,5 @@
+> **Superseded Dec 17, 2026:** Guillermo chose Paddle as merchant of record. See `docs/paddle-launch.md`. This Stripe flow stays as fallback/future route; do not enable it for live sales.
+
 # Jazzbook subscriptions
 
 In Master Admin → Subscriptions, select **Load launch prices**, review the plans and save to publish. Saving changes the public catalog for everyone, including when Stripe is in test mode. The internal tier ID for Unlimited is `premium`.

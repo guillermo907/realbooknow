@@ -120,12 +120,12 @@ export default function MembershipPage(){
   {signedIn&&<section id="billing-status" className="membership-status">
     <h2>{tr('Current plan')} · {name(current)}</h2>
     {suspended&&<p>{tr('Account access is suspended.')}</p>}
-    {returned&&!billing?.subscription&&<p role="status">{tr('Waiting for Stripe to confirm your subscription. You can refresh this page.')}</p>}
+    {returned&&!billing?.subscription&&<p role="status">{tr('Waiting for Paddle to confirm your subscription. You can refresh this page.')}</p>}
     {billing?.subscription&&<p>{name(billing.subscription.tier)} · {tr(billingStatuses[billing.subscription.status]||'Payment pending')}
      {!!billing.subscription.periodEnd&&<> · {tr(billing.subscription.cancelAtEnd?'Ends {0}':'Current period ends {0}',{0:new Intl.DateTimeFormat(locale,{dateStyle:'medium'}).format(new Date(billing.subscription.periodEnd*1000))})}</>}
     </p>}
-    {billing?.hasCustomer&&<button className="button secondary" disabled={!!busy} onClick={()=>open('billing-portal')}>{tr('Manage billing in Stripe')}</button>}
-    {billing?.subscription&&<p className="small-copy">{tr('To change paid plans, cancel in Stripe and choose your new plan after the current subscription ends.')}</p>}
+    {billing?.hasCustomer&&<button className="button secondary" disabled={!!busy} onClick={()=>open('billing-portal')}>{tr('Manage billing in Paddle')}</button>}
+    {billing?.subscription&&<p className="small-copy">{tr('To change paid plans, cancel in Paddle and choose your new plan after the current subscription ends.')}</p>}
    </section>}
   {testCheckout&&<p className="warning">{tr('Test checkout is enabled. No real payments are collected.')}</p>}
   {currencyOptions.length>1&&<label className="membership-currency">{tr('Currency')}
@@ -148,10 +148,10 @@ export default function MembershipPage(){
       :session&&!blocked&&(purchasable||!checkoutEnabled)?<div className="membership-checkout-options">
        {[['month',plan.price,'Subscribe monthly'],['year',plan.annualPrice,'Subscribe annually']].map(([interval,price,label])=>price!=null&&
         <button key={interval} className="button primary" disabled={!purchasable||!signedIn||!!busy||!billing} onClick={()=>open('billing-checkout',{tier:id,interval,testMode:catalog.testMode,currency:plan.currency??'MXN',revision:catalog.revision})}>{tr(label)}</button>)}
-       {!checkoutEnabled&&<span className="small-copy">{tr('Checkout unavailable')}</span>}
+       {!checkoutEnabled&&<span className="small-copy">{tr('Checkout coming soon')}</span>}
       </div>
       :billing?.subscription?<a className="membership-manage" href="#billing-status">{tr('Manage your current subscription')}</a>
-      :<span className="small-copy">{tr('Checkout unavailable')}</span>;
+      :<span className="small-copy">{tr('Checkout coming soon')}</span>;
    }}/>
   <footer><a href={legalPath(locale)}>{tr('Privacy & licensing')}</a></footer>
   </div>
