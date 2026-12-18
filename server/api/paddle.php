@@ -17,13 +17,17 @@ function paddle_config(): array {
     $pick = static function (string $key, string $env) use ($config): string {
         $fromEnv = paddle_env_value($env);
         if ($fromEnv !== '') return $fromEnv;
-        $value = $config[$key] ?? '';
+        // Accept both lowercase paddle_* and uppercase PADDLE_* keys in the
+        // private config, whichever branch produced it.
+        $value = $config[$key] ?? $config[$env] ?? '';
         return is_string($value) ? trim($value) : '';
     };
     $environment = strtolower($pick('paddle_environment', 'PADDLE_ENVIRONMENT') ?: 'sandbox');
     if (!in_array($environment, ['sandbox', 'live'], true)) $environment = 'sandbox';
-    $enabled = paddle_env_value('PADDLE_CHECKOUT_ENABLED') === '1'
-        || ($config['paddle_checkout_enabled'] ?? false) === true;
+    $enabledValue = $config['paddle_checkout_enabled'] ?? $config['PADDLE_CHECKOUT_ENABLED'] ?? false;
+    $enabled = in_array(strtolower(paddle_env_value('PADDLE_CHECKOUT_ENABLED')), ['1', 'true'], true)
+        || $enabledValue === true || $enabledValue === 1
+        || (is_string($enabledValue) && in_array(strtolower(trim($enabledValue)), ['1', 'true'], true));
     return [
         'environment' => $environment,
         'checkout_enabled' => $enabled,
@@ -41,15 +45,15 @@ function paddle_config(): array {
                 'year' => $pick('paddle_price_unlimited_yearly', 'PADDLE_PRICE_UNLIMITED_YEARLY'),
             ],
         ],
-        'test_user_ids' => is_array($config['paddle_test_user_ids'] ?? null) ? $config['paddle_test_user_ids'] : [],
+        'test_user_ids' => is_array($config['paddle_test_user_ids'] ?? $config['PADDLE_TEST_USER_IDS'] ?? null) ? ($config['paddle_test_user_ids'] ?? $config['PADDLE_TEST_USER_IDS']) : [],
     ];
 }
 
 function paddle_config_complete(array $settings): bool {
     $sandbox = $settings['environment'] === 'sandbox';
-    if (!preg_match($sandbox ? '/^test_[A-Za-z0-9]+$/D' : '/^live_[A-Za-z0-9]+$/D', $settings['client_token'])) return false;
-    if (!preg_match($sandbox ? '/^pdl_sdbx_[A-Za-z0-9_]+$/D' : '/^pdl_live_[A-Za-z0-9_]+$/D', $settings['api_key'])) return false;
-    if (!preg_match('/^(pdl_)?ntfset_[A-Za-z0-9_]+$/D', $settings['webhook_secret'])) return false;
+    if (!preg_match($sandbox ? '/^test_[A-Za-z0-9_-]+$/D' : '/^live_[A-Za-z0-9_-]+$/D', $settings['client_token'])) return false;
+    if (!preg_match($sandbox ? '/^pdl_sdbx_[A-Za-z0-9_-]+$/D' : '/^pdl_live_[A-Za-z0-9_-]+$/D', $settings['api_key'])) return false;
+    if (!preg_match('/^(pdl_)?ntfset_[A-Za-z0-9_-]+$/D', $settings['webhook_secret'])) return false;
     foreach ($settings['prices'] as $intervals) {
         foreach ($intervals as $priceId) {
             if (!preg_match('/^pri_[a-z0-9]{26}$/D', $priceId)) return false;
