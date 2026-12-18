@@ -99,7 +99,7 @@ function save_plan_catalog(PDO $db, array $input): array {
 
 function account_plan_for_billing(array $access, ?array $billing): string {
     $plan = $access['masterAdmin'] || $access['plan']==='unlimited' ? 'premium' : $access['plan'];
-    if (($billing['status']??null)==='active' && (int)$billing['period_end']>time()) {
+    if (in_array($billing['status']??null,['active','trialing'],true) && (int)$billing['period_end']>time()) {
         if ($billing['tier']==='premium' || ($billing['tier']==='pro' && $plan==='free')) return $billing['tier'];
     }
     return $plan;

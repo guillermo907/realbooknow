@@ -25,6 +25,19 @@ function jazzbook_config_values(array $values): array {
         'stripe_webhook_secret'=>getenv('JAZZBOOK_STRIPE_WEBHOOK_SECRET')?:($values['JAZZBOOK_STRIPE_WEBHOOK_SECRET']??''),
         'stripe_checkout_enabled'=>getenv('JAZZBOOK_STRIPE_CHECKOUT_ENABLED')==='1'||($values['JAZZBOOK_STRIPE_CHECKOUT_ENABLED']??false)===true,
         'stripe_test_user_ids'=>$values['JAZZBOOK_STRIPE_TEST_USER_IDS']??[],
+        // Paddle values may live in the private runtime config under their
+        // PADDLE_* names or as process environment variables (paddle.php
+        // reads the environment first). Never commit real values.
+        'paddle_environment'=>$values['PADDLE_ENVIRONMENT']??'sandbox',
+        'paddle_checkout_enabled'=>($values['PADDLE_CHECKOUT_ENABLED']??false)===true,
+        'paddle_client_token'=>$values['PADDLE_CLIENT_TOKEN']??'',
+        'paddle_api_key'=>$values['PADDLE_API_KEY']??'',
+        'paddle_webhook_secret'=>$values['PADDLE_WEBHOOK_SECRET']??'',
+        'paddle_price_pro_monthly'=>$values['PADDLE_PRICE_PRO_MONTHLY']??'',
+        'paddle_price_pro_yearly'=>$values['PADDLE_PRICE_PRO_YEARLY']??'',
+        'paddle_price_unlimited_monthly'=>$values['PADDLE_PRICE_UNLIMITED_MONTHLY']??'',
+        'paddle_price_unlimited_yearly'=>$values['PADDLE_PRICE_UNLIMITED_YEARLY']??'',
+        'paddle_test_user_ids'=>$values['PADDLE_TEST_USER_IDS']??[],
         'session_seconds'=>604800,
         'allow_local_http'=>false,
     ];

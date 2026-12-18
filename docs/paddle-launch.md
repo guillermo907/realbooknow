@@ -1,7 +1,8 @@
 # JazzCoda on Paddle — launch documentation
 
-Last updated: December 17, 2026. Status: **site prepared for Paddle domain
-review; checkout not yet integrated; nothing live, nothing charging.**
+Last updated: December 17, 2026. Status: **pricing/legal pages merged to main
+(7a9ca85, deploy pending); sandbox checkout integration built on branch
+`paddle/checkout-sandbox`; nothing live, nothing charging, no real keys.**
 
 ## Decision
 
@@ -80,54 +81,115 @@ public page against the catalogue.
 - Tests: `tests/paddle-pricing.test.js` guards prices, MoR wording, disabled
   checkout and no invented price IDs; `tests/legal.test.js` updated.
 
-## Guillermo's next steps (only he can do these)
+## Checkout integration built (branch `paddle/checkout-sandbox`, Dec 17, 2026)
 
-1. **Review and merge this branch**, then deploy as usual (never done without
-   his OK). Paddle reviews the *live* site, so pages must be public first.
-2. **Create the Paddle seller account** at paddle.com as individual / sole
-   trader, country Mexico; turn on 2FA. Identity verification (INE/passport,
-   proof of address if asked) happens only on Paddle's pages — never send
-   documents or passwords in chat.
-3. **Submit jazzcoda.com for domain review** once the pages are live
-   (manual review estimated 5–7 business days). The site must show product
-   description, pricing matching the catalogue, and Terms/Refund/Privacy
-   reachable in navigation with the operator name in Terms — now satisfied.
-4. **Payout settings**: Mexican bank via SWIFT (possible $15 fee) or Payoneer;
-   $100 threshold, monthly payout by the 15th.
-5. **SAT**: change status online (RFC + Contraseña, no e.firma for the aviso):
-   keep Sueldos y salarios, add the software activity, RESICO if the contador
-   confirms. Paddle removes customer invoicing, **not** Mexican income tax:
-   payout income must be declared monthly. Confirm activity clave, RESICO
-   obligations and e.firma/buzón deadlines with a contador before first sales.
-   Timing: the aviso is due within the month after the activity starts, so do
-   it right before first sales to avoid months of zero declarations.
+Ready for sandbox the moment Guillermo creates the catalogue and config:
 
-## Checkout integration (next coding step, sandbox first)
+- **Frontend:** Paddle.js overlay from `/pricing/` (EN+ES) and `/plans/`.
+  Buttons stay disabled ("Checkout coming soon") until the server reports a
+  complete configuration; then signed-in users get yearly/monthly overlay
+  checkout, signed-out visitors are sent to Google sign-in first. Checkout
+  passes `customData.jazzcoda_user_id` + email so webhooks map the payment
+  to the JazzCoda account. No price IDs or tokens are hard-coded.
+- **Server** (`server/api/paddle.php`): `action=paddle-config` (public
+  client token + price IDs only, sandbox restricted to master admin /
+  `PADDLE_TEST_USER_IDS`), `action=paddle-webhook` (Paddle-Signature
+  HMAC-SHA256 over `ts:raw-body`, timestamp tolerance, event idempotency,
+  out-of-order guard), `action=paddle-portal` / `billing-portal`
+  (authenticated customer-portal session minted per click, customer ID from
+  the signed-in account only).
+- **Webhooks handled:** `subscription.created`, `subscription.updated`,
+  `subscription.canceled`, `transaction.completed` (reconciles the
+  subscription through the Paddle API). Price ID → tier mapping:
+  Pro prices → `pro`, Unlimited prices → internal `premium`. Scheduled
+  cancellation keeps access to period end; canceled/past-due drops to Free.
+  A browser redirect alone never grants access.
+- **Storage:** migration `server/sql/006_paddle_billing.sql`
+  (`jazzbook_paddle_billing` keyed by user + environment, so sandbox can
+  never leak into live access; `jazzbook_paddle_events` for idempotency).
+  Import it after 005 before enabling checkout.
+- **Config names** (private server config / environment only, never git or
+  chat): `PADDLE_ENVIRONMENT` (`sandbox`|`live`),
+  `PADDLE_CHECKOUT_ENABLED` (1/true), `PADDLE_CLIENT_TOKEN`,
+  `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_PRO_MONTHLY`,
+  `PADDLE_PRICE_PRO_YEARLY`, `PADDLE_PRICE_UNLIMITED_MONTHLY`,
+  `PADDLE_PRICE_UNLIMITED_YEARLY`, optional `PADDLE_TEST_USER_IDS`.
+  Sandbox values must match sandbox prefixes (`test_`, `pdl_sdbx_`) and
+  live values live prefixes, or checkout refuses to open.
+- **Tests:** `tests/paddle-checkout.test.js` with mocked payloads (config
+  gating, signatures, activate/update/cancel/dedupe, overlay options, no
+  committed credentials).
 
-1. In Paddle **sandbox**, create products/prices exactly as the table above
-   (yearly first). Note the price IDs (`pri_...`) — they go in server config,
-   never hard-coded from guesses.
-2. Frontend: Paddle.js overlay checkout from `/pricing/` and `/plans/`,
-   passing the JazzCoda user ID as custom data so webhooks can map the
-   subscription to the account. Enable the disabled buttons only then.
-3. Server: webhook endpoint (PHP, alongside `server/api/`) verifying the
-   Paddle signature, handling `subscription.created/updated/canceled`,
-   `transaction.completed`, `transaction.payment_failed` and adjustments/
-   refunds; map price ID → tier (Free/Pro/Unlimited; internal Unlimited ID is
-   `premium` today — keep or migrate deliberately) and store customer/
-   subscription IDs, status and period end. A browser redirect alone never
-   grants access; only verified webhooks/reconciliation do.
-4. Customer portal link for cancel/payment-method updates; test in sandbox:
-   subscribe, upgrade, cancel, failed payment, refund, entitlement drop.
-5. Env/config **names only** (values live in the private server config, never
-   in git or chat): `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`,
-   `PADDLE_CLIENT_TOKEN`, `PADDLE_ENVIRONMENT` (`sandbox`|`live`),
-   `PADDLE_PRICE_PRO_MONTHLY`, `PADDLE_PRICE_PRO_YEARLY`,
-   `PADDLE_PRICE_UNLIMITED_MONTHLY`, `PADDLE_PRICE_UNLIMITED_YEARLY`.
-6. Go live: recreate products/prices in live mode identical to the pricing
-   page, swap sandbox keys for live keys, register the live webhook, then one
-   real purchase with Guillermo's own card (unlock → portal cancel → refund →
-   entitlement drops) before announcing.
+## Guillermo's steps (only he can do these — approval/identity actions)
+
+Nothing below needs to be sent in chat: passwords, ID documents, API keys
+and webhook secrets go only into Paddle's pages and the private server
+config.
+
+### 1. Deploy what is already merged
+Deploy main (7a9ca85) to HostGator so `/pricing/`, Terms, Refund and
+Privacy are live on https://jazzcoda.com — Paddle reviews the live site.
+Import `006_paddle_billing.sql` when the checkout branch is merged/deployed.
+
+### 2. Create the Paddle sandbox account (testing, no real money)
+- Sign up: https://sandbox-login.paddle.com/signup (separate from live;
+  confirm email, turn on 2FA). Guide: https://developer.paddle.com/sdks/sandbox/
+- **Catalog > Products:** create exactly two products, tax category **SaaS**:
+  - `JazzCoda Pro` — "10 Harmony Insights per day, full chart library and
+    backing trio." Prices: **$6.99 USD monthly**, **$49 USD yearly**.
+  - `JazzCoda Unlimited` — "Unlimited Harmony Insights, full chart library
+    and backing trio." Prices: **$9.99 USD monthly**, **$79 USD yearly**.
+  No trial, quantity 1, tax mode: account setting (prices exclude tax;
+  Paddle calculates it at checkout). Copy each `pri_...` price ID.
+- **My account > Settings > Authentication:** create a client-side token
+  (`test_...`) and an API key (`pdl_sdbx_...`) with subscription read +
+  customer portal session write permissions.
+- **Checkout > Checkout settings:** set the default payment link to
+  `https://jazzcoda.com/pricing/` (sandbox needs no domain approval).
+- **Developer tools > Notifications:** new destination
+  `https://jazzcoda.com/api/index.php?action=paddle-webhook`, subscribe to
+  `subscription.created`, `subscription.updated`, `subscription.canceled`,
+  `transaction.completed`. Copy the destination secret (`pdl_ntfset_...`).
+- Put the sandbox values into the private server config / environment
+  (names above), `PADDLE_ENVIRONMENT=sandbox`,
+  `PADDLE_CHECKOUT_ENABLED=1`, then tell Muse "sandbox listo" — Muse runs
+  the test purchase with a Paddle test card, checks entitlement on/off,
+  portal cancel and refund, without asking for any secret.
+
+### 3. Create the live seller account + verification
+- Sign up: https://vendors.paddle.com/signup — individual / sole trader,
+  country **Mexico**, product: JazzCoda software subscription,
+  website https://jazzcoda.com. Turn on 2FA.
+  Checklist: https://developer.paddle.com/build/go-live-checklist/
+- **Identity verification** (only on Paddle/Sumsub pages): government ID
+  (INE or passport) and proof of address if asked. Individuals skip
+  business verification.
+- **Domain review:** My account > Settings > Website approval > add
+  `jazzcoda.com` and submit (needs step 1 deployed; manual review is
+  estimated at 5–7 business days). Then set the live default payment link
+  to `https://jazzcoda.com/pricing/`.
+- **Payouts:** Mexican bank account via SWIFT (possible ~$15 fee) or
+  Payoneer; threshold $100, monthly payout by the 15th. Enter bank details
+  only in Paddle.
+- **Tax settings:** confirm balance currency USD and that Paddle collects
+  sales tax/VAT as merchant of record; give Paddle your Mexican tax ID
+  (RFC) only in its dashboard if it asks.
+
+### 4. Recreate the catalogue in live + switch config
+Same two products/prices as sandbox, live client token (`live_...`), live
+API key (`pdl_live_...`), live notification destination with the same
+webhook URL/events and its own secret. Replace the server config values,
+set `PADDLE_ENVIRONMENT=live`, keep `PADDLE_CHECKOUT_ENABLED` off until
+Muse verifies, then one real purchase with Guillermo's own card
+(unlock → portal cancel → refund → access drops) before announcing.
+
+### 5. SAT (before first live sales)
+Change status online with RFC + Contraseña (no e.firma for the aviso):
+keep Sueldos y salarios, add the software activity, RESICO if the contador
+confirms. Paddle removes customer invoicing/CFDI, **not** Mexican income
+tax: declare payout income monthly. Confirm activity clave, RESICO
+obligations and e.firma/buzón deadlines with a contador. Do the aviso
+right before first sales to avoid months of zero declarations.
 
 ## Migrating to Stripe later (after e.firma)
 

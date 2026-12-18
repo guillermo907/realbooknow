@@ -218,12 +218,16 @@ function stripe_webhook(PDO $db): never {
 }
 
 function billing_route(string $action): void {
-    if (!in_array($action,['plans','admin-plans','billing-status','billing-checkout','billing-portal','billing-refresh'],true)) return;
+    if (!in_array($action,['plans','admin-plans','billing-status','billing-checkout','billing-portal','billing-refresh','paddle-config','paddle-portal'],true)) return;
     $db = database();
     if ($action==='plans') {
         if ($_SERVER['REQUEST_METHOD']!=='GET') fail(405,'Method not allowed.');
         $catalog = plan_catalog($db);
         // Public catalog has no session. Sandbox access comes from billing-status.
+        $paddle = function_exists('paddle_config') ? paddle_config() : null;
+        if ($paddle && paddle_config_complete($paddle)) {
+            answer($catalog+['provider'=>'paddle','checkoutEnabled'=>$catalog['ready']&&$paddle['environment']==='live'&&$paddle['checkout_enabled'],'testMode'=>$paddle['environment']==='sandbox','currency'=>'USD']);
+        }
         answer($catalog+['checkoutEnabled'=>$catalog['ready']&&stripe_live_mode()&&billing_enabled(),'testMode'=>!stripe_live_mode(),'currency'=>'MXN']);
     }
     if ($action==='admin-plans') {
@@ -233,6 +237,14 @@ function billing_route(string $action): void {
         answer(save_plan_catalog($db,body()));
     }
     $user = user();
+    if ($action==='paddle-config') {
+        if ($_SERVER['REQUEST_METHOD']!=='GET') fail(405,'Method not allowed.');
+        $settings = paddle_config();
+        answer(paddle_public_config($user,$settings)+[
+            'user'=>$user?['id'=>$user['id'],'email'=>$user['email'],'plan'=>$user['plan']]:null,
+            'signInRequired'=>true,
+        ]);
+    }
     if (!$user) fail(401,'Sign in with Google first.');
     if (isset($user['previewAs'])) {
         if ($action==='billing-status' && $_SERVER['REQUEST_METHOD']==='GET') {
@@ -242,6 +254,10 @@ function billing_route(string $action): void {
     }
     if ($action==='billing-status') {
         if ($_SERVER['REQUEST_METHOD']!=='GET') fail(405,'Method not allowed.');
+        $settings = paddle_config();
+        if (paddle_config_complete($settings) || account_paddle_record($db,$user)!==null) {
+            answer(paddle_status_response($db,$user));
+        }
         $row = billing_schema_ready($db)?account_billing_record($db,$user):null;
         answer(billing_status_response($user,$row));
     }
@@ -251,8 +267,16 @@ function billing_route(string $action): void {
     if (!billing_schema_ready($db)) fail(503,'Billing setup is incomplete.');
     if ($action==='billing-checkout') {
         if ($user['status']!=='active') fail(403,'Account access is suspended.');
+        if (paddle_config_complete(paddle_config())) fail(409,'Paddle checkout opens in the browser overlay.');
         if (!billing_enabled()) fail(503,'Checkout is not open yet.');
         answer(create_billing_checkout($db,$user,$input));
+    }
+    if ($action==='paddle-portal' || ($action==='billing-portal' && account_paddle_record($db,$user)!==null)) {
+        answer(paddle_portal_url($db,$user));
+    }
+    if ($action==='billing-refresh' && account_paddle_record($db,$user)!==null) {
+        // Paddle access is webhook-authoritative; refresh just re-reads it.
+        answer(paddle_status_response($db,$user));
     }
     $row = account_billing_record($db,$user);
     if (!$row||empty(config()['stripe_secret_key'])) fail(409,'There is no Stripe billing account to manage.');

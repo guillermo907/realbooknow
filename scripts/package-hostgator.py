@@ -20,13 +20,13 @@ with ZipFile(release/'jazzbook-hostgator-web.zip','w',ZIP_DEFLATED) as z:
  if 'api/' not in z.namelist():
   z.writestr('api/','');z.getinfo('api/').external_attr=((stat.S_IFDIR|0o755)<<16)|0x10
  public_file(z,root/'server/song.php','song.php')
- for name in ['index.php','song-pages.php','chart-directory.php','bootstrap.php','shared-config.php','master-admin.php','site.php','users.php','usage.php','subscriptions.php','plan-catalog.php','billing.php','.htaccess']:public_file(z,root/'server/api'/name,'api/'+name)
+ for name in ['index.php','song-pages.php','chart-directory.php','bootstrap.php','shared-config.php','master-admin.php','site.php','users.php','usage.php','subscriptions.php','plan-catalog.php','billing.php','paddle.php','.htaccess']:public_file(z,root/'server/api'/name,'api/'+name)
  z.writestr('.htaccess',(root/'server/web.htaccess').read_text().replace('ErrorDocument 404 /404.html','ErrorDocument 404 '+os.environ.get('NEXT_PUBLIC_BASE_PATH','')+'/404.html'))
  z.getinfo('.htaccess').external_attr=(stat.S_IFREG|0o644)<<16
- z.writestr('deployment.json',json.dumps({'app':'JazzCoda','backend':'PHP 8.2+ / MySQL','basePath':os.environ.get('NEXT_PUBLIC_BASE_PATH',''),'schema':5})+'\n')
+ z.writestr('deployment.json',json.dumps({'app':'JazzCoda','backend':'PHP 8.2+ / MySQL','basePath':os.environ.get('NEXT_PUBLIC_BASE_PATH',''),'schema':6})+'\n')
  z.getinfo('deployment.json').external_attr=(stat.S_IFREG|0o644)<<16
 with ZipFile(release/'jazzbook-hostgator-setup.zip','w',ZIP_DEFLATED) as z:
- for rel in ['server/private/config.example.php','server/private/config-path.example.php','server/sql/001_accounts_catalog.sql','server/sql/002_site_admin.sql','server/sql/003_users_usage.sql','server/sql/004_insight_allowances.sql','server/sql/005_billing.sql','docs/billing.md','server/private/prune-usage.php','docs/seo-and-indexing.md','LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','docs/licensing-and-release.md','docs/audio-loading.md','docs/users-and-usage.md','docs/insight-allowances.md','docs/hostgator-rollout.md','docs/harmony-insights.md','docs/harmony-insights-validation.md','public/harmony-insights-sources.json']:
+ for rel in ['server/private/config.example.php','server/private/config-path.example.php','server/sql/001_accounts_catalog.sql','server/sql/002_site_admin.sql','server/sql/003_users_usage.sql','server/sql/004_insight_allowances.sql','server/sql/005_billing.sql','server/sql/006_paddle_billing.sql','docs/billing.md','docs/paddle-launch.md','server/private/prune-usage.php','docs/seo-and-indexing.md','LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','docs/licensing-and-release.md','docs/audio-loading.md','docs/users-and-usage.md','docs/insight-allowances.md','docs/hostgator-rollout.md','docs/harmony-insights.md','docs/harmony-insights-validation.md','public/harmony-insights-sources.json']:
   p=root/rel
   if p.exists():z.write(p,rel)
 print(release/'jazzbook-hostgator-web.zip');print(release/'jazzbook-hostgator-setup.zip')
@@ -39,3 +39,4 @@ shutil.copy2(root/'server/sql/003_users_usage.sql',release/'jazzbook-users-usage
 shutil.copy2(root/'server/sql/004_insight_allowances.sql',release/'jazzbook-insight-allowances.sql')
 
 shutil.copy2(root/'server/sql/005_billing.sql',release/'jazzbook-billing.sql')
+shutil.copy2(root/'server/sql/006_paddle_billing.sql',release/'jazzbook-paddle-billing.sql')

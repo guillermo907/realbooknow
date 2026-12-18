@@ -2,6 +2,14 @@
   "scope": "Installed packages, including build tools; not an independent legal certification",
   "packages": [
     {
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
       "name": "@img/colour",
       "version": "1.1.0",
       "license": "MIT",
@@ -10,7 +18,13 @@
       ]
     },
     {
-      "name": "@img/sharp-darwin-arm64",
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.3",
+      "license": "LGPL-3.0-or-later",
+      "notices": []
+    },
+    {
+      "name": "@img/sharp-linux-x64",
       "version": "0.35.4",
       "license": "Apache-2.0",
       "notices": [
@@ -18,10 +32,12 @@
       ]
     },
     {
-      "name": "@img/sharp-libvips-darwin-arm64",
-      "version": "1.3.3",
-      "license": "LGPL-3.0-or-later",
-      "notices": []
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.4",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "notices": [
+        "LICENSE"
+      ]
     },
     {
       "name": "@next/env",
@@ -30,7 +46,7 @@
       "notices": []
     },
     {
-      "name": "@next/swc-darwin-arm64",
+      "name": "@next/swc-linux-x64-gnu",
       "version": "16.3.5",
       "license": "MIT",
       "notices": []
@@ -44,7 +60,7 @@
       ]
     },
     {
-      "name": "@parcel/watcher-darwin-arm64",
+      "name": "@parcel/watcher-linux-x64-glibc",
       "version": "2.6.0",
       "license": "MIT",
       "notices": [
@@ -251,9 +267,9 @@
     }
   ],
   "missingStandaloneText": [
-    "@img/sharp-libvips-darwin-arm64",
+    "@img/sharp-libvips-linux-x64",
     "@next/env",
-    "@next/swc-darwin-arm64",
+    "@next/swc-linux-x64-gnu",
     "client-only"
   ]
 }

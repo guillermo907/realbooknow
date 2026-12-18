@@ -2,8 +2,9 @@ import {basePath,siteOrigin} from './seo.js';
 
 // Public launch pricing for the Paddle domain review (Dec 17, 2026).
 // These prices MUST match the Paddle catalogue exactly before checkout opens.
-// Checkout is intentionally not wired yet: no Paddle price IDs exist, so the
-// pricing page shows disabled "coming soon" buttons instead of inventing IDs.
+// Checkout opens via Paddle.js only when the server reports a complete
+// Paddle configuration (see src/lib/paddle.js); until then the pricing
+// page shows disabled "coming soon" buttons instead of inventing IDs.
 export const pricingPlans=[
  {id:'free',name:'Free',monthly:0,yearly:0,insights:{en:'1 Harmony Insight per day',es:'1 Harmony Insight al día'}},
  {id:'pro',name:'Pro',monthly:6.99,yearly:49,insights:{en:'10 Harmony Insights per day',es:'10 Harmony Insights al día'}},
@@ -17,7 +18,7 @@ export const pricingCopy={
   included:'Included in every plan: the full chart library, backing tracks in any key and tempo, and library sync with Google sign-in.',
   month:'month',year:'year',bestValue:'Best value — yearly',
   save:{pro:'Save 42% vs monthly',unlimited:'Save 34% vs monthly'},
-  freeCta:'Open JazzCoda',comingSoon:'Checkout coming soon',
+  freeCta:'Open JazzCoda',comingSoon:'Checkout coming soon',subscribeYearly:'Subscribe yearly',subscribeMonthly:'Subscribe monthly',signIn:'Sign in to subscribe',testMode:'Test checkout — no real payments.',
   taxNote:'Prices are in USD. Taxes may apply depending on your country and are calculated at checkout.',
   morNote:'Payments are processed by Paddle, our merchant of record and reseller. Paddle handles checkout, invoicing, sales tax/VAT, refunds and subscription billing; JazzCoda never sees or stores your full card number.',
   renewNote:'Paid plans renew automatically at the selected interval until cancelled. You can cancel at any time and keep access until the end of the paid period.',
@@ -29,7 +30,7 @@ export const pricingCopy={
   included:'Incluido en todos los planes: la biblioteca completa de partituras, acompañamiento en cualquier tono y tempo, y sincronización con tu cuenta de Google.',
   month:'mes',year:'año',bestValue:'Mejor valor — anual',
   save:{pro:'Ahorra 42% vs mensual',unlimited:'Ahorra 34% vs mensual'},
-  freeCta:'Abrir JazzCoda',comingSoon:'Pago próximamente',
+  freeCta:'Abrir JazzCoda',comingSoon:'Pago próximamente',subscribeYearly:'Suscribirme anual',subscribeMonthly:'Suscribirme mensual',signIn:'Inicia sesión para suscribirte',testMode:'Pago de prueba — sin cobros reales.',
   taxNote:'Precios en USD. Pueden aplicar impuestos según tu país; se calculan al pagar.',
   morNote:'Los pagos los procesa Paddle, nuestro comerciante registrado (merchant of record) y revendedor. Paddle gestiona el pago, la facturación, impuestos/IVA, reembolsos y la facturación recurrente; JazzCoda nunca ve ni guarda tu número de tarjeta completo.',
   renewNote:'Los planes de pago se renuevan automáticamente en el intervalo elegido hasta que canceles. Puedes cancelar cuando quieras y conservas el acceso hasta el fin del periodo pagado.',

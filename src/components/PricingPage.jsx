@@ -1,13 +1,15 @@
 import React from 'react';
 import Icon from './Icon.jsx';
 import PublicTheme from './PublicTheme.jsx';
+import PaddlePricingActions from './PaddlePricingActions.jsx';
 import {pricingCopy,pricingPlans,pricingPath} from '../lib/pricing.js';
 import {legalContact,legalPath} from '../lib/legal.js';
 import {basePath,publicPath} from '../lib/seo.js';
 
 // Static, signed-out pricing page for visitors and the Paddle domain review.
 // Prices come from src/lib/pricing.js and must match the Paddle catalogue.
-// Checkout buttons stay disabled until real Paddle products/prices exist.
+// Checkout buttons stay disabled until the server reports a complete
+// Paddle configuration (real products/prices created by Guillermo).
 export default function PricingPage({locale='en'}){
  const lang=locale==='es'?'es':'en',c=pricingCopy[lang];
  const money=value=>'$'+value.toFixed(2).replace(/\.00$/,'');
@@ -38,7 +40,7 @@ export default function PricingPage({locale='en'}){
        <strong><Icon name="harmonyInsights" size={22}/>{plan.insights[lang]}</strong>
        {plan.id==='free'
         ?<a className="button secondary" href={publicPath(lang)}>{c.freeCta}</a>
-        :<button type="button" className="button primary" disabled aria-disabled="true">{c.comingSoon}</button>}
+        :<PaddlePricingActions planId={plan.id} locale={lang} labels={{comingSoon:c.comingSoon,yearly:c.subscribeYearly,monthly:c.subscribeMonthly,signIn:c.signIn,testMode:c.testMode}}/>}
       </div>
      </article>)}
     </div>

@@ -56,7 +56,7 @@ class HostGatorPackageTests(unittest.TestCase):
         with ZipFile(root / 'release/jazzbook-hostgator-web.zip') as archive:
             for name in ['api/users.php', 'api/usage.php', 'api/subscriptions.php', 'api/plan-catalog.php', 'api/billing.php']:
                 self.assertIn(name, archive.namelist())
-            self.assertEqual(json.loads(archive.read('deployment.json'))['schema'], 5)
+            self.assertEqual(json.loads(archive.read('deployment.json'))['schema'], 6)
             self.assertIn('plans/index.html', archive.namelist())
             self.assertIn('billing/index.html', archive.namelist())
             self.assertNotIn('server/private/prune-usage.php', archive.namelist())
