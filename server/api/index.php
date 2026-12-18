@@ -6,6 +6,7 @@ require __DIR__.'/song-pages.php';
 require __DIR__.'/usage.php';
 require __DIR__.'/subscriptions.php';
 require __DIR__.'/billing.php';
+require __DIR__.'/paddle.php';
 header('X-Robots-Tag: noindex, nofollow');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');
 $loginStage='initialization';
 try {
@@ -23,6 +24,7 @@ try {
  }
  if($action==='plans')billing_route($action);
  if($action==='stripe-webhook')stripe_webhook(database());
+ if($action==='paddle-webhook')paddle_webhook(database());
  start_session();
  if($action==='health'){$version=database()->query("SELECT value FROM jazzbook_meta WHERE name='schema'")->fetchColumn();answer(['ready'=>true,'schema'=>(int)$version]);}
  if($action==='session'){if($_SERVER['REQUEST_METHOD']!=='GET')fail(405,'Method not allowed.');answer(['available'=>true,'user'=>user(),'csrf'=>$_SESSION['csrf']]);}

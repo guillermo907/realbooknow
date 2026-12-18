@@ -60,7 +60,7 @@ function claim_insight_song(PDO $db,array $actor,array $input): array {
  if($access['status']!=='active')fail(403,'Account access is suspended.');
  $policy=subscription_policy($db);
  $tier=($access['masterAdmin']||$access['plan']==='unlimited')?'premium':$access['plan'];
- if(billing_schema_ready($db))$tier=account_plan_for_billing($access,account_billing_record($db,$access+['id'=>(int)$actor['id']]));
+ if(billing_schema_ready($db))$tier=account_plan_for_billing($access,(function_exists('effective_billing_record')?effective_billing_record($db,$access+['id'=>(int)$actor['id']]):account_billing_record($db,$access+['id'=>(int)$actor['id']])));
  [$limit,$level,$follow]=insight_entitlement($db,$policy,$tier);
  // Before schema 4, existing Pro access remains available; Free fails closed.
  [$day,$start,$expiresAt,$period]=insight_window($tier);$used=0;$already=false;

@@ -5,6 +5,7 @@ import {accountRequest,apiURL} from '../lib/account-api.js';
 import {translate} from '../lib/i18n.js';
 import {membershipReturnPath} from '../lib/membership.js';
 import {legalPath} from '../lib/legal.js';
+import {openPaddleCheckout} from '../lib/paddle.js';
 
 import Icon from './Icon.jsx';
 import AboutBackLink from './AboutBackLink.jsx';
@@ -71,6 +72,10 @@ export default function MembershipPage(){
  async function open(action,input={}){
   setBusy(action);setError('');
   try{
+   if(action==='billing-checkout'&&billing?.provider==='paddle'){
+    await openPaddleCheckout({...billing.paddle,user:session.user},{tier:input.tier,interval:input.interval,locale});
+    setBusy('');return;
+   }
    const result=await accountRequest(action,{method:'POST',csrf:session.csrf,body:input});
    window.location.assign(result.url);
   }catch(e){setError(e.message);setBusy('');if(e.status===409&&action==='billing-checkout'){load().then(()=>setError(e.message));}}
@@ -91,15 +96,19 @@ export default function MembershipPage(){
  });
  const currencyOptions=[...new Set(currencies)];
  const currency=currencyOptions.includes(billingCurrency)?billingCurrency:currencyOptions[0];
- const regionalCatalog=catalog?.ready&&currency?{...catalog,plans:Object.fromEntries(Object.entries(catalog.plans).map(([id,plan])=>{
+ const paddle=billing?.provider==='paddle'||catalog?.provider==='paddle';
+ const paddleCatalog=catalog?.ready&&paddle?{...catalog,plans:{...catalog.plans,
+  pro:{...catalog.plans.pro,name:'Pro',currency:'USD',price:699,annualPrice:4900,mxnPrice:null,mxnAnnualPrice:null},
+  premium:{...catalog.plans.premium,name:'Unlimited',currency:'USD',price:999,annualPrice:7900,mxnPrice:null,mxnAnnualPrice:null}}}:null;
+ const regionalCatalog=paddleCatalog||(catalog?.ready&&currency?{...catalog,plans:Object.fromEntries(Object.entries(catalog.plans).map(([id,plan])=>{
   if(id==='free')return [id,{...plan,currency}];
   if(currency===(plan.currency??'MXN'))return [id,plan];
   return [id,{...plan,currency,price:currency==='MXN'?plan.mxnPrice??null:null,annualPrice:currency==='MXN'?plan.mxnAnnualPrice??null:null}];
- }))}:catalog;
+ }))}:catalog);
 
  const testCheckout=catalog?.ready&&catalog.testMode===true&&billing?.testCheckoutEnabled===true;
  const testingOwner=testCheckout&&session?.user?.masterAdmin;
- const checkoutEnabled=testCheckout||(catalog?.testMode===false&&catalog.checkoutEnabled);
+ const checkoutEnabled=testCheckout||(paddle?billing?.paddle?.enabled===true:(catalog?.testMode===false&&catalog.checkoutEnabled));
  const current=billing?.plan||session?.user?.plan||'free';
  const login=apiURL('login',{return:'billing',lang:locale});
 
@@ -128,7 +137,7 @@ export default function MembershipPage(){
     {billing?.subscription&&<p className="small-copy">{tr('To change paid plans, cancel in Paddle and choose your new plan after the current subscription ends.')}</p>}
    </section>}
   {testCheckout&&<p className="warning">{tr('Test checkout is enabled. No real payments are collected.')}</p>}
-  {currencyOptions.length>1&&<label className="membership-currency">{tr('Currency')}
+  {!paddle&&currencyOptions.length>1&&<label className="membership-currency">{tr('Currency')}
    <select value={currency} onChange={e=>{
     setBillingCurrency(e.target.value);
     try{localStorage.setItem('jazzbook-billing-currency',e.target.value);}catch{}
