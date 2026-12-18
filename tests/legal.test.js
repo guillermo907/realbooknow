@@ -17,7 +17,7 @@ function render(locale,compact=false){
 }
 test('licensing center preserves attribution and separates code rights, hosted access and third-party terms',()=>{
  const html=render('en');
- for(const text of ['Guillermo López','guillermolopezdev@gmail.com','PolyForm Noncommercial','not an OSI open-source license','third-party','postal address','No royalty on your original music'])assert.ok(html.includes(text),text);
+ for(const text of ['Guillermo López','guillermolopezdev@gmail.com','PolyForm Noncommercial','not an OSI open-source license','third-party','Zapopan, Jalisco, México','Paddle','14 days','No royalty on your original music'])assert.ok(html.includes(text),text);
  assert.equal((html.match(/<h1>/g)||[]).length,1);assert.doesNotMatch(render('es',true),/<h1>/);
  for(const locale of seo.SEO_LANGUAGES){const meta=legal.legalMetadata(locale);assert.equal(Object.keys(meta.alternates.languages).length,seo.SEO_LANGUAGES.length+1);assert.ok(render(locale).includes((legal.legalCopy[locale]||legal.legalCopy.en).title.replaceAll('&','&amp;')));}
 });

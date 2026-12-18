@@ -110,7 +110,7 @@ export default function PlanComparison({catalog,locale,selected,subscription,act
    })}</div>}
   {ready&&<div className="plan-notes">
    <div><Icon name="clock"/>{tr('Insights limits reset at midnight UTC. Reopening the same chart that day does not count again.')}</div>
-   <div><Icon name="shield"/>{tr('Paid plans renew at the selected billing interval. Review the total in Stripe before paying. You can cancel from Billing.')}</div>
+   <div><Icon name="shield"/>{tr('Paid plans renew at the selected billing interval. Review the total in Paddle before paying. Taxes may apply. You can cancel from Billing.')}</div>
   </div>}
  </div>;
 }

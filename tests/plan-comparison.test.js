@@ -95,6 +95,6 @@ test('Plans offers direct monthly and annual checkout and keeps subscription man
  assert.equal(plansView({enabled:false}).match(/disabled=""/g).length,2);
  assert.match(plansView({user:null}),/href="\/login"/);
  const member=plansView({user:{plan:'pro'},billing:{hasCustomer:true,subscription:{tier:'pro',status:'active'}}});
- assert.match(member,/Manage billing in Stripe/);
+ assert.match(member,/Manage billing in Paddle/);
  assert.doesNotMatch(member,/Subscribe monthly/);
 });
