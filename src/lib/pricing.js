@@ -12,7 +12,7 @@ export const pricingPlans=[
 export const pricingPath=(locale='en')=>basePath+'/'+(locale==='en'?'':locale+'/')+'pricing/';
 export const pricingCopy={
  en:{
-  title:'JazzCoda pricing',tag:'PLANS',back:'Back to JazzCoda',
+  title:'JazzCoda pricing',tag:'PLANS',back:'Back to JazzCoda',nav:'Pricing',
   lead:'Chord charts, a backing trio and Harmony Insights in your browser. Start free; upgrade when you want more Insights every day.',
   included:'Included in every plan: the full chart library, backing tracks in any key and tempo, and library sync with Google sign-in.',
   month:'month',year:'year',bestValue:'Best value — yearly',
@@ -24,7 +24,7 @@ export const pricingCopy={
   legal:'Terms of Service',refunds:'Refund Policy',privacy:'Privacy Policy',contact:'Questions? Contact us at',
  },
  es:{
-  title:'Precios de JazzCoda',tag:'PLANES',back:'Volver a JazzCoda',
+  title:'Precios de JazzCoda',tag:'PLANES',back:'Volver a JazzCoda',nav:'Precios',
   lead:'Partituras de acordes, un trío de acompañamiento y Harmony Insights en tu navegador. Empieza gratis; mejora cuando quieras más Insights cada día.',
   included:'Incluido en todos los planes: la biblioteca completa de partituras, acompañamiento en cualquier tono y tempo, y sincronización con tu cuenta de Google.',
   month:'mes',year:'año',bestValue:'Mejor valor — anual',

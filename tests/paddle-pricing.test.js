@@ -25,3 +25,10 @@ test('pricing page ships no invented Paddle price IDs and checkout is disabled',
  assert.match(legal,/Guillermo López García, Zapopan, Jalisco, México/);
  assert.match(legal,/14 days of your first paid subscription/);
 });
+test('pricing page is reachable from public navigation, not only the sitemap',()=>{
+ // Paddle domain review requires pricing clearly available across the domain.
+ const overview=readFileSync('src/components/PublicOverview.jsx','utf8');
+ assert.match(overview,/pricingPath\(locale==='es'\?'es':'en'\)/);
+ assert.equal(pricingCopy.en.nav,'Pricing');
+ assert.equal(pricingCopy.es.nav,'Precios');
+});
