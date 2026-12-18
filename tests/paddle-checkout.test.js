@@ -121,3 +121,28 @@ test('no real Paddle credentials or price IDs are committed',()=>{
  const index=readFileSync('server/api/index.php','utf8');
  assert.match(index,/paddle-webhook/);
 });
+
+test('config accepts PADDLE_* and paddle_* keys in both config branches',()=>{
+ const run=spawnSync('php',['-r',`
+  require 'server/api/shared-config.php';
+  $prices=['PADDLE_PRICE_PRO_MONTHLY'=>'a','PADDLE_PRICE_PRO_YEARLY'=>'b',
+   'PADDLE_PRICE_UNLIMITED_MONTHLY'=>'c','PADDLE_PRICE_UNLIMITED_YEARLY'=>'d'];
+  $dedicated=jazzbook_config_values(['db_dsn'=>'x','PADDLE_ENVIRONMENT'=>'sandbox',
+   'PADDLE_CHECKOUT_ENABLED'=>true,'PADDLE_CLIENT_TOKEN'=>'test_x']+$prices);
+  $shared=jazzbook_config_values(['DB_USER'=>'u','GOOGLE_CLIENT_ID'=>'g',
+   'paddle_environment'=>'sandbox','paddle_checkout_enabled'=>'true',
+   'paddle_client_token'=>'test_y',
+   'paddle_price_pro_monthly'=>'a','paddle_price_pro_yearly'=>'b',
+   'paddle_price_unlimited_monthly'=>'c','paddle_price_unlimited_yearly'=>'d']);
+  echo json_encode([$dedicated['paddle_client_token'],$dedicated['paddle_checkout_enabled'],
+   $dedicated['paddle_price_pro_yearly'],$shared['paddle_client_token'],
+   $shared['paddle_checkout_enabled'],$shared['paddle_price_unlimited_yearly']]);`],{encoding:'utf8'});
+ assert.equal(run.status,0,run.stderr);
+ assert.deepEqual(JSON.parse(run.stdout),['test_x',true,'b','test_y',true,'d']);
+ const relaxed=php(`
+  $s=$settings;$s['client_token']='test_abc-def_123';$s['api_key']='pdl_sdbx_abc-def_123';
+  $s['webhook_secret']='pdl_ntfset_abc-def_123';
+  $live=array_replace($s,['environment'=>'live']);
+  echo json_encode([paddle_config_complete($s),paddle_config_complete($live)]);`);
+ assert.deepEqual(relaxed,[true,false]);
+});

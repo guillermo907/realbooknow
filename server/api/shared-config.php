@@ -2,7 +2,20 @@
 declare(strict_types=1);
 // The calculator's existing runtime.php remains the owner of shared credentials.
 function jazzbook_config_values(array $values): array {
-    if (isset($values['db_dsn'])) return $values; // Dedicated Jazzbook config still works.
+    if (isset($values['db_dsn'])) {
+        // Dedicated config: normalize uppercase PADDLE_* keys to the
+        // lowercase paddle_* names paddle_config() reads (and vice versa
+        // is handled there), so either spelling works in either file.
+        foreach (['environment','checkout_enabled','client_token','api_key','webhook_secret',
+                  'price_pro_monthly','price_pro_yearly','price_unlimited_monthly',
+                  'price_unlimited_yearly','test_user_ids'] as $suffix) {
+            $upper = 'PADDLE_' . strtoupper($suffix);
+            if (!isset($values['paddle_' . $suffix]) && isset($values[$upper])) {
+                $values['paddle_' . $suffix] = $values[$upper];
+            }
+        }
+        return $values;
+    }
     if (!array_key_exists('DB_USER',$values) || !array_key_exists('GOOGLE_CLIENT_ID',$values)) throw new RuntimeException('Unrecognized shared configuration.');
     $emails=$values['ADMIN_EMAILS']??'';
     $emails=is_array($emails)?$emails:explode(',',(string)$emails);
@@ -28,16 +41,16 @@ function jazzbook_config_values(array $values): array {
         // Paddle values may live in the private runtime config under their
         // PADDLE_* names or as process environment variables (paddle.php
         // reads the environment first). Never commit real values.
-        'paddle_environment'=>$values['PADDLE_ENVIRONMENT']??'sandbox',
-        'paddle_checkout_enabled'=>($values['PADDLE_CHECKOUT_ENABLED']??false)===true,
-        'paddle_client_token'=>$values['PADDLE_CLIENT_TOKEN']??'',
-        'paddle_api_key'=>$values['PADDLE_API_KEY']??'',
-        'paddle_webhook_secret'=>$values['PADDLE_WEBHOOK_SECRET']??'',
-        'paddle_price_pro_monthly'=>$values['PADDLE_PRICE_PRO_MONTHLY']??'',
-        'paddle_price_pro_yearly'=>$values['PADDLE_PRICE_PRO_YEARLY']??'',
-        'paddle_price_unlimited_monthly'=>$values['PADDLE_PRICE_UNLIMITED_MONTHLY']??'',
-        'paddle_price_unlimited_yearly'=>$values['PADDLE_PRICE_UNLIMITED_YEARLY']??'',
-        'paddle_test_user_ids'=>$values['PADDLE_TEST_USER_IDS']??[],
+        'paddle_environment'=>$values['PADDLE_ENVIRONMENT']??$values['paddle_environment']??'sandbox',
+        'paddle_checkout_enabled'=>in_array($values['PADDLE_CHECKOUT_ENABLED']??$values['paddle_checkout_enabled']??false,[true,1,'1','true'],true),
+        'paddle_client_token'=>$values['PADDLE_CLIENT_TOKEN']??$values['paddle_client_token']??'',
+        'paddle_api_key'=>$values['PADDLE_API_KEY']??$values['paddle_api_key']??'',
+        'paddle_webhook_secret'=>$values['PADDLE_WEBHOOK_SECRET']??$values['paddle_webhook_secret']??'',
+        'paddle_price_pro_monthly'=>$values['PADDLE_PRICE_PRO_MONTHLY']??$values['paddle_price_pro_monthly']??'',
+        'paddle_price_pro_yearly'=>$values['PADDLE_PRICE_PRO_YEARLY']??$values['paddle_price_pro_yearly']??'',
+        'paddle_price_unlimited_monthly'=>$values['PADDLE_PRICE_UNLIMITED_MONTHLY']??$values['paddle_price_unlimited_monthly']??'',
+        'paddle_price_unlimited_yearly'=>$values['PADDLE_PRICE_UNLIMITED_YEARLY']??$values['paddle_price_unlimited_yearly']??'',
+        'paddle_test_user_ids'=>$values['PADDLE_TEST_USER_IDS']??$values['paddle_test_user_ids']??[],
         'session_seconds'=>604800,
         'allow_local_http'=>false,
     ];
