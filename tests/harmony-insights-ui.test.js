@@ -22,6 +22,7 @@ function load(locale='en',react=React,extras={},file='HarmonyInsights.jsx'){
  const code=babel.core().transformSync(readFileSync('src/components/'+file,'utf8'),{babelrc:false,configFile:false,presets:[[babel.presetEnv(),{targets:{node:'current'},modules:'commonjs'}],[babel.presetReact(),{runtime:'classic'}]]}).code;
  const tr=(key,params)=>translate(key,locale,params);
  const module={exports:{}};vm.runInNewContext(code,{module,exports:module.exports,process:{env:{}},...extras,require:name=>{
+  if(name==='./Keycenter.jsx')return {__esModule:true,default:function Keycenter(){return null;}};
   if(name==='../lib/intro-motion.js')return motion;
   if(name==='../lib/harmony-learning.js')return harmonyLearning;if(name==='../store/Store.jsx')return {useSettings:()=>({patchSettings:extras.onSettingsPatch||(()=>{})})};if(name==='./HarmonizerSettings.jsx')return {__esModule:true,default:function HarmonizerSettings(){return null;}};if(name==='../lib/harmony-settings.js')return harmonySettings;if(name==='../store/SiteProvider.jsx')return {useSite:()=>({site:{}})};if(name==='../lib/harmony-sources.js')return sourceLookup;if(name==='./Icon.jsx')return {__esModule:true,default:()=>React.createElement('svg',{'aria-hidden':true})};if(name==='./HarmonySources.jsx')return load(locale,react,extras,'HarmonySources.jsx');if(name==='react')return react;if(name==='react-dom')return {createPortal:(element,target)=>{extras.onPortal?.(element,target);return element;}};
   if(name==='../store/LanguageProvider.jsx')return {useI18n:()=>({locale,tr})};
@@ -116,11 +117,22 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
  const documentEvents=new Map(),doc={body:{},addEventListener:(type,fn)=>documentEvents.set(type,fn),removeEventListener:(type,fn)=>{if(documentEvents.get(type)===fn)documentEvents.delete(type);}};
  const windowEvents=new Map(),win={innerWidth:900,innerHeight:900,addEventListener(type,fn){if(!windowEvents.has(type))windowEvents.set(type,new Set());windowEvents.get(type).add(fn);},removeEventListener(type,fn){windowEvents.get(type)?.delete(fn);}};
  let snapshot={state:'stopped',barId:'0:0:0',chord:0,chorus:0};const listeners=new Set(),engine={range:null,start:0,pause(){snapshot={...snapshot,state:"paused"};for(const notify of [...listeners])notify();},getSnapshot:()=>snapshot,subscribe:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}};
- const {default:Layer}=load('en',hooks,{onPortal:(element,target)=>dockCalls.push({element,target}),document:doc,window:win,MutationObserver:class{constructor(callback){this.callback=callback;transformObservers.push(this);}observe(target,options){this.target=target;this.options=options;}disconnect(){}},ResizeObserver:class{observe(){}disconnect(){}},requestAnimationFrame:fn=>{fn();return 1;},cancelAnimationFrame(){},harmonyOverride:{...harmony,analyzeHarmony(...args){analysisCalls++;return harmony.analyzeHarmony(...args);}}});
+ const {default:Layer}=load('en',hooks,{onSettingsPatch:patch=>{settings={...settings,...patch};},onPortal:(element,target)=>dockCalls.push({element,target}),document:doc,window:win,MutationObserver:class{constructor(callback){this.callback=callback;transformObservers.push(this);}observe(target,options){this.target=target;this.options=options;}disconnect(){}},ResizeObserver:class{observe(){}disconnect(){}},requestAnimationFrame:fn=>{fn();return 1;},cancelAnimationFrame(){},harmonyOverride:{...harmony,analyzeHarmony(...args){analysisCalls++;return harmony.analyzeHarmony(...args);}}});
  let settings={...defaultSettings,harmonyInsights:true,harmonyLearningLevel:'intermediate',harmonyFollow:false};let basicSong={...s,chart:'Bb^7 |G7b9 |C-7 |F7 |'},chartStart;
  const render=()=>{cursor=0;const tree=Layer({song:basicSong,settings,offset:0,start:chartStart,container,engine,onPosition:position=>{settings={...settings,harmonyPanelPosition:position};}});const portal=nodes(tree,n=>typeof n.type==='function'&&n.props.cardRef)[0];if(portal)portal.props.cardRef.current={offsetHeight:300,focus(){cardFocus++;},contains(){return false;}};while(effects.length)effects.shift()();return tree;};
  const currentCard=tree=>nodes(tree,n=>typeof n.type==='function'&&n.props.cardRef)[0];
  render();let tree=render();
+ const charm=tree=>nodes(tree,n=>n.type?.name==='Keycenter')[0];
+ assert.equal(charm(tree).props.center,'Bb');
+ const restore=tree=>nodes(tree,n=>n.props?.className==='keycenter-restore')[0];
+ assert.equal(restore(tree),undefined);
+ charm(tree).props.onHide();
+ tree=render();
+ assert.equal(charm(tree),undefined);
+ restore(tree).props.onClick();
+ tree=render();
+ assert.equal(charm(tree).props.center,'Bb');
+ assert.equal(restore(tree),undefined);
  const beforeTransform=nodes(tree,n=>n.props?.className==='harmony-cue')[0].props.style.left;
  const transformObserver=transformObservers.find(observer=>observer.target===canvas);assert.ok(transformObserver,'the final canvas transform is observed independently of unscaled measure size');
  rect.left+=25;rect.right+=25;transformObserver.callback([{type:'attributes',attributeName:'style',target:canvas}]);tree=render();
@@ -128,6 +140,13 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
  nodes(tree,n=>n.props?.className==='harmony-cue')[0].props.onClick({stopPropagation(){},currentTarget:cue});tree=render();assert.ok(currentCard(tree));assert.equal(cardFocus,1);
  snapshot={state:'playing',barId:'1:1:0',chord:0,chorus:0};for(const notify of [...listeners])notify();tree=render();
  assert.equal(currentCard(tree).props.insight.measure,0);assert.equal(cardFocus,1);
+ assert.equal(charm(tree).props.center,'C-','live local center takes priority over the open reader');
+ settings={...settings,harmonyLearningLevel:'beginner'};
+ const localMinor=charm(render()).props;
+ assert.equal(localMinor.scale.root,'C');
+ assert.equal(localMinor.scale.name,'Harmonic minor');
+ settings={...settings,harmonyLearningLevel:'intermediate'};
+ tree=render();
  const sharedList=nodes(tree,n=>n.props?.className==='harmony-shared-list')[0];
  assert.ok(renderToStaticMarkup(sharedList).includes('Play G Phrygian dominant'),'the current scale updates independently of the open reader');
  assert.equal(nodes(sharedList,n=>n.type==='button'&&n.props['data-current']===true).length,1);
@@ -196,6 +215,7 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
   const eventIds=new Set(selectedAnalysis.events.filter(e=>e.measure===measure).map(e=>e.eventId));
   const sharedIds=selectedAnalysis.sharedTonalityGroups.filter(g=>g.eventIds.some(id=>eventIds.has(id))).map(g=>g.id).sort();
   const progressionIds=selectedAnalysis.progressionGroups.filter(g=>g.eventIds.some(id=>eventIds.has(id))).map(g=>g.id).sort();
+  assert.equal(charm(tree).props.center,measure===3?'E':'C');
   const sharedList=nodes(tree,n=>n.props.className==='harmony-shared-list')[0],progressionList=nodes(tree,n=>n.props.className==='harmony-progression-list')[0];
   assert.equal(nodes(sharedList,n=>n.type==='button'&&n.props['data-harmony-shared']).length,sharedIds.length,'only relevant scales are presented');
   assert.equal(nodes(progressionList,n=>n.type==='button').length,progressionIds.length,'the rail does not render a song-wide catalog');

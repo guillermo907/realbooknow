@@ -154,12 +154,16 @@ test('the independent harmonizer dialog offers four saved levels and follow with
 
 test('harmonizer layer checkboxes, inline explanations and type controls patch independent preferences',()=>{
  const patches=[],Panel=component('HarmonizerSettings.jsx',{'../lib/harmony-settings.js':harmonySettings});
- const tree=Panel({level:'beginner',onLevel(){},onClose(){},onFollow(){},display:{harmonyShowScales:false,harmonyShowProgressions:true,harmonyShowChordDots:false,harmonySuggestionSize:150},onDisplay:patch=>patches.push({...patch})});
+ const tree=Panel({level:'beginner',onLevel(){},onClose(){},onFollow(){},display:{harmonyShowScales:false,harmonyShowProgressions:true,harmonyShowChordDots:false,harmonyShowKeycenter:false,harmonySuggestionSize:150},onDisplay:patch=>patches.push({...patch})});
  const checks=nodes(tree).filter(n=>n.type==='input'&&n.props.type==='checkbox');assert.deepEqual(checks.slice(0,3).map(n=>n.props.checked),[false,true,false]);
  checks[0].props.onChange({target:{checked:true}});checks[1].props.onChange({target:{checked:false}});checks[2].props.onChange({target:{checked:true}});
  assert.deepEqual(patches.slice(0,3),[{harmonyShowScales:true},{harmonyShowProgressions:false},{harmonyShowChordDots:true}]);
- const help=nodes(tree).filter(n=>n.type==='details'&&n.props.className==='harmony-setting-info');assert.equal(help.length,3);
- assert.equal(nodes(tree).filter(n=>n.type==='summary'&&n.props['aria-label']?.startsWith('About ')).length,3);
+ const keycenter=checks[3];
+ assert.equal(keycenter.props.checked,false);
+ keycenter.props.onChange({target:{checked:true}});
+ assert.deepEqual(patches.at(-1),{harmonyShowKeycenter:true});
+ const help=nodes(tree).filter(n=>n.type==='details'&&n.props.className==='harmony-setting-info');assert.equal(help.length,4);
+ assert.equal(nodes(tree).filter(n=>n.type==='summary'&&n.props['aria-label']?.startsWith('About ')).length,4);
  let focus=false,stopped=false,prevented=false;const target={open:true,querySelector:()=>({focus(){focus=true;}})};
  help[0].props.onKeyDown({key:'Escape',currentTarget:target,preventDefault(){prevented=true;},stopPropagation(){stopped=true;}});assert.equal(target.open,false);assert.ok(focus&&stopped&&prevented);
  nodes(tree).find(n=>n.type==='button'&&n.props['aria-label']==='Larger suggestion text').props.onClick();assert.deepEqual(patches.at(-1),{harmonySuggestionSize:160});

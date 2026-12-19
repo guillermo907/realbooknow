@@ -1,4 +1,9 @@
 {
+  "Keycenter": "Keycenter",
+  "Move Keycenter": "Keycenter を移動",
+  "Show Keycenter": "Keycenter を表示",
+  "Hide Keycenter": "Keycenter を非表示",
+  "Show the current tonal center in a floating badge. Drag it or use the arrow keys to move it.": "現在の調性の中心をフローティングバッジに表示します。ドラッグまたは矢印キーで移動できます。",
   "1 song with Insights per week": "ハーモニー分析は週1曲まで",
   "{0} songs with Insights per week": "ハーモニー分析は週{0}曲まで",
   "Weekly Insights song limit": "ハーモニー分析の週間曲数上限",

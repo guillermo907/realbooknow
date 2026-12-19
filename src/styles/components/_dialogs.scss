@@ -103,7 +103,8 @@
 .admin-room .admin-section { display:block; padding:0; min-width:0; }
 .admin-section > summary { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; cursor:pointer; list-style:none; border-radius:inherit; }
 .admin-section > summary::-webkit-details-marker { display:none; }
-.admin-section > summary h3 { margin:0; min-width:0; overflow-wrap:anywhere; font-size:16px; }
+.admin-section > summary h3 { display:flex; align-items:center; gap:10px; margin:0; min-width:0; overflow-wrap:anywhere; font-size:16px; }
+.admin-section > summary h3 > svg { flex:none; color:var(--accent); }
 .admin-section > summary > svg { flex:none; color:var(--muted); transition:transform .15s ease; }
 .admin-section[open] > summary > svg { transform:rotate(90deg); color:var(--accent); }
 .admin-section > summary:hover { background:var(--hover); }

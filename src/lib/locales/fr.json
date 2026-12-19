@@ -1,4 +1,9 @@
 {
+  "Keycenter": "Keycenter",
+  "Move Keycenter": "Déplacer Keycenter",
+  "Show Keycenter": "Afficher Keycenter",
+  "Hide Keycenter": "Masquer Keycenter",
+  "Show the current tonal center in a floating badge. Drag it or use the arrow keys to move it.": "Affiche le centre tonal actuel dans une pastille flottante. Faites-la glisser ou utilisez les flèches pour la déplacer.",
   "1 song with Insights per week": "1 morceau avec Insights par semaine",
   "{0} songs with Insights per week": "{0} morceaux avec Insights par semaine",
   "Weekly Insights song limit": "Limite hebdomadaire de morceaux avec Insights",

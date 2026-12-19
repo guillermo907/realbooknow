@@ -1,3 +1,4 @@
+import Keycenter from './Keycenter.jsx';
 import HarmonizerSettings from './HarmonizerSettings.jsx';
 import Icon from './Icon.jsx';
 import {useSettings} from '../store/Store.jsx';
@@ -237,7 +238,7 @@ export default function HarmonyInsights({barPick,song,settings,theme,offset,cont
  },[cardIdentity,fold.segments,geometry]);
  useEffect(()=>{
   if(!cardIdentity)return;
-  const down=e=>{if(e.target?.closest?.('.harmony-settings-dialog, [data-harmony-settings]'))return;if(!card.current?.contains(e.target)&&!e.target.closest?.('[data-harmony-event], [data-harmony-progression], [data-harmony-shared], [data-harmony-chord-event]'))close();};
+  const down=e=>{if(e.target?.closest?.('.harmony-settings-dialog, [data-harmony-settings], .harmony-keycenter'))return;if(!card.current?.contains(e.target)&&!e.target.closest?.('[data-harmony-event], [data-harmony-progression], [data-harmony-shared], [data-harmony-chord-event]'))close();};
   const key=e=>{if(e.key==='Escape'){if(e.target?.closest?.('.harmony-source-info[open], .harmony-settings-dialog'))return;e.preventDefault();e.stopPropagation();close(true);}};
   document.addEventListener('pointerdown',down);document.addEventListener('keydown',key,true);return()=>{document.removeEventListener('pointerdown',down);document.removeEventListener('keydown',key,true);};
  },[cardIdentity,close]);
@@ -257,6 +258,9 @@ export default function HarmonyInsights({barPick,song,settings,theme,offset,cont
  const candidateMeasure=liveEvent?.measure??railMeasure??start??insight?.measure??0;
  const currentMeasure=bars.has(candidateMeasure)?candidateMeasure:measureNumbers[0];
  const bar=bars.get(currentMeasure),railChords=bar?.chords||[];
+ const focusEvent=liveEvent||(insight?.measure===currentMeasure?insight:railChords[0]);
+ const center=focusEvent?.interpretation?.localKey||focusEvent?.interpretation?.globalKey;
+ const centerScale=focusEvent&&chordScaleSummary(focusEvent,learningLevel);
  const currentSharedGroups=new Set(liveEvent?(liveSharedGroup?[liveSharedGroup.id]:[]):bar?.scales.map(g=>g.id));
  const currentProgressions=new Set(live?live.progressions.map(p=>p.writtenId):bar?.progressions.map(g=>g.id));
  const railRef=useRef(null);
@@ -382,6 +386,10 @@ export default function HarmonyInsights({barPick,song,settings,theme,offset,cont
        </label>
        {adjacentBar(1)}
       </div>}
+     {!display.harmonyShowKeycenter&&center&&
+      <button type="button" className="keycenter-restore" onClick={()=>patchSettings({harmonyShowKeycenter:true})}>
+       <Icon name="eye" size={16}/>{tr('Show Keycenter')}
+      </button>}
     </div>
     <div className="harmony-shared-list">
      {scaleItems.map(({event,g,label})=>{
@@ -442,6 +450,8 @@ export default function HarmonyInsights({barPick,song,settings,theme,offset,cont
    </div>
   </section>;
  return <>
+  {display.harmonyShowKeycenter&&center&&typeof document!=='undefined'&&
+   createPortal(<Keycenter center={center} scale={centerScale} colors={colors} container={container} onHide={()=>patchSettings({harmonyShowKeycenter:false})}/>,container.current?.closest('.main')||document.body)}
   {settingsOpen&&typeof document!=='undefined'&&createPortal(<HarmonizerSettings display={display} onDisplay={patchSettings} level={learningLevel} maxLevel={settings.harmonyMaxLevel} onLevel={harmonyLearningLevel=>patchSettings({harmonyLearningLevel})} follow={settings.harmonyFollow} followAllowed={settings.harmonyFollowAllowed} onFollow={onFollow} onClose={()=>setSettingsOpen(false)}/>,document.body)}
   {typeof document!=='undefined'&&createPortal(overlay,container.current?.closest('.paper-canvas')||document.body)}
   {railHost?createPortal(rail,railHost):rail}

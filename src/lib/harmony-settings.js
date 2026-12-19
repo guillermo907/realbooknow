@@ -2,10 +2,10 @@ export const HARMONY_RECOMMENDATION_DEFAULTS=Object.freeze({fewerOptions:3,moreO
 export const HARMONY_RECOMMENDATION_MAX=20;
 export const HARMONY_LEARNING_LEVELS=['simple','beginner','intermediate','advanced'];
 export const harmonyLearningLevel=value=>HARMONY_LEARNING_LEVELS.includes(value)?value:'beginner';
-export const HARMONY_DISPLAY_DEFAULTS=Object.freeze({harmonyShowScales:true,harmonyShowProgressions:true,harmonyShowChordDots:true,harmonySuggestionSize:100});
+export const HARMONY_DISPLAY_DEFAULTS=Object.freeze({harmonyShowScales:true,harmonyShowProgressions:true,harmonyShowChordDots:true,harmonyShowKeycenter:true,harmonySuggestionSize:100});
 export function harmonyDisplaySettings(input={}){
  const value={...HARMONY_DISPLAY_DEFAULTS};
- for(const key of ['harmonyShowScales','harmonyShowProgressions','harmonyShowChordDots'])if(typeof input[key]==='boolean')value[key]=input[key];
+ for(const key of ['harmonyShowScales','harmonyShowProgressions','harmonyShowChordDots','harmonyShowKeycenter'])if(typeof input[key]==='boolean')value[key]=input[key];
  if(Number.isFinite(input.harmonySuggestionSize))value.harmonySuggestionSize=Math.round(Math.max(75,Math.min(200,input.harmonySuggestionSize)));
  return value;
 }

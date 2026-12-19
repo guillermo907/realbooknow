@@ -41,9 +41,9 @@ test('master-only protection preserves saved counts when older clients omit them
 });
 
 test('display preferences survive normalization with safe font limits and independent defaults',()=>{
- assert.deepEqual(harmonyDisplaySettings(),{harmonyShowScales:true,harmonyShowProgressions:true,harmonyShowChordDots:true,harmonySuggestionSize:100});
- const s=normalizeSettings({harmonyShowScales:false,harmonyShowProgressions:false,harmonyShowChordDots:true,harmonySuggestionSize:175});
- assert.deepEqual(harmonyDisplaySettings(s),{harmonyShowScales:false,harmonyShowProgressions:false,harmonyShowChordDots:true,harmonySuggestionSize:175});
+ assert.deepEqual(harmonyDisplaySettings(),{harmonyShowScales:true,harmonyShowProgressions:true,harmonyShowChordDots:true,harmonyShowKeycenter:true,harmonySuggestionSize:100});
+ const s=normalizeSettings({harmonyShowScales:false,harmonyShowProgressions:false,harmonyShowChordDots:true,harmonyShowKeycenter:false,harmonySuggestionSize:175});
+ assert.deepEqual(harmonyDisplaySettings(s),{harmonyShowScales:false,harmonyShowProgressions:false,harmonyShowChordDots:true,harmonyShowKeycenter:false,harmonySuggestionSize:175});
  assert.equal(normalizeSettings({harmonySuggestionSize:999}).harmonySuggestionSize,200);assert.equal(normalizeSettings({harmonySuggestionSize:0}).harmonySuggestionSize,75);
  assert.equal(normalizeSettings({harmonySuggestionSize:Infinity}).harmonySuggestionSize,100);assert.equal(harmonyDisplaySettings({harmonyShowScales:'false'}).harmonyShowScales,true);
  for(const harmonySuggestionSize of [75,100,150,200]){const a=harmonyAnnotationLayout({harmonySuggestionSize});assert.ok(a.lineStep>=a.tagHeight+5);assert.ok(a.progressionOffset-a.tagHeight>=16);assert.ok(a.rowPadding>=a.dotOffset+4);}

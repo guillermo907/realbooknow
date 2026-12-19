@@ -6,9 +6,20 @@ import {createRequire} from 'node:module';
 import vm from 'node:vm';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {canRequestInsights,canUseInsights,insightSettings,insightSongKey,canPreviewInsights,INSIGHTS_DEMO} from '../src/lib/premium-access.js';
+import {settingsForPlan,settingsPatchForPlan,canRequestInsights,canUseInsights,insightSettings,insightSongKey,canPreviewInsights,INSIGHTS_DEMO} from '../src/lib/premium-access.js';
 import {normalizeSettings} from '../src/store/themes.js';
 const account={available:true,user:{id:8,plan:'free',status:'active'}},grant={allowed:true,userId:8,expiresAt:Date.now()+60000};
+test('Keycenter can be hidden and restored in both guest demos and free Insights sessions',()=>{
+ const defaults=normalizeSettings({});
+ for(const visible of [false,true]){
+  const patch=settingsPatchForPlan({harmonyShowKeycenter:visible},false);
+  const saved=settingsForPlan({...defaults,...patch,harmonyInsights:true,guestInsightDemo:true},defaults,false);
+  for(const session of [insightSettings(saved,{available:true,user:null},null,INSIGHTS_DEMO),insightSettings(saved,account,grant)]){
+   assert.equal(session.harmonyInsights,true);
+   assert.equal(session.harmonyShowKeycenter,visible);
+  }
+ }
+});
 test('guest preview permits only the canonical original music, without issuing account access',()=>{
  const guest={available:true,user:null},settings={harmonyInsights:false,harmonyFollow:true};
  assert.equal(canPreviewInsights(guest,INSIGHTS_DEMO),true);
