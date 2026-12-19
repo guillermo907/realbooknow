@@ -1,4 +1,4 @@
-export const INSTALL_BACKGROUND='#192423';
+export const INSTALL_BACKGROUND='#111625';
 // CSS device dimensions, pixel ratio, and orientation choose Apple's launch image.
 export const APPLE_SCREENS=Object.freeze([
  [768,1024,2],[810,1080,2],[820,1180,2],[834,1112,2],[834,1194,2],

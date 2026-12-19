@@ -2,7 +2,7 @@ import {harmonyAnnotationLayout} from '../lib/harmony-settings.js';
 import {foldablePaperScale} from '../lib/foldable-viewport.js';
 import {useI18n} from '../store/LanguageProvider.jsx';
 import ChordSymbol from './ChordSymbol.jsx';
-import {fitChordWidth,fittedPaperScale,needsBottomInsightsFlow} from '../lib/chart-notation.js';
+import {fitChordWidth,fittedPaperScale,bottomInsightsPaperLayout} from '../lib/chart-notation.js';
 import {measureTiming} from '../lib/measure-timing.js';
 import ChartCredits from './ChartCredits.jsx';
 import AutumnLeavesGuideLink from './AutumnLeavesGuideLink.jsx';
@@ -59,19 +59,23 @@ function Paper({children,scrollDown=false}){
    const width=el.offsetWidth,height=el.offsetHeight,box=getComputedStyle(host);
    const segmented=['book','tabletop','single'].includes(document.documentElement.dataset.foldLayout);
    const compact=!segmented&&window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').matches;
-   const availableWidth=host.clientWidth-(parseFloat(box.paddingLeft)||0)-(parseFloat(box.paddingRight)||0);
-   const main=workspace?.closest('.main'),notice=workspace?.querySelector('.insight-allowance-status');
-   const rail=workspace?.querySelector('.harmony-progression-rail'),transport=workspace?.querySelector('.transport');
-   const tabletLandscape=window.matchMedia('(orientation: landscape) and (any-pointer: coarse) and (min-width: 761px) and (max-width: 1440px) and (min-height: 501px)').matches;
-   const continuousBottom=scrollDown&&!compact&&!segmented&&(tabletLandscape||needsBottomInsightsFlow(main?.clientHeight||0,height,(rail?.offsetHeight||0)+(transport?.offsetHeight||0)+(notice?.offsetHeight||0)+64));
+   const main=workspace?.closest('.main');
+   const rail=workspace?.querySelector('.harmony-progression-rail');
+   const continuousBottom=scrollDown&&!compact&&!segmented&&window.innerHeight>=501&&workspace?.hasAttribute('data-insights-bottom');
    if(workspace){if(continuousBottom)workspace.dataset.insightsTight='true';else delete workspace.dataset.insightsTight;}
    if(rail!==observedRail){if(observedRail)observer.unobserve(observedRail);observedRail=rail;if(rail)observer.observe(rail);}
    if(continuousBottom&&main){
-    // In landscape the paper owns the first screen. Measure the actual header,
-    // including wrapped notices and warnings, before the scrolling rows below.
-    const inset=tabletLandscape?host.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop+40:(notice?.offsetHeight||0)+67;
-    host.style.height=Math.max(1,main.clientHeight-inset)+'px';
-   }else host.style.height='';
+    // Fit the paper to the first screen, including any notice above it.
+    // The Insights panel and transport follow in the scrolling workspace.
+    const inset=host.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop;
+    const layout=bottomInsightsPaperLayout(main.clientWidth,main.clientHeight,width,height,inset);
+    host.style.height=layout.height+'px';
+    workspace.toggleAttribute('data-insights-inline-tools',layout.inlineTools);
+   }else{
+    host.style.height='';
+    workspace?.removeAttribute('data-insights-inline-tools');
+   }
+   const availableWidth=host.clientWidth-(parseFloat(box.paddingLeft)||0)-(parseFloat(box.paddingRight)||0);
    const availableHeight=(compact?Math.max(1,window.innerHeight-(document.querySelector('.song-search-bar')?.offsetHeight||0)):host.clientHeight)-(parseFloat(box.paddingTop)||0)-(parseFloat(box.paddingBottom)||0);
    if(workspace){
     workspace.style.setProperty('--paper-height-fit-width',Math.round(width*availableHeight/Math.max(height,1))+'px');
@@ -96,7 +100,7 @@ function Paper({children,scrollDown=false}){
   if(playerSlot)playerObserver.observe(playerSlot,{childList:true});
   if(host.parentElement)playerObserver.observe(host.parentElement,{childList:true});
   window.addEventListener('resize',update);update();document.fonts?.ready.then(update);
-  return()=>{live=false;host.style.height='';if(workspace)delete workspace.dataset.insightsTight;window.removeEventListener('resize',update);observer.disconnect();playerObserver.disconnect();};
+  return()=>{live=false;host.style.height='';if(workspace){delete workspace.dataset.insightsTight;workspace.removeAttribute('data-insights-inline-tools');}window.removeEventListener('resize',update);observer.disconnect();playerObserver.disconnect();};
  },[scrollDown]);
  return <div className="paper-viewport" ref={viewport}><div className="paper-frame" style={{width:size.width*size.scale,height:size.height*size.scale}}><div ref={paper} className="paper-canvas" style={{transform:`scale(${size.scale})`}}>{children}</div></div></div>;
 }

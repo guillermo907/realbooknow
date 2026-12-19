@@ -3,8 +3,25 @@ import {separateAnnotationLines as presentationSeparate} from '../src/lib/harmon
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defaultSettings,normalizeSettings,presets,resolveTheme,contrast} from '../src/store/themes.js';
-import {harmonyCardColors,sameAnnotationGeometry,sharedKeyPalette,harmonyPlaybackIndex} from '../src/lib/harmony-presentation.js';
+import {harmonyCardColors,keycenterCardColors,keycenterPalette,keycenterTimeline,sameAnnotationGeometry,sharedKeyPalette,adjustedNoteColor,harmonyPlaybackIndex} from '../src/lib/harmony-presentation.js';
+import {themeSearchColors} from '../src/lib/search-colors.js';
 import {analyzeHarmony,clearHarmonyCache} from '../src/lib/harmony-insights.js';
+import {samples} from '../src/lib/samples.js';
+import {shiftedKey,keyInfo,harmonyPitch} from '../src/lib/harmony-theory.js';
+import {scaleStaffNotes,precedingScaleCollections} from '../src/lib/harmony-learning.js';
+
+test('modified-note color differs from the chord-tone color and remains readable across themes',()=>{
+ for(const preset of presets){
+  const theme=resolveTheme({...defaultSettings,theme:preset.id});
+  for(const chordColor of [theme.accent,theme.section,theme.highlight]){
+   const modified=adjustedNoteColor(theme,chordColor);
+   assert.notEqual(modified.toLowerCase(),chordColor.toLowerCase());
+   assert.ok(contrast(modified,theme.surface)>=4.5);
+  }
+ }
+ const monochrome={surface:'#151515',accent:'#aaaaaa',section:'#aaaaaa',highlight:'#aaaaaa'};
+ assert.notEqual(adjustedNoteColor(monochrome,'#aaaaaa'),'#aaaaaa');
+});
 
 test('insight panels have a different theme-derived surface with readable text in every stock theme',()=>{
  for(const preset of presets){
@@ -14,6 +31,122 @@ test('insight panels have a different theme-derived surface with readable text i
  }
  const custom={...presets[0],surface:'#777777',text:'#888888',chord:'#888888',muted:'#999999',accent:'#aaaaaa',section:'#999999',highlight:'#888888'};
  const colors=harmonyCardColors(custom);assert.ok(contrast(colors['--text'],colors['--surface'])>=4.5);
+});
+
+test('Keycenter follows the vivid theme colors with readable strokes and active note labels',()=>{
+ const signatures=new Set();
+ for(const preset of presets){
+  const theme=resolveTheme({...defaultSettings,theme:preset.id});
+  const surface=keycenterCardColors(theme)['--surface'];
+  if(contrast(theme.surface,'#000000')>contrast(theme.surface,'#ffffff'))assert.equal(surface,theme.surface);
+  else assert.equal(surface,harmonyCardColors(theme)['--surface']);
+  const colors=keycenterPalette(theme,surface),vivid=themeSearchColors(theme);
+  assert.equal(colors.length,12);
+  for(const [i,band] of ['one','two','three','four'].entries()){
+   assert.equal(colors[i*3].fill,vivid['--search-band-'+band]);
+  }
+  for(const color of colors){
+   assert.ok(contrast(color.stroke,surface)>=3);
+   assert.ok(contrast(color.ink,color.fill)>=4.5);
+  }
+  signatures.add(JSON.stringify(colors));
+ }
+ assert.equal(signatures.size,presets.length);
+});
+
+test('Keycenter stays in the tonal key through dominant chains, passing chords and unsupported harmony',()=>{
+ const song={key:'C',chart:'C^7 |B7 |E7 |A7 |D7 |G7 |C^7 |C#o7 |D-7 |G7 |C^7 |',meter:[4,4],style:'Swing'};
+ const analysis=analyzeHarmony(song),timeline=keycenterTimeline(analysis);
+ assert.ok(analysis.events.some(e=>e.interpretation.function==='dominant-chain'&&e.interpretation.localKey!=='C'));
+ assert.deepEqual(analysis.events.map(e=>timeline.get(e.occurrenceId).center),Array(analysis.events.length).fill('C'));
+});
+
+test('Keycenter changes for supported local cadences and stays there through chromatic harmony until a return',()=>{
+ const song={key:'C',chart:'C^7 |F#-7 B7 |E^7 |A^7 |C#o7 |G7 |C^7 |',meter:[4,4],style:'Swing'};
+ const analysis=analyzeHarmony(song),timeline=keycenterTimeline(analysis);
+ assert.deepEqual(analysis.events.map(e=>timeline.get(e.occurrenceId).center),['C','E','E','E','E','E','C','C']);
+ const minor=analyzeHarmony({...song,chart:'C^7 |E7b9 |A-7 |D-7 G7 |C^7 |'});
+ const map=keycenterTimeline(minor);
+ assert.deepEqual(map.get(minor.events[1].occurrenceId),{center:'A-',scale:null});
+ assert.deepEqual(map.get(minor.events[2].occurrenceId),map.get(minor.events[1].occurrenceId));
+ assert.equal(map.get(minor.events.at(-1).occurrenceId).center,'C');
+ // A secondary dominant resolving into ii of the home key is a tonicization.
+ const demo=analyzeHarmony({...song,chart:'G^7 |E7b9 |A-7 |D7 |G^7 |',key:'G'});
+ assert.deepEqual(demo.events.map(e=>keycenterTimeline(demo).get(e.occurrenceId).center),Array(demo.events.length).fill('G'));
+});
+
+test('Copper After Midnight keeps the home key through secondary cadences in every transposition and chorus',()=>{
+ const song=samples.find(s=>s.title==='Copper After Midnight');
+ assert.ok(song);
+ for(let displayTranspose=0;displayTranspose<12;displayTranspose++){
+  const analysis=analyzeHarmony(song,{displayTranspose,choruses:3});
+  const timeline=keycenterTimeline(analysis);
+  assert.deepEqual(analysis.events.map(e=>timeline.get(e.occurrenceId).center),Array(analysis.events.length).fill(analysis.key));
+ }
+});
+
+test('Keycenter keeps an established modulation through its IV chord and returns at the home cadence in every transposition',()=>{
+ const song={key:'C',chart:'C^7 |D-7 G7 |C^7 |A-7 D7 |G^7 |C^7 |A-7 D7 |G^7 |D-7 G7 |C^7 |',meter:[4,4],style:'Swing'};
+ for(let displayTranspose=0;displayTranspose<12;displayTranspose++){
+  const analysis=analyzeHarmony(song,{displayTranspose,choruses:2});
+  const timeline=keycenterTimeline(analysis);
+  for(const event of analysis.events){
+   const expected=event.measure>=3&&event.measure<=7?shiftedKey('G',displayTranspose):analysis.key;
+   const actualKey=keyInfo(timeline.get(event.occurrenceId).center),expectedKey=keyInfo(expected);
+   assert.equal(harmonyPitch(actualKey.root),harmonyPitch(expectedKey.root),`transpose ${displayTranspose}, bar ${event.measure+1}`);
+   assert.equal(actualKey.minor,expectedKey.minor);
+  }
+ }
+});
+
+test('Keycenter recognizes a sustained minor modulation and returns to the original major key',()=>{
+ const song={key:'C',chart:'C^7 |D-7 G7 |C^7 |F#h7 B7b9 |E- |A- |F#h7 B7b9 |E- |D-7 G7 |C^7 |',meter:[4,4],style:'Swing'};
+ for(let displayTranspose=0;displayTranspose<12;displayTranspose++){
+  const analysis=analyzeHarmony(song,{displayTranspose,choruses:3}),timeline=keycenterTimeline(analysis);
+  for(const event of analysis.events){
+   const expected=keyInfo(event.measure>=3&&event.measure<=7?shiftedKey('E-',displayTranspose):analysis.key);
+   const actual=keyInfo(timeline.get(event.occurrenceId).center);
+   assert.equal(harmonyPitch(actual.root),harmonyPitch(expected.root));
+   assert.equal(actual.minor,expected.minor);
+  }
+ }
+});
+
+test('Keycenter follows contrasting tonal sections in the built-in songs',()=>{
+ for(const [id,centers] of [['window',[[0,'D-'],[3,'F'],[7,'D-'],[10,'F'],[12,'D-']]],['fifths',[[0,'C'],[8,'Eb'],[10,'Eb'],[13,'Eb'],[15,'C']]]]){
+  const analysis=analyzeHarmony(samples.find(song=>song.id===id),{choruses:3}),timeline=keycenterTimeline(analysis);
+  for(const [measure,center] of centers){
+   const events=analysis.events.filter(event=>event.measure===measure);
+   assert.ok(events.length>0);
+   for(const event of events)assert.equal(timeline.get(event.occurrenceId).center,center);
+  }
+ }
+});
+
+test('a scale cue adds or replaces only the indicated pitch without mutating the original collection',()=>{
+ const scale={root:'C',notes:['C','D','E','F','G','A','B'].map((note,i)=>({note,pc:[0,2,4,5,7,9,11][i]}))};
+ const add=scaleStaffNotes(scale,[{pc:3}],{from:null,to:'Eb'});
+ assert.deepEqual(add.map(n=>n.note),['C','D','Eb','E','F','G','A','B']);
+ assert.deepEqual(add.filter(n=>n.adjusted).map(n=>n.note),['Eb']);
+ const replace=scaleStaffNotes(scale,[{pc:6}],{from:'F',to:'F#'});
+ assert.deepEqual(replace.map(n=>n.note),['C','D','E','F#','G','A','B']);
+ assert.deepEqual(replace.filter(n=>n.adjusted&&n.isTone).map(n=>n.note),['F#']);
+ assert.deepEqual(scale.notes.map(n=>n.note),['C','D','E','F','G','A','B']);
+});
+
+test('common scale notes retain the preceding collection through a new passage and compare enharmonic pitch classes',()=>{
+ const previous={id:'previous',root:'C',notes:[{note:'C',pc:0},{note:'Db',pc:1},{note:'E',pc:4},{note:'G',pc:7}]};
+ const current={id:'current',root:'A',notes:[{note:'A',pc:9},{note:'C#',pc:1},{note:'E',pc:4},{note:'F#',pc:6}]};
+ const event=(id,scale)=>({occurrenceId:id,chord:{supported:true},sharedTonality:scale});
+ const events=[event('first',previous),event('second',current),event('third',current),event('fourth',previous)];
+ const preceding=precedingScaleCollections(events,'beginner');
+ assert.equal(preceding.has('first'),false);
+ for(const id of ['second','third']){
+  assert.equal(preceding.get(id).id,'previous');
+  assert.deepEqual(scaleStaffNotes(current,[],null,preceding.get(id)).filter(n=>n.common).map(n=>n.note),['C#','E']);
+ }
+ assert.equal(preceding.get('fourth').id,'current');
+ assert.equal(scaleStaffNotes(current,[],{from:'F#',to:'G'},previous).find(n=>n.adjusted).common,false);
 });
 
 test('unchanged annotation positions do not require new React state',()=>{
@@ -96,12 +229,12 @@ test('annotation lanes remove duplicate/overlapping spans without merging keys, 
  for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++)if(placed[i].kind===placed[j].kind&&Math.abs(placed[i].top-placed[j].top)<4)assert.ok(placed[i].left+placed[i].width<=placed[j].left||placed[j].left+placed[j].width<=placed[i].left);
 });
 
-test('bottom Insights preserve the normal layout when there is room and flow only with a constrained vertical budget',async()=>{
- const {needsBottomInsightsFlow}=await import('../src/lib/chart-notation.js');
- assert.equal(needsBottomInsightsFlow(1000,1123,400),false);
- assert.equal(needsBottomInsightsFlow(800,1123,300),false);
- assert.equal(needsBottomInsightsFlow(650,1123,350),true);
- assert.equal(needsBottomInsightsFlow(0,1123,350),false);
+test('bottom Insights reserve almost the full viewport and keep tools beside the sheet only when they fit',async()=>{
+ const {bottomInsightsPaperLayout}=await import('../src/lib/chart-notation.js');
+ assert.deepEqual(bottomInsightsPaperLayout(836,1050,794,1123,36),{height:1002,inlineTools:false});
+ assert.deepEqual(bottomInsightsPaperLayout(1210,752,794,1123,36),{height:704,inlineTools:true});
+ assert.deepEqual(bottomInsightsPaperLayout(794,620,794,1123,36),{height:572,inlineTools:false});
+ assert.equal(bottomInsightsPaperLayout(800,100,794,1123,120).height,1);
 });
 
 test('cadences sharing a tonic keep their whole cells and use parallel stroke tracks',()=>{

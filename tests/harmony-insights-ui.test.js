@@ -22,7 +22,7 @@ function load(locale='en',react=React,extras={},file='HarmonyInsights.jsx'){
  const code=babel.core().transformSync(readFileSync('src/components/'+file,'utf8'),{babelrc:false,configFile:false,presets:[[babel.presetEnv(),{targets:{node:'current'},modules:'commonjs'}],[babel.presetReact(),{runtime:'classic'}]]}).code;
  const tr=(key,params)=>translate(key,locale,params);
  const module={exports:{}};vm.runInNewContext(code,{module,exports:module.exports,process:{env:{}},...extras,require:name=>{
-  if(name==='./Keycenter.jsx')return {__esModule:true,default:function Keycenter(){return null;}};
+  if(name==='./Keycenter.jsx')return {__esModule:true,default:function Keycenter(){return null;},KeycenterIcon:function KeycenterIcon(){return null;}};
   if(name==='../lib/intro-motion.js')return motion;
   if(name==='../lib/harmony-learning.js')return harmonyLearning;if(name==='../store/Store.jsx')return {useSettings:()=>({patchSettings:extras.onSettingsPatch||(()=>{})})};if(name==='./HarmonizerSettings.jsx')return {__esModule:true,default:function HarmonizerSettings(){return null;}};if(name==='../lib/harmony-settings.js')return harmonySettings;if(name==='../store/SiteProvider.jsx')return {useSite:()=>({site:{}})};if(name==='../lib/harmony-sources.js')return sourceLookup;if(name==='./Icon.jsx')return {__esModule:true,default:()=>React.createElement('svg',{'aria-hidden':true})};if(name==='./HarmonySources.jsx')return load(locale,react,extras,'HarmonySources.jsx');if(name==='react')return react;if(name==='react-dom')return {createPortal:(element,target)=>{extras.onPortal?.(element,target);return element;}};
   if(name==='../store/LanguageProvider.jsx')return {useI18n:()=>({locale,tr})};
@@ -129,6 +129,9 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
  charm(tree).props.onHide();
  tree=render();
  assert.equal(charm(tree),undefined);
+ assert.equal(restore(tree).props['aria-label'],'Show Keycenter');
+ assert.equal(restore(tree).props.children.props.center,'Bb');
+ assert.ok(restore(tree).props.children.props.colors['--accent']);
  restore(tree).props.onClick();
  tree=render();
  assert.equal(charm(tree).props.center,'Bb');
@@ -140,16 +143,26 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
  nodes(tree,n=>n.props?.className==='harmony-cue')[0].props.onClick({stopPropagation(){},currentTarget:cue});tree=render();assert.ok(currentCard(tree));assert.equal(cardFocus,1);
  snapshot={state:'playing',barId:'1:1:0',chord:0,chorus:0};for(const notify of [...listeners])notify();tree=render();
  assert.equal(currentCard(tree).props.insight.measure,0);assert.equal(cardFocus,1);
- assert.equal(charm(tree).props.center,'C-','live local center takes priority over the open reader');
+ assert.equal(charm(tree).props.center,'Bb','the secondary dominant prepares ii in the home key');
  settings={...settings,harmonyLearningLevel:'beginner'};
- const localMinor=charm(render()).props;
- assert.equal(localMinor.scale.root,'C');
- assert.equal(localMinor.scale.name,'Harmonic minor');
+ const beginnerCenter=charm(render()).props;
+ assert.equal(beginnerCenter.center,'Bb');
+ assert.equal(beginnerCenter.scale,null);
  settings={...settings,harmonyLearningLevel:'intermediate'};
  tree=render();
  const sharedList=nodes(tree,n=>n.props?.className==='harmony-shared-list')[0];
+ assert.match(renderToStaticMarkup(sharedList),/>Recommended scale<.*>Chord tones<.*>Current chord <b>G7.*>Next scale</);
  assert.ok(renderToStaticMarkup(sharedList).includes('Play G Phrygian dominant'),'the current scale updates independently of the open reader');
  assert.equal(nodes(sharedList,n=>n.type==='button'&&n.props['data-current']===true).length,1);
+ const currentScale=nodes(sharedList,n=>n.type==='button'&&n.props['data-current']===true)[0];
+ const nextScale=nodes(sharedList,n=>n.type==='button'&&n.props['data-current']===false)[0];
+ assert.equal(nodes(currentScale,n=>n.type?.name==='ScaleFigure').length,1);
+ const commonStaff=nodes(currentScale,n=>n.type?.name==='ScaleFigure')[0];
+ assert.deepEqual(Array.from(commonStaff.props.notes.filter(n=>n.common),n=>n.note),['G','C','D','Eb','F']);
+ assert.notEqual(currentScale.props.style['--previous-scale-ink'],currentScale.props.style['--shared-ink']);
+ assert.match(renderToStaticMarkup(currentScale),/>Common notes</);
+ assert.equal(nodes(nextScale,n=>n.type?.name==='ScaleFigure').length,0);
+ assert.equal(nodes(nextScale,n=>n.props?.className==='harmony-tone-key').length,0);
  assert.equal(nodes(sharedList,n=>n.type==='button').length,2);assert.ok(!nodes(tree,n=>n.props?.className==='harmony-chord-rail').length,'playing does not show the catalog of chord controls');
  assert.ok(nodes(nodes(tree,n=>n.props?.className==='harmony-progression-list')[0],n=>n.type==='button'&&n.props['data-current']===true).length>0);
  snapshot={...snapshot,state:'paused',barId:'2:2:0'};for(const notify of [...listeners])notify();tree=render();assert.ok(renderToStaticMarkup(nodes(tree,n=>n.props?.className==='harmony-shared-list')[0]).includes('Play Bb major'));assert.equal(currentCard(tree).props.insight.measure,0);assert.equal(cardFocus,1);
@@ -236,14 +249,23 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
  assert.equal(nodes(jump,n=>n.type==='option').length,96);
  const firstInspector=nodes(tree,n=>n.props.className==='harmony-inspector')[0];
  assert.equal(nodes(firstInspector,n=>n.props['data-harmony-shared']).length,1);
- assert.equal(nodes(firstInspector,n=>n.props['data-tone-note']!==undefined).length,7);
+ const staff=nodes(firstInspector,n=>n.type?.name==='ScaleFigure')[0];
+ assert.deepEqual(Array.from(staff.props.notes,n=>n.note),['Bb','C','D','Eb','F','G','A']);
+ assert.deepEqual(Array.from(staff.props.notes.filter(n=>n.isTone),n=>n.note),['Bb','D','F','A']);
+ assert.equal(renderToStaticMarkup(staff).match(/<ellipse/g).length,7);
  jump.props.onChange({target:{value:'93'}});tree=render();
  const inspector=nodes(tree,n=>n.props.className==='harmony-inspector')[0];
  const temporary=nodes(inspector,n=>n.props.className==='harmony-shared-list')[0];
  assert.equal(nodes(temporary,n=>n.type==='button').length,1);
  assert.match(renderToStaticMarkup(temporary),/Play B on G7♭9/);
  assert.ok(nodes(inspector,n=>n.props['data-harmony-progression']).length<=2);
- assert.equal(nodes(inspector,n=>n.props['data-tone-note']!==undefined).length,0,'do not display an unchanged scale row over an altered dominant');
+ const adjustedStaff=nodes(inspector,n=>n.type?.name==='ScaleFigure')[0];
+ assert.deepEqual(Array.from(adjustedStaff.props.notes,n=>n.note),['B','C','D','Eb','F','G','A']);
+ assert.deepEqual(Array.from(adjustedStaff.props.notes.filter(n=>n.adjusted),n=>n.note),['B']);
+ assert.match(renderToStaticMarkup(adjustedStaff),/data-adjusted-note="true"/);
+ const adjustedCard=nodes(temporary,n=>n.type==='button')[0];
+ assert.notEqual(adjustedCard.props.style['--adjusted-note-ink'],adjustedCard.props.style['--shared-ink']);
+ assert.match(renderToStaticMarkup(adjustedCard),/>Modified note</);
  assert.match(renderToStaticMarkup(nodes(inspector,n=>n.props.className==='harmony-chord-list')[0]),/Bb → B.*A → Ab/);
  settings={...settings,harmonyShowScales:true,harmonyShowChordDots:false};
  basicSong={...s,id:'pitch-tags',key:'G',chart:'G^7 |E7b9 |A-7 |D7 |'};
@@ -270,6 +292,25 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
  settings={...settings,harmonyShowScales:true,harmonyLearningLevel:'beginner'};render();tree=render();
  assert.equal(tags(tree).length,0);
  assert.match(renderToStaticMarkup(nodes(tree,n=>n.props.className==='harmony-shared-list')[0]),/A Harmonic minor/);
+ // Playback changes chords independently of the stable tonal center.
+ basicSong={...s,id:'dominant-chain',key:'C',chart:'C^7 |B7 |E7 |A7 |D7 |G7 |C^7 |'};
+ render();tree=render();
+ const chain=harmony.analyzeHarmony(basicSong,{choruses:settings.choruses});
+ for(const event of chain.events){
+  snapshot={state:'playing',barId:event.barId,chord:event.eventIndex,chorus:event.chorus};
+  for(const notify of [...listeners])notify();
+  tree=render();
+  assert.equal(charm(tree).props.center,'C');
+ }
+ basicSong={...s,id:'local-key-loop',key:'C',chart:'C^7 |F#-7 B7 |E^7 |A^7 |G7 |C^7 |'};
+ render();tree=render();
+ engine.range=[3,3];engine.start=3;
+ const loop=harmony.analyzeHarmony(basicSong,{range:engine.range,start:engine.start,choruses:settings.choruses});
+ const loopEvent=loop.events[0];
+ snapshot={state:'playing',barId:loopEvent.barId,chord:loopEvent.eventIndex,chorus:loopEvent.chorus};
+ for(const notify of [...listeners])notify();
+ render();tree=render();
+ assert.equal(charm(tree).props.center,'E','a loop inside a modulation keeps the full chart tonal center');
  for(const cleanup of cleanups.values())cleanup?.();
 });
 

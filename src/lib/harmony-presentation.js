@@ -1,5 +1,8 @@
 import {chordDisplay} from './chords.js';
-import {safeColor} from '../store/themes.js';
+import {contrast,safeColor} from '../store/themes.js';
+import {themeSearchColors} from './search-colors.js';
+import {harmonyPitch,keyInfo,MATERIALS,tones} from './harmony-theory.js';
+import {chordScaleSummary} from './harmony-learning.js';
 
 function blend(a,b,amount){
  const channels=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16));
@@ -7,14 +10,125 @@ function blend(a,b,amount){
  return '#'+x.map((n,i)=>Math.round(n*(1-amount)+y[i]*amount).toString(16).padStart(2,'0')).join('');
 }
 
-export function harmonyCardColors(theme){
- const background=blend(theme.surface,theme.section,.18);
+export function harmonyCardColors(theme,background=blend(theme.surface,theme.section,.18)){
  const text=safeColor(theme.text||theme.chord,background);
  const colors={'--surface':background,'--text':text,'--chord':safeColor(theme.chord,background),'--muted':safeColor(theme.muted||theme.chord,background)};
  for(const name of ['accent','section','highlight'])colors['--'+name]=safeColor(theme[name],background);
  colors['--border']=blend(background,text,.18);colors['--border-strong']=blend(background,text,.35);
  colors['--hover']=blend(background,colors['--accent'],.1);colors['--accent-soft']=blend(background,colors['--accent'],.12);
  return colors;
+}
+
+// Light Keycenter surfaces use the paper itself, without the section tint.
+export function keycenterCardColors(theme){
+ const light=contrast(theme.surface,'#000000')>contrast(theme.surface,'#ffffff');
+ return harmonyCardColors(theme,light?theme.surface:undefined);
+}
+
+// Colors around the circle come from the same vivid palette as the mixer.
+export function keycenterPalette(theme,surface){
+ const palette=themeSearchColors(theme);
+ const bands=['one','two','three','four'].map((tone,i)=>
+  palette['--search-band-'+tone]||[theme.highlight,theme.accent,theme.bg,theme.section][i]);
+ return Array.from({length:12},(_,i)=>{
+  const band=Math.floor(i/3);
+  const fill=blend(bands[band],bands[(band+1)%bands.length],(i%3)/3);
+  return {fill,stroke:safeColor(fill,surface,3),
+   ink:contrast('#ffffff',fill)>=contrast('#000000',fill)?'#ffffff':'#000000'};
+ });
+}
+
+// A circle-of-fifths reading follows tonal destinations, independent of the
+// current chord's scale recommendation or the selected teaching level.
+export function keycenterTimeline(analysis){
+ const timeline=new Map(),events=analysis.events;
+ const tonicFamilies=new Set(['major','major-triad','minor','minor-major']);
+ const sameKey=(a,b)=>{
+  const x=keyInfo(a),y=keyInfo(b);
+  return harmonyPitch(x.root)===harmonyPitch(y.root)&&x.minor===y.minor;
+ };
+ const tonicMatches=(event,key)=>{
+  const chord=event?.chord,k=keyInfo(key);
+  return chord?.supported&&tonicFamilies.has(chord.family)&&
+   chord.pc===harmonyPitch(k.root)&&['minor','minor-major'].includes(chord.family)===k.minor;
+ };
+ const isTonalArrival=(event,key)=>{
+  const interpretation=event?.interpretation;
+  return tonicMatches(event,key)&&interpretation?.function==='tonic'&&
+   interpretation.localKey&&sameKey(interpretation.localKey,key);
+ };
+ const destinations=new Map();
+ // Use the destination of a complete cadence, or an open ii–V in the
+ // declared key. At overlapping cadences, the new phrase takes precedence.
+ for(const p of analysis.progressions){
+  const arrival=analysis.byOccurrence[p.lastOccurrenceId];
+  // A resolved secondary cadence can land on the next predominant of
+  // the home key. Only a functional tonic establishes a new tonal center.
+  const confirmed=p.closed&&isTonalArrival(arrival,p.key);
+  const homeApproach=!p.closed&&['ii-v','ii-subv','approach-v'].includes(p.kind)&&sameKey(p.key,analysis.key);
+  if(!confirmed&&!homeApproach)continue;
+  for(const member of p.members){
+   const previous=destinations.get(member.occurrenceId);
+   if(!previous||p.startIndex>previous.startIndex)destinations.set(member.occurrenceId,p);
+  }
+ }
+ let segment={center:analysis.key,scale:null},variants=new Set();
+ for(const [i,event] of events.entries()){
+  const a=event.interpretation,local=a.localKey;
+  let nextCenter=destinations.get(event.occurrenceId)?.key;
+  // Follow a dominant to its destination only when analysis identifies
+  // that destination as the tonic of the proposed key.
+  if(local&&['dominant','secondary-dominant','tritone-substitution'].includes(a.function)){
+   for(let j=a.nextIndex;j!=null&&j<Math.min(events.length,i+9);j++){
+    const target=events[j];
+    if(!target.chord?.supported)break;
+    if(tonicMatches(target,local)){
+     if(isTonalArrival(target,local))nextCenter=local;
+     break;
+    }
+    if(target.chord.dominant&&target.chord.pc!==event.chord.pc)break;
+   }
+  }
+  if(a.function==='tonic'&&local&&tonicMatches(event,local)&&!nextCenter){
+   // The written tonic can also be a diatonic chord of an established
+   // modulation (for example Cmaj7 as IV in G). Keep that center if the
+   // following cadence reaffirms it within the same phrase.
+   const k=keyInfo(segment.center);
+   const collection=tones(k.root,MATERIALS[k.minor?'aeolian':'ionian']);
+   const fitsCurrent=event.chord.chordTones.every(t=>collection.some(n=>n.pc===t.pc));
+   let reaffirmed=false;
+   if(!sameKey(local,segment.center)&&fitsCurrent&&!event.phraseStart){
+    for(let j=i+1;j<Math.min(events.length,i+9);j++){
+     const following=events[j];
+     if(following.phraseStart||following.chorus!==event.chorus)break;
+     const cadence=destinations.get(following.occurrenceId);
+     if(cadence){
+      reaffirmed=sameKey(cadence.key,segment.center);
+      break;
+     }
+    }
+   }
+   if(!reaffirmed)nextCenter=local;
+  }
+  if(a.function==='modal-minor'&&local&&event.sharedTonality?.scope==='local'){
+   const following=events[i+1],previous=events[i-1];
+   if([previous,following].some(e=>e&&e.measure!==event.measure&&e.chord?.pc===event.chord.pc&&e.interpretation.function==='modal-minor'))nextCenter=local;
+  }
+  if(nextCenter&&!sameKey(segment.center,nextCenter)){
+   segment={center:nextCenter,scale:null};
+   variants=new Set();
+  }
+  // One label for the entire tonal passage. If its minor collections vary,
+  // express the common minor tonality without cycling through scale names.
+  const k=keyInfo(segment.center),parent=k.minor?chordScaleSummary(event,'beginner'):null;
+  if(parent&&harmonyPitch(parent.root)===harmonyPitch(k.root)&&
+   ['Harmonic minor','Melodic minor','Natural minor'].includes(parent.name)){
+   variants.add(parent.name);
+   segment.scale=variants.size===1?{root:k.root,name:parent.name}:null;
+  }
+  timeline.set(event.occurrenceId,segment);
+ }
+ return timeline;
 }
 
 export function sameAnnotationGeometry(a,b){
@@ -44,6 +158,18 @@ export function sharedKeyPalette(groups,theme){
   used.add(ink);result[id]=ink;
  }
  return result;
+}
+
+export function adjustedNoteColor(theme,chordToneColor){
+ const channels=hex=>hex.slice(1).match(/../g).map(part=>parseInt(part,16));
+ const reference=channels(chordToneColor);
+ const distance=color=>Math.hypot(...channels(color).map((value,i)=>value-reference[i]));
+ // Prefer the theme's highlight, with another accessible accent for
+ // palettes where the highlight and the chord-tone color nearly coincide.
+ const candidates=[theme.highlight,theme.section,theme.accent,'#e89b36','#527cf3','#d54891']
+  .map(color=>safeColor(color,theme.surface));
+ return candidates.find(color=>distance(color)>=100)||
+  candidates.reduce((best,color)=>distance(color)>distance(best)?color:best);
 }
 
 // Build once per musical traversal, never by scanning the whole form on a tick.

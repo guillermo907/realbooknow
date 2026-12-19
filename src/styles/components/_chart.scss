@@ -91,7 +91,7 @@
 // Four equal bars, explicit beat positions, one chord height.
 .measure-chords { display:block; position:relative; height:calc(var(--chord-size) * 1.85); width:100%; min-width:0; }
 .chord-cell { position:absolute; top:0; height:100%; display:flex; align-items:center; min-width:0; padding-right:14px; white-space:nowrap; }
-.chart-sheet { --chart-chord-font:Arial,Helvetica,sans-serif; }
+.chart-sheet, .harmony-keycenter { --chart-chord-font:Arial,Helvetica,sans-serif; }
 .font-book { --chart-chord-font:Georgia,'Times New Roman',serif; }
 .chord-cell .chord {
  display:inline-grid; grid-template-rows:1em 0; flex-shrink:0; position:relative;

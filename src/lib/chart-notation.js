@@ -17,8 +17,10 @@ export function fittedPaperScale(width,height,availableWidth,availableHeight){
  return Math.min(availableWidth/Math.max(width,1),availableHeight/Math.max(height,1));
 }
 
-// Keep the established layout unless the lower controls leave too little
-// vertical room for a readable sheet. Only that constrained case flows below.
-export function needsBottomInsightsFlow(viewportHeight,paperHeight,controlsHeight){
- return viewportHeight>0&&viewportHeight-controlsHeight<Math.min(440,paperHeight*.4);
+// Reserve one viewport for the chart, then decide whether the key and action
+// cards can sit beside the full-height paper.
+export function bottomInsightsPaperLayout(viewportWidth,viewportHeight,paperWidth,paperHeight,topInset){
+ const height=Math.max(1,viewportHeight-topInset-12);
+ const desiredWidth=paperWidth*height/Math.max(paperHeight,1);
+ return {height,inlineTools:viewportWidth>=desiredWidth+420};
 }

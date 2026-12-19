@@ -6,7 +6,7 @@ export const documentMetadata = {
  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION}}:{}),
  title:'JazzCoda',description:'Independent chord charts and practice studio',applicationName:'JazzCoda',
  manifest:`${base}/manifest.webmanifest`,
- icons:{icon:[{url:`${base}/favicon.svg?v=jazzcoda-1`,type:'image/svg+xml'},{url:`${base}/favicon.ico?v=jazzcoda-1`,sizes:'16x16 32x32 48x48'}],apple:[{url:`${base}/apple-touch-icon.png?v=jazzcoda-1`,sizes:'180x180',type:'image/png'}]},
+ icons:{icon:[{url:`${base}/favicon.svg?v=jazzcoda-2`,type:'image/svg+xml'},{url:`${base}/favicon.ico?v=jazzcoda-2`,sizes:'16x16 32x32 48x48'}],apple:[{url:`${base}/apple-touch-icon.png?v=jazzcoda-2`,sizes:'180x180',type:'image/png'}]},
  appleWebApp:{capable:true,title:'JazzCoda',statusBarStyle:'black',startupImage:appleStartupImages(base)}
 };
 export const viewport={width:'device-width',initialScale:1,viewportFit:'cover',themeColor:INSTALL_BACKGROUND};

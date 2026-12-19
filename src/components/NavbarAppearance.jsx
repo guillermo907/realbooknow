@@ -3,7 +3,7 @@ import {resolveTheme} from '../store/themes.js';
 import {useI18n} from '../store/LanguageProvider.jsx';
 import AdminSection from './AdminSection.jsx';
 import React from 'react';
-import Icon from './Icon.jsx';
+import Icon,{Logo} from './Icon.jsx';
 import NavigationMenuIcon from './NavigationMenuIcon.jsx';
 import AccountNavButton from './AccountNavButton.jsx';
 import {NAVBAR_DEFAULTS,navbarAppearance,navbarVariables,navbarContrast} from '../lib/navbar-appearance.js';
@@ -12,7 +12,7 @@ export default function NavbarAppearance({value,onChange,user,tagStyle}){const {
  const v=navbarAppearance(value),edit=patch=>onChange({...v,...patch});
  const locked=!user?.masterAdmin&&v.themeIntensity!=='regular';
  return <AdminSection icon="layout" title={tr("Navbar & mixer header")} className="navbar-editor"><p className="small-copy">{tr("Choose the navbar background figure and optionally apply it to mixer headers. Height, floating layout and custom colors affect the navbar only. Preview the navbar below, then publish for everyone.")}</p>
- <div className="navbar-editor-preview" style={navbarVariables(v,resolveTheme(settings))}><div className="app-topbar navbar-sample" data-floating={v.floating} data-pattern={v.pattern} aria-label={tr("Navbar appearance preview")}><span className="topbar-wordmark">{tr("JazzCoda")}</span><div className="panel-controls">{[['menu','Navigation'],['tools','Tools'],['play','Player']].map(([icon,label],i)=><button key={label} type="button" data-preview-control={icon} tabIndex={-1} aria-expanded={i===0} disabled>{icon==='menu'?<NavigationMenuIcon/>:<Icon name={icon} size={16}/>}<span>{tr(label)}</span></button>)}</div><div className="top-actions"><AccountNavButton preview user={user} variant={tagStyle}/></div></div></div>
+ <div className="navbar-editor-preview" style={navbarVariables(v,resolveTheme(settings))}><div className="app-topbar navbar-sample" data-floating={v.floating} data-pattern={v.pattern} aria-label={tr("Navbar appearance preview")}><span className="topbar-wordmark"><Logo size={34}/>{tr("JazzCoda")}</span><div className="panel-controls">{[['menu','Navigation'],['tools','Tools'],['play','Player']].map(([icon,label],i)=><button key={label} type="button" data-preview-control={icon} tabIndex={-1} aria-expanded={i===0} disabled>{icon==='menu'?<NavigationMenuIcon/>:<Icon name={icon} size={16}/>}<span>{tr(label)}</span></button>)}</div><div className="top-actions"><AccountNavButton preview user={user} variant={tagStyle}/></div></div></div>
  <div className="navbar-editor-controls"><label><span><input type="checkbox" checked={v.floating} onChange={e=>edit({floating:e.target.checked})}/>{tr(" Floating navbar")}</span><small>{tr("Inset rounded bar with a soft shadow and space around it.")}</small></label>
  <label>{tr("Height · ")}{v.height}{tr(" px")}<input type="range" min="44" max="76" step="1" value={v.height} onChange={e=>edit({height:Number(e.target.value)})}/></label>
  <label>{tr("Background figure")}<select value={v.pattern} onChange={e=>edit({pattern:e.target.value})}><option value="none">{tr("None")}</option><option value="waves">{tr("Soft waves")}</option><option value="dots">{tr("Fine dots")}</option><option value="arcs">{tr("Record arcs")}</option></select></label>
