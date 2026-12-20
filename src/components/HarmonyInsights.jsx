@@ -2,7 +2,7 @@ import Keycenter,{KeycenterIcon} from './Keycenter.jsx';
 import HarmonizerSettings from './HarmonizerSettings.jsx';
 import Icon from './Icon.jsx';
 import {useSettings} from '../store/Store.jsx';
-import {simpleCue,simpleHint,simplePlayNote,learningAnalysis,learningMaterials,learningMelodicSuggestions,chordScaleSummary,scaleStaffNotes,precedingScaleCollections} from '../lib/harmony-learning.js';
+import {simpleCue,simpleHint,simplePlayNote,learningAnalysis,learningMaterials,learningMelodicSuggestions,chordScaleSummary,scaleStaffNotes} from '../lib/harmony-learning.js';
 import HarmonySources from './HarmonySources.jsx';
 import {useSite} from '../store/SiteProvider.jsx';
 import {harmonyRecommendationSettings,harmonyLearningLevel,harmonyDisplaySettings,harmonyAnnotationLayout} from '../lib/harmony-settings.js';
@@ -27,13 +27,13 @@ function ScaleFigure({notes}){
     stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/>
    <circle cx="9" cy="48" r="3" fill="currentColor"/>
   </svg>
-  {notes.map(({note,isTone,adjusted,common},i)=>{
+  {notes.map(({note,isTone,adjusted},i)=>{
    const letter='CDEFGAB'.indexOf(note[0]);
    if(letter<previous)octave+=7;
    const y=50-(octave+letter)*4;
    const accidental=note.slice(1)||(adjusted||letter===previous?'♮':'');
    previous=letter;
-   return <span key={i} data-tone-note={isTone} data-adjusted-note={adjusted||undefined} data-common-note={common||undefined}>
+   return <span key={i} data-tone-note={isTone} data-adjusted-note={adjusted||undefined}>
     <svg width="24" height="56" viewBox="-12 0 24 56" overflow="visible">
      {(y>=50||y<=2)&&<path d={y>=50?'M-7 50H7':'M-7 2H7'} stroke="currentColor"/>}
      <g transform={`translate(0 ${y})`}>
@@ -158,8 +158,6 @@ export default function HarmonyInsights({barPick,song,settings,theme,offset,cont
  const liveProgressionItems=liveEvent?[{progression:live?.progressions[0],label:'Now playing'},{progression:live?.nextProgression,label:'Up next'}]:[];
  const liveSharedGroup=currentShared?analysis.sharedTonalityGroups.find(g=>g.tonality.id===currentShared.id&&g.eventIds.includes(liveEvent.eventId)):null;
  const keyColors=useMemo(()=>sharedKeyPalette(analysis.sharedTonalityGroups,liveTheme),[analysis,liveTheme]);
- const precedingScales=useMemo(()=>precedingScaleCollections(analysis.events,learningLevel),[analysis,learningLevel]);
- const precedingPlaybackScales=useMemo(()=>playbackAnalysis===analysis?precedingScales:precedingScaleCollections(playbackAnalysis.events,learningLevel),[playbackAnalysis,analysis,precedingScales,learningLevel]);
  const sharedGroup=selection?.sharedId?analysis.sharedTonalityGroups.find(g=>g.id===selection.sharedId):null;
  const selectedAnalysis=selection?.followed?playbackAnalysis:analysis;
  const insight=selection?selectedAnalysis.byOccurrence[selection.occurrenceId]||selectedAnalysis.byEvent[selection.eventId]?.[0]:null;
@@ -445,31 +443,22 @@ export default function HarmonyInsights({barPick,song,settings,theme,offset,cont
       const showScope=upcoming||g?.startMeasure!==g?.endMeasure;
       const tones=(liveEvent?[event]:railChords.filter(e=>g?g.eventIds.includes(e.eventId):e===event)).flatMap(e=>e.chord?.chordTones||[]);
       const sharedInk=keyColors[scale?.id]||liveTheme.accent;
-      const previousScale=(liveEvent?precedingPlaybackScales:precedingScales).get(event.occurrenceId);
-      const previousInk=previousScale&&(keyColors[previousScale.id]||liveTheme.accent);
-      const changedCollection=previousScale&&scale&&(
-       previousScale.notes.some(n=>!scale.notes?.some(m=>m.pc===n.pc))||
-       scale.notes?.some(n=>!previousScale.notes.some(m=>m.pc===n.pc))
-      );
-      const showCommon=!upcoming&&changedCollection&&previousInk!==sharedInk;
-      const staffNotes=upcoming?[]:scaleStaffNotes(scale,tones,tip?.change,showCommon?previousScale:null);
+      const staffNotes=upcoming?[]:scaleStaffNotes(scale,tones,tip?.change);
       const highlighted=staffNotes.filter(n=>n.isTone).map(n=>pitchName(n.note));
       const adjusted=staffNotes.find(n=>n.adjusted);
-      const commonNotes=staffNotes.filter(n=>n.common).map(n=>pitchName(n.note));
       const hint=simple&&liveEvent&&event.simple&&!tip?simpleHint(event,tr):null;
       const caption=scale&&tr(scale.reference?'Key reference':upcoming?'Next scale':'Recommended scale');
       const chordLabel=chordName?tr(liveEvent&&!upcoming?'Current chord':'Chord'):null;
       return <button type="button" key={label||g?.id||event.eventId} data-current={!upcoming} aria-current={upcoming?undefined:'step'}
        data-harmony-shared={g?.id} data-harmony-event={g?undefined:event.eventId} aria-haspopup="dialog"
        aria-expanded={g?sharedGroup?.id===g.id:insight?.eventId===event.eventId}
-       style={{'--shared-ink':sharedInk,'--adjusted-note-ink':adjustedNoteColor(liveTheme,sharedInk),...(commonNotes.length?{'--previous-scale-ink':previousInk}:{})}}
-       aria-label={[label&&tr(label),caption,tip?tip.play:scale?.reference?name:scale?tr('Play {0} {1}',{0:scale.root,1:tr(scale.name)}):name,chordLabel,chordName,(showScope||tip)&&scope,staffNotes.map(n=>pitchName(n.note)).join(' '),tip?.why,highlighted.length?tr('Chord tones')+' '+highlighted.join(' '):null,adjusted&&tr('Modified note')+' '+pitchName(adjusted.note),commonNotes.length?tr('Common notes')+' '+commonNotes.join(' '):null,hint].filter(Boolean).join(' · ')}
+       style={{'--shared-ink':sharedInk,'--adjusted-note-ink':adjustedNoteColor(liveTheme,sharedInk)}}
+       aria-label={[label&&tr(label),caption,tip?tip.play:scale?.reference?name:scale?tr('Play {0} {1}',{0:scale.root,1:tr(scale.name)}):name,chordLabel,chordName,(showScope||tip)&&scope,staffNotes.map(n=>pitchName(n.note)).join(' '),tip?.why,highlighted.length?tr('Chord tones')+' '+highlighted.join(' '):null,adjusted&&tr('Modified note')+' '+pitchName(adjusted.note),hint].filter(Boolean).join(' · ')}
        {...explanationHandlers(tip)}
        onClick={e=>{dismissNote();if(liveEvent)openLiveShared(event,e.currentTarget);else if(g)openShared(g,e.currentTarget);else openChord(event.eventId,e.currentTarget);}}>
        {caption&&<span className="harmony-scale-caption"><small>{caption}</small>
         {highlighted.length>0&&<small className="harmony-tone-key">{tr('Chord tones')}</small>}
         {adjusted&&<small className="harmony-adjusted-key">{tr('Modified note')}</small>}
-        {commonNotes.length>0&&<small className="harmony-common-key">{tr('Common notes')}</small>}
        </span>}
        <span className="harmony-scale-title">
         {tip?<span className="harmony-note-title"><strong>{name}</strong><b>{tip.change.from?pitchName(tip.change.from)+' → ': '+'}{tip.note}</b><Icon name="noteInfo" size={16}/></span>:<strong>{name}</strong>}

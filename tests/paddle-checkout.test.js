@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
-import {paddleCheckoutOptions} from '../src/lib/paddle.js';
+import {paddleCheckoutOptions,canBuyLifetime} from '../src/lib/paddle.js';
+import {userHasReleasedFeature} from '../src/lib/premium-access.js';
 
 // Mocked Paddle payloads only: no real keys, no network, no invented live IDs.
 const prices={
  pro:{month:'pri_01proaaaaaaaaaaaaaaaaaaaaa',year:'pri_01probbbbbbbbbbbbbbbbbbbbb'},
  premium:{month:'pri_01unlaaaaaaaaaaaaaaaaaaaaa',year:'pri_01unlb bbbbbbbbbbbbbbbbbbbb'.replace(' ','')},
+ lifetime_core:{once:'pri_'+('l'.repeat(26))},
 };
 for(const tier of Object.values(prices))for(const id of Object.values(tier))assert.match(id,/^pri_[a-z0-9]{26}$/);
 
@@ -108,6 +110,65 @@ test('overlay options carry price, email and account mapping only when open',()=
  assert.equal(options.settings.displayMode,'overlay');
  assert.equal(paddleCheckoutOptions({...config,enabled:false},{tier:'pro',interval:'year'}),null);
  assert.equal(paddleCheckoutOptions({...config,user:null},{tier:'pro',interval:'year'}),null);
+});
+
+test('one-time Lifetime Core checkout is limited to eligible signed-in users',()=>{
+ const user={id:7,status:'active',plan:'free'};
+ const config={enabled:true,prices,user};
+ assert.equal(paddleCheckoutOptions(config,{tier:'lifetime_core',interval:'once'}).items[0].priceId,prices.lifetime_core.once);
+ assert.equal(paddleCheckoutOptions(config,{tier:'lifetime_core',interval:'year'}),null);
+ for(const denied of [null,{...user,admin:true},{...user,masterAdmin:true},{...user,plan:'premium'},{...user,plan:'unlimited'},{...user,plan:'lifetime_core'},{...user,lifetime:{purchasedAt:1}},{...user,status:'suspended'},{...user,previewAs:'free'}]){
+  assert.equal(canBuyLifetime(denied),false);
+  assert.equal(paddleCheckoutOptions({...config,user:denied},{tier:'lifetime_core',interval:'once'}),null);
+ }
+ assert.equal(canBuyLifetime({...user,plan:'pro'}),true);
+ const result=php(`
+  $user=['id'=>23,'status'=>'active','plan'=>'free'];
+  $missing=$settings;$missing['prices']['lifetime_core']['once']='';
+  $invalid=$settings;$invalid['prices']['lifetime_core']['once']='bad';
+  echo json_encode([paddle_config_complete($missing),paddle_config_complete($invalid),
+   isset(paddle_public_config($user,$settings,true)['prices']['lifetime_core']),
+   isset(paddle_public_config($user,$settings,false)['prices']['lifetime_core']),
+   isset(paddle_public_config($user+['admin'=>true],$settings,true)['prices']['lifetime_core'])]);`);
+ assert.deepEqual(result,[true,false,true,false,false]);
+});
+
+test('verified one-time payment records a permanent snapshot, deduplicates and preserves a recurring subscription',()=>{
+ const result=php(`
+  $db=new PDO('sqlite::memory:');
+  $db->exec("CREATE TABLE jazzbook_meta(name TEXT,value TEXT);INSERT INTO jazzbook_meta VALUES('schema','7');
+   CREATE TABLE jazzbook_users(id INT PRIMARY KEY);INSERT INTO jazzbook_users VALUES(23);
+   CREATE TABLE jazzbook_paddle_billing(user_id INT,environment TEXT,paddle_customer TEXT,paddle_subscription TEXT,tier TEXT,status TEXT,period_end INT,cancel_at_end INT,last_event_at INT,PRIMARY KEY(user_id,environment));
+   CREATE TABLE jazzbook_paddle_events(event_id TEXT PRIMARY KEY,environment TEXT,event_type TEXT,occurred_at INT);
+   CREATE TABLE jazzbook_paddle_lifetime(user_id INT,environment TEXT,paddle_transaction TEXT,paddle_customer TEXT,plan TEXT,purchased_at INT,features_snapshot INT,PRIMARY KEY(user_id,environment),UNIQUE(environment,paddle_transaction));");
+  $now=time();$future=gmdate('c',$now+86400);
+  $sub=['id'=>'sub_fixture','customer_id'=>'ctm_fixture','status'=>'active','items'=>[['price'=>['id'=>$settings['prices']['pro']['year']]]],
+   'custom_data'=>['jazzcoda_user_id'=>'23'],'current_billing_period'=>['ends_at'=>$future]];
+  paddle_apply_event($db,['event_id'=>'sub_event','event_type'=>'subscription.created','occurred_at'=>gmdate('c',$now),'data'=>$sub],$settings);
+  $before=paddle_billing_record($db,23,'sandbox');
+  $txn=['id'=>'txn_fixture','customer_id'=>'ctm_fixture','subscription_id'=>null,'status'=>'completed',
+   'custom_data'=>['jazzcoda_user_id'=>'23'],'items'=>[['price'=>['id'=>$settings['prices']['lifetime_core']['once']]]]];
+  $event=['event_id'=>'life_event','event_type'=>'transaction.completed','occurred_at'=>gmdate('c',$now),'data'=>$txn];
+  $outcomes=[paddle_apply_event($db,$event,$settings),paddle_apply_event($db,$event,$settings)];
+  $event['event_id']='life_retry';$outcomes[]=paddle_apply_event($db,$event,$settings);
+  $row=paddle_lifetime_record($db,23,'sandbox');$after=paddle_billing_record($db,23,'sandbox');
+  $access=['masterAdmin'=>false,'plan'=>'free'];
+  $active=account_plan_for_billing($access,$after+['lifetime'=>$row]);
+  $sub['status']='canceled';$sub['canceled_at']=gmdate('c',$now+10);
+  paddle_apply_event($db,['event_id'=>'cancel','event_type'=>'subscription.canceled','occurred_at'=>gmdate('c',$now+10),'data'=>$sub],$settings);
+  $cancelled=account_plan_for_billing($access,paddle_billing_record($db,23,'sandbox')+['lifetime'=>$row]);
+  $public=lifetime_public_entitlement($row);
+  echo json_encode([$outcomes,$before===$after,$active,$cancelled,$public,$now,paddle_lifetime_record($db,23,'live'),
+   account_feature_allowed(['status'=>'active','plan'=>'lifetime_core','lifetime'=>$public],$now-1),
+   account_feature_allowed(['status'=>'active','plan'=>'lifetime_core','lifetime'=>$public],$now+1),
+   account_feature_allowed(['status'=>'active','plan'=>'pro'],$now+1),lifetime_core_plan()['daily'],lifetime_core_plan()['level']]);`);
+ assert.deepEqual(result.slice(0,4),[['applied','duplicate','duplicate'],true,'pro','lifetime_core']);
+ assert.deepEqual(result[4],{plan:'lifetime_core',purchasedAt:result[5],featuresSnapshot:result[5]});
+ assert.deepEqual(result.slice(6),[null,true,false,true,10,'advanced']);
+ const user={status:'active',plan:'lifetime_core',lifetime:result[4]};
+ assert.equal(userHasReleasedFeature(user,result[5]),true);
+ assert.equal(userHasReleasedFeature(user,result[5]+1),false);
+ assert.equal(userHasReleasedFeature({...user,plan:'pro'},result[5]+1),true);
 });
 
 test('no real Paddle credentials or price IDs are committed',()=>{

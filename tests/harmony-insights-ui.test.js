@@ -157,10 +157,6 @@ test('layer focuses only on manual open, restores its cue, stays readable and se
  const currentScale=nodes(sharedList,n=>n.type==='button'&&n.props['data-current']===true)[0];
  const nextScale=nodes(sharedList,n=>n.type==='button'&&n.props['data-current']===false)[0];
  assert.equal(nodes(currentScale,n=>n.type?.name==='ScaleFigure').length,1);
- const commonStaff=nodes(currentScale,n=>n.type?.name==='ScaleFigure')[0];
- assert.deepEqual(Array.from(commonStaff.props.notes.filter(n=>n.common),n=>n.note),['G','C','D','Eb','F']);
- assert.notEqual(currentScale.props.style['--previous-scale-ink'],currentScale.props.style['--shared-ink']);
- assert.match(renderToStaticMarkup(currentScale),/>Common notes</);
  assert.equal(nodes(nextScale,n=>n.type?.name==='ScaleFigure').length,0);
  assert.equal(nodes(nextScale,n=>n.props?.className==='harmony-tone-key').length,0);
  assert.equal(nodes(sharedList,n=>n.type==='button').length,2);assert.ok(!nodes(tree,n=>n.props?.className==='harmony-chord-rail').length,'playing does not show the catalog of chord controls');

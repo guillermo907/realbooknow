@@ -3,6 +3,7 @@ import {useLayoutEffect,useRef} from 'react';
 import {accountRequest} from '../lib/account-api.js';
 import {readDeviceKey} from '../lib/legacy-storage.js';
 import {publicTheme} from '../lib/public-theme.js';
+import {userHasReleasedFeature,CORE_FEATURE_RELEASED_AT} from '../lib/premium-access.js';
 
 function read(key){
  try{return JSON.parse(readDeviceKey(key))||{};}catch{return {};}
@@ -21,7 +22,7 @@ export default function PublicTheme(){
   let keys=[];
   function update(){
    const user=read('jazzbook-last-account');
-   const paid=user.status==='active'&&(user.masterAdmin||['pro','premium','unlimited'].includes(user.plan));
+   const paid=userHasReleasedFeature(user,CORE_FEATURE_RELEASED_AT);
    const colors=publicTheme(site,read('jazzbook-settings'),paid);
    for(const key of keys)root.style.removeProperty(key);
    keys=Object.keys(colors||{});

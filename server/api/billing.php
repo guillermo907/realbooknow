@@ -223,10 +223,11 @@ function billing_route(string $action): void {
     if ($action==='plans') {
         if ($_SERVER['REQUEST_METHOD']!=='GET') fail(405,'Method not allowed.');
         $catalog = plan_catalog($db);
+        $catalog['plans']['lifetime_core']=lifetime_core_plan();
         // Public catalog has no session. Sandbox access comes from billing-status.
         $paddle = function_exists('paddle_config') ? paddle_config() : null;
         if ($paddle && paddle_config_complete($paddle)) {
-            answer($catalog+['provider'=>'paddle','checkoutEnabled'=>$catalog['ready']&&$paddle['environment']==='live'&&$paddle['checkout_enabled'],'testMode'=>$paddle['environment']==='sandbox','currency'=>'USD']);
+            answer($catalog+['provider'=>'paddle','checkoutEnabled'=>$catalog['ready']&&$paddle['environment']==='live'&&$paddle['checkout_enabled'],'lifetimeCheckoutEnabled'=>paddle_lifetime_ready($db)&&paddle_lifetime_price($paddle)!==null&&$paddle['environment']==='live'&&$paddle['checkout_enabled'],'testMode'=>$paddle['environment']==='sandbox','currency'=>'USD']);
         }
         answer($catalog+['checkoutEnabled'=>$catalog['ready']&&stripe_live_mode()&&billing_enabled(),'testMode'=>!stripe_live_mode(),'currency'=>'MXN']);
     }
@@ -240,8 +241,8 @@ function billing_route(string $action): void {
     if ($action==='paddle-config') {
         if ($_SERVER['REQUEST_METHOD']!=='GET') fail(405,'Method not allowed.');
         $settings = paddle_config();
-        answer(paddle_public_config($user,$settings)+[
-            'user'=>$user?['id'=>$user['id'],'email'=>$user['email'],'plan'=>$user['plan']]:null,
+        answer(paddle_public_config($user,$settings,paddle_lifetime_ready($db))+[
+            'user'=>$user?['id'=>$user['id'],'email'=>$user['email'],'plan'=>$user['plan'],'status'=>$user['status'],'admin'=>$user['admin'],'masterAdmin'=>$user['masterAdmin'],'previewAs'=>$user['previewAs']??null,'lifetime'=>$user['lifetime']??null]:null,
             'signInRequired'=>true,
         ]);
     }
@@ -255,7 +256,7 @@ function billing_route(string $action): void {
     if ($action==='billing-status') {
         if ($_SERVER['REQUEST_METHOD']!=='GET') fail(405,'Method not allowed.');
         $settings = paddle_config();
-        if (paddle_config_complete($settings) || account_paddle_record($db,$user)!==null) {
+        if (paddle_config_complete($settings) || account_paddle_record($db,$user)!==null || account_lifetime_record($db,$user)!==null) {
             answer(paddle_status_response($db,$user));
         }
         $row = billing_schema_ready($db)?account_billing_record($db,$user):null;
@@ -271,10 +272,10 @@ function billing_route(string $action): void {
         if (!billing_enabled()) fail(503,'Checkout is not open yet.');
         answer(create_billing_checkout($db,$user,$input));
     }
-    if ($action==='paddle-portal' || ($action==='billing-portal' && account_paddle_record($db,$user)!==null)) {
+    if ($action==='paddle-portal' || ($action==='billing-portal' && (account_paddle_record($db,$user)!==null || account_lifetime_record($db,$user)!==null))) {
         answer(paddle_portal_url($db,$user));
     }
-    if ($action==='billing-refresh' && account_paddle_record($db,$user)!==null) {
+    if ($action==='billing-refresh' && (paddle_config_complete(paddle_config()) || account_paddle_record($db,$user)!==null || account_lifetime_record($db,$user)!==null)) {
         // Paddle access is webhook-authoritative; refresh just re-reads it.
         answer(paddle_status_response($db,$user));
     }

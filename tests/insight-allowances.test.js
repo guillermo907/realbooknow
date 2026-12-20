@@ -64,6 +64,16 @@ test('subscription admin writes explicit allowance limits with CSRF/revision and
  assert.equal(nodes(fixture('AdminSubscriptions.jsx',{master:false}).render(),n=>n.type==='form').length,0);
  assert.match(renderToStaticMarkup(fixture('AdminSubscriptions.jsx',{ready:false}).render()),/005_billing/);
 });
+test('subscription admin publishes an editable Lifetime Core description with the existing revision',async()=>{
+ const f=fixture('AdminSubscriptions.jsx');let tree=f.render();
+ const lifetime=nodes(tree,n=>n.type==='fieldset'&&nodes(n,child=>child.type==='legend'&&child.props.children==='Lifetime Core').length)[0];
+ const spanish=nodes(lifetime,n=>n.type==='textarea')[1];
+ spanish.props.onChange({target:{value:'Pago único para las funciones incluidas'}});
+ tree=f.render();await nodes(tree,n=>n.type==='form')[0].props.onSubmit({preventDefault(){}});
+ assert.equal(f.requests[0].body.descriptions.lifetime_core.es,'Pago único para las funciones incluidas');
+ assert.equal(f.requests[0].body.revision,3);
+ assert.equal(f.requests[0].body.plans.pro.price,12000);
+});
 test('the public Info section shows the configured plan limits and their reset periods',()=>{
  const html=renderToStaticMarkup(fixture('SubscriptionInfo.jsx').render());assert.match(html,/1 song with Insights per week/);assert.match(html,/10 songs with Insights per day/);assert.match(html,/Unlimited songs with Insights/);assert.match(html,/midnight UTC/);assert.match(html,/Compare plans/);
 });

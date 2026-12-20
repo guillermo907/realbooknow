@@ -116,6 +116,20 @@ Ready for sandbox the moment Guillermo creates the catalogue and config:
   `PADDLE_PRICE_UNLIMITED_YEARLY`, optional `PADDLE_TEST_USER_IDS`.
   Sandbox values must match sandbox prefixes (`test_`, `pdl_sdbx_`) and
   live values live prefixes, or checkout refuses to open.
+- **Lifetime Core:** USD 149 paid once, configured through
+  `PADDLE_PRICE_LIFETIME_CORE` (a non-recurring Paddle price).
+  Import `server/sql/007_lifetime_core.sql` after 006. Existing subscriptions
+  continue working even if the one-time price is not yet configured.
+  Keep the current `PADDLE_CHECKOUT_ENABLED` setting. When the price, schema,
+  and current Paddle environment are ready, the one-time checkout appears.
+  A verified completed transaction stores an independent lifetime entitlement,
+  purchase time and feature snapshot cutoff. A subscription can coexist with
+  it; when recurring access expires the lifetime entitlement remains.
+  Lifetime Core has 10 distinct Insights songs per day with the existing
+  advanced learning levels and playback following. All new premium
+  features must specify a UTC release timestamp and use
+  `canUseReleasedFeature(account, releasedAt)` in the client and
+  `account_feature_allowed(user, releasedAt)` in server-side access checks.
 - **Tests:** `tests/paddle-checkout.test.js` with mocked payloads (config
   gating, signatures, activate/update/cancel/dedupe, overlay options, no
   committed credentials).

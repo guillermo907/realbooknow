@@ -31,6 +31,7 @@ return [
     'paddle_price_pro_yearly' => '',
     'paddle_price_unlimited_monthly' => '',
     'paddle_price_unlimited_yearly' => '',
+    'paddle_price_lifetime_core' => '', // One-time USD 149 (PADDLE_PRICE_LIFETIME_CORE)
     'paddle_test_user_ids' => [], // Sandbox checkout: master admin + these member IDs.
     'session_seconds' => 604800,
     'allow_local_http' => false, // true ONLY for localhost development

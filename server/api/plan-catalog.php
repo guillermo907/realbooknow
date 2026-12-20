@@ -13,20 +13,45 @@ function default_plan_catalog(int $freeDaily = 1, int $proDaily = 10): array {
     ];
 }
 
+function default_plan_descriptions(): array {
+    return [
+        'free'=>['en'=>'Play charts with the band at your own tempo.','es'=>'Toca las partituras con la banda a tu propio tempo.','fr'=>'Jouez les grilles avec le groupe à votre tempo.','de'=>'Spiele Akkorde mit der Band in deinem Tempo.','ja'=>'自分のテンポでバンドと一緒に演奏できます。'],
+        'pro'=>['en'=>'Always current — every new feature as it ships.','es'=>'Siempre al día, con todas las funciones nuevas al publicarse.','fr'=>'Toujours à jour, avec chaque nouvelle fonction dès sa sortie.','de'=>'Immer aktuell, mit jeder neuen Funktion ab Veröffentlichung.','ja'=>'いつでも最新。新機能をリリース時から利用できます。'],
+        'premium'=>['en'=>'Always current — every new feature as it ships.','es'=>'Siempre al día, con todas las funciones nuevas al publicarse.','fr'=>'Toujours à jour, avec chaque nouvelle fonction dès sa sortie.','de'=>'Immer aktuell, mit jeder neuen Funktion ab Veröffentlichung.','ja'=>'いつでも最新。新機能をリリース時から利用できます。'],
+        'lifetime_core'=>['en'=>'Yours forever, as it is today. Includes core features and features available when you buy. Future new features require a Pro or Unlimited subscription.','es'=>'Tuyo para siempre, tal como es hoy. Incluye las funciones esenciales y las disponibles al comprar. Las funciones nuevas requieren una suscripción Pro o Unlimited.','fr'=>'À vous pour toujours, tel qu’il est aujourd’hui. Inclut les fonctions essentielles et celles disponibles à l’achat. Les nouvelles fonctions nécessitent un abonnement Pro ou Unlimited.','de'=>'Für immer deins, so wie es heute ist. Enthält die Grundfunktionen und die beim Kauf verfügbaren Funktionen. Neue Funktionen erfordern ein Pro- oder Unlimited-Abonnement.','ja'=>'今の機能をずっと使えます。購入時点の基本機能と利用可能な機能が含まれます。将来の新機能には Pro または Unlimited の契約が必要です。'],
+    ];
+}
+
+function validate_plan_descriptions(mixed $input): array {
+    $defaults=default_plan_descriptions();
+    if (!is_array($input) || array_diff(array_keys($input),array_keys($defaults))) fail(422,'Invalid plan descriptions.');
+    foreach ($defaults as $id=>$translations) {
+        $entry=$input[$id]??[];
+        if (!is_array($entry)||array_diff(array_keys($entry),array_keys($translations))) fail(422,'Invalid plan descriptions.');
+        foreach ($translations as $locale=>$fallback) {
+            if (array_key_exists($locale,$entry)) $defaults[$id][$locale]=trim(bounded_string($entry[$locale],1200,'plan description'));
+        }
+    }
+    return $defaults;
+}
+
 function plan_catalog(PDO $db): array {
     if (!billing_schema_ready($db)) {
-        return ['ready'=>false,'revision'=>0,'plans'=>default_plan_catalog()];
+        return ['ready'=>false,'revision'=>0,'plans'=>default_plan_catalog(),'descriptions'=>default_plan_descriptions()];
     }
 
     $row = $db->query('SELECT revision,payload FROM jazzbook_plan_catalog WHERE id=1')->fetch(PDO::FETCH_ASSOC);
     if ($row) {
-        return ['ready'=>true,'revision'=>(int)$row['revision'],'plans'=>json_decode($row['payload'],true,32,JSON_THROW_ON_ERROR)];
+        $payload=json_decode($row['payload'],true,32,JSON_THROW_ON_ERROR);
+        // The original catalogue stored the three plans directly.
+        return ['ready'=>true,'revision'=>(int)$row['revision'],'plans'=>$payload['plans']??$payload,
+            'descriptions'=>array_replace_recursive(default_plan_descriptions(),$payload['descriptions']??[])];
     }
 
     $legacy = subscription_policy($db);
     $freeDaily = $legacy['freeDaily']<0 ? 1 : $legacy['freeDaily'];
     $proDaily = max(intdiv($freeDaily+6,7),$legacy['proDaily']<0 ? 10 : $legacy['proDaily']);
-    return ['ready'=>true,'revision'=>0,'plans'=>default_plan_catalog($freeDaily,$proDaily)];
+    return ['ready'=>true,'revision'=>0,'plans'=>default_plan_catalog($freeDaily,$proDaily),'descriptions'=>default_plan_descriptions()];
 }
 
 function validate_plan_catalog(mixed $plans): array {
@@ -85,7 +110,8 @@ function save_plan_catalog(PDO $db, array $input): array {
     $revision = $input['revision']??null;
     if (!is_int($revision)||$revision<0) fail(422,'Invalid plan revision.');
     $plans = validate_plan_catalog($input['plans']??null);
-    $json = json_encode($plans,JSON_THROW_ON_ERROR);
+    $descriptions=array_key_exists('descriptions',$input)?validate_plan_descriptions($input['descriptions']):plan_catalog($db)['descriptions'];
+    $json = json_encode(['plans'=>$plans,'descriptions'=>$descriptions],JSON_THROW_ON_ERROR);
     if ($revision===0) {
         $q = $db->prepare('INSERT IGNORE INTO jazzbook_plan_catalog(id,revision,payload) VALUES (1,1,?)');
         $q->execute([$json]);
@@ -99,10 +125,26 @@ function save_plan_catalog(PDO $db, array $input): array {
 
 function account_plan_for_billing(array $access, ?array $billing): string {
     $plan = $access['masterAdmin'] || $access['plan']==='unlimited' ? 'premium' : $access['plan'];
+    if ($plan==='free' && !empty($billing['lifetime'])) $plan='lifetime_core';
     if (in_array($billing['status']??null,['active','trialing'],true) && (int)$billing['period_end']>time()) {
-        if ($billing['tier']==='premium' || ($billing['tier']==='pro' && $plan==='free')) return $billing['tier'];
+        if ($billing['tier']==='premium' || ($billing['tier']==='pro' && in_array($plan,['free','lifetime_core'],true))) return $billing['tier'];
     }
     return $plan;
+}
+
+function lifetime_core_plan(): array {
+    return ['name'=>'Lifetime Core','price'=>null,'annualPrice'=>null,'oneTimePrice'=>14900,
+        'currency'=>'USD','daily'=>10,'level'=>'advanced','follow'=>true,'features'=>[]];
+}
+
+// Every new gated feature supplies its UTC release timestamp. Plans with an
+// active subscription have access to all releases. A lifetime-only account
+// is limited to the purchase snapshot.
+function account_feature_allowed(array $user, ?int $releasedAt): bool {
+    if (($user['status']??null)!=='active') return false;
+    if (($user['masterAdmin']??false)||in_array($user['plan']??null,['pro','premium','unlimited'],true)) return true;
+    return ($user['plan']??null)==='lifetime_core' && $releasedAt!==null
+        && $releasedAt>0 && $releasedAt<= (int)($user['lifetime']['featuresSnapshot']??0);
 }
 
 function stripe_live_mode(): int {

@@ -8,7 +8,7 @@ function jazzbook_config_values(array $values): array {
         // is handled there), so either spelling works in either file.
         foreach (['environment','checkout_enabled','client_token','api_key','webhook_secret',
                   'price_pro_monthly','price_pro_yearly','price_unlimited_monthly',
-                  'price_unlimited_yearly','test_user_ids'] as $suffix) {
+                  'price_unlimited_yearly','price_lifetime_core','test_user_ids'] as $suffix) {
             $upper = 'PADDLE_' . strtoupper($suffix);
             if (!isset($values['paddle_' . $suffix]) && isset($values[$upper])) {
                 $values['paddle_' . $suffix] = $values[$upper];
@@ -50,6 +50,7 @@ function jazzbook_config_values(array $values): array {
         'paddle_price_pro_yearly'=>$values['PADDLE_PRICE_PRO_YEARLY']??$values['paddle_price_pro_yearly']??'',
         'paddle_price_unlimited_monthly'=>$values['PADDLE_PRICE_UNLIMITED_MONTHLY']??$values['paddle_price_unlimited_monthly']??'',
         'paddle_price_unlimited_yearly'=>$values['PADDLE_PRICE_UNLIMITED_YEARLY']??$values['paddle_price_unlimited_yearly']??'',
+        'paddle_price_lifetime_core'=>$values['PADDLE_PRICE_LIFETIME_CORE']??$values['paddle_price_lifetime_core']??'',
         'paddle_test_user_ids'=>$values['PADDLE_TEST_USER_IDS']??$values['paddle_test_user_ids']??[],
         'session_seconds'=>604800,
         'allow_local_http'=>false,

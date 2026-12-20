@@ -3,8 +3,21 @@ import {samples} from './samples.js';
 function activeAccount(account){
  return account?.loading!==true&&account?.offline!==true&&account?.available===true&&account?.user?.status==='active';
 }
+// Existing paid controls and Insights are available when Lifetime Core
+// launches. New premium features must pass their own UTC release date to
+// canUseReleasedFeature instead of inheriting the current-controls gate.
+export const CORE_FEATURE_RELEASED_AT=Date.parse('2026-12-20T00:00:00Z')/1000;
+export function userHasReleasedFeature(user,releasedAt){
+ if(user?.status!=='active')return false;
+ if(user.masterAdmin===true||['pro','premium','unlimited'].includes(user.plan))return true;
+ return user.plan==='lifetime_core'&&Number.isFinite(releasedAt)&&releasedAt>0
+  &&releasedAt<=Number(user.lifetime?.featuresSnapshot||0);
+}
+export function canUseReleasedFeature(account,releasedAt){
+ return activeAccount(account)&&userHasReleasedFeature(account.user,releasedAt);
+}
 export function canUseProSettings(account){
- return activeAccount(account)&&(account.user.masterAdmin===true||['pro','premium','unlimited'].includes(account.user.plan));
+ return canUseReleasedFeature(account,CORE_FEATURE_RELEASED_AT);
 }
 export const canUsePalette=canUseProSettings;
 const proSettings=new Set([

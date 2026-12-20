@@ -17,7 +17,8 @@ function save_subscription_policy(PDO $db,array $input,array $actor): array {
 }
 function insight_entitlement(PDO $db,array $policy,string $tier): array {
  if(billing_schema_ready($db)){
-  $plan=plan_catalog($db)['plans'][$tier];
+  $plans=plan_catalog($db)['plans'];
+  $plan=$tier==='lifetime_core'?lifetime_core_plan():$plans[$tier];
   return [$plan['daily'],$plan['level'],$plan['follow']??true];
  }
  $limit=match($tier){'premium'=>-1,'pro'=>$policy['proDaily'],default=>$policy['freeDaily']};

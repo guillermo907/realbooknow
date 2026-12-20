@@ -142,7 +142,7 @@ export function simplePlayNote(event){
 }
 
 // Keep the parent scale's note positions and apply only the displayed cue.
-export function scaleStaffNotes(scale,chordTones,change,previousScale){
+export function scaleStaffNotes(scale,chordTones,change){
  const notes=(scale?.notes||[]).map(n=>({note:n.note,pc:n.pc}));
  if(change&&notes.length){
   const pc=harmonyPitch(change.to);
@@ -156,32 +156,5 @@ export function scaleStaffNotes(scale,chordTones,change,previousScale){
    notes.splice(index<0?notes.length:index,0,{note:change.to,pc,adjusted:true});
   }
  }
- return notes.map(({note,pc,adjusted})=>({
-  note,isTone:chordTones.some(n=>n.pc===pc),adjusted:!!adjusted,
-  common:!adjusted&&!!previousScale?.notes.some(n=>n.pc===pc)
- }));
-}
-
-// Remember the collection heard just before each scale change. Keep that
-// reference for the whole new passage, even as its chord tones change.
-export function precedingScaleCollections(events,level){
- const result=new Map();
- let activeId=null,previous=null,last=null;
- for(const event of events){
-  const scale=chordScaleSummary(event,level);
-  if(!scale?.notes?.length||scale.reference){
-   activeId=null;previous=null;last=null;
-   continue;
-  }
-  const id=scale.id||scale.root+':'+scale.name;
-  if(id!==activeId){
-   previous=last;
-   activeId=id;
-  }
-  if(previous)result.set(event.occurrenceId,previous);
-  const cue=level==='simple'?simplePlayNote(event):null;
-  const notes=scaleStaffNotes(scale,[],cue).map(n=>({note:n.note,pc:harmonyPitch(n.note)}));
-  last={...scale,notes};
- }
- return result;
+ return notes.map(({note,pc,adjusted})=>({note,isTone:chordTones.some(n=>n.pc===pc),adjusted:!!adjusted}));
 }

@@ -64,6 +64,7 @@ function account_preview(array $identity, mixed $preview): array {
         'role'=>$preview==='admin' ? 'admin' : 'member',
         'plan'=>$preview==='admin' ? 'free' : $preview,
         'manualPlan'=>'free',
+        'lifetime'=>null,
         'previewAs'=>$preview,
         'canPreviewAccount'=>true,
     ]);
@@ -76,7 +77,9 @@ function user(bool $actual = false): ?array {
     $effective=account_access($row,$access,config()??[]);
     if(billing_schema_ready($db)){
         $effective['manualPlan']=$effective['plan'];
-        $effective['plan']=account_plan_for_billing($effective,(function_exists('effective_billing_record')?effective_billing_record($db,$effective+['id'=>(int)$row['id']]):account_billing_record($db,$effective+['id'=>(int)$row['id']])));
+        $billing=function_exists('effective_billing_record')?effective_billing_record($db,$effective+['id'=>(int)$row['id']]):account_billing_record($db,$effective+['id'=>(int)$row['id']]);
+        $effective['plan']=account_plan_for_billing($effective,$billing);
+        if(!empty($billing['lifetime']))$effective['lifetime']=lifetime_public_entitlement($billing['lifetime']);
     }
     $identity = ['id'=>(int)$row['id'],'cacheKey'=>hash('sha256',$row['google_sub']),'name'=>$row['display_name'],'email'=>$row['email'],'picture'=>google_picture($_SESSION['google_picture']??''),'managementAvailable'=>$ready,'canPreviewAccount'=>$effective['masterAdmin']]+$effective;
     return $actual ? $identity : account_preview($identity,$_SESSION['account_preview']??null);

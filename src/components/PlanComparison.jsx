@@ -77,27 +77,31 @@ export default function PlanComparison({catalog,locale,selected,subscription,act
     <strong>{tr('Plan preview')} · {tr('We couldn’t load current prices and limits.')}</strong>
     <button type="button" onClick={onRetry}><Icon name="repeat" size={16}/>{tr('Reload')}</button>
    </div>:null}
-  {catalog!==null&&<div className="membership-grid">{tiers.map((id,index)=>{
+  {catalog!==null&&<div className="membership-grid" data-lifetime={!!catalog?.plans?.lifetime_core||undefined}>{(catalog?.plans?.lifetime_core?[...tiers,'lifetime_core']:tiers).map((id,index)=>{
     if(!ready)return <article key={id} className="membership-plan" data-tier={id}>
-     <header><Sleeve tier={id}/><h2>{preview[index][0]}</h2></header>
-     <div className="plan-benefits">{tr(preview[index][1])}<ul><PlanControls tier={id} tr={tr}/></ul></div>
+     <header><Sleeve tier={id}/><h2>{preview[index]?.[0]||'Lifetime Core'}</h2></header>
+     <div className="plan-benefits">{tr(preview[index]?.[1]||'Yours forever, as it is today.')}<ul><PlanControls tier={id} tr={tr}/></ul></div>
     </article>;
     const plan=catalog.plans[id];
     const legacyContract=subscription?.tier===id&&plan.currency==null;
     const price=legacyContract?subscription.monthlyPrice??plan.price:plan.price;
     const annual=plan.annualPrice;
     const included=plan.daily!==0;
+    const fallback=id==='lifetime_core'?tr('Yours forever, as it is today. Includes core features and features available when you buy. Future new features require a Pro or Unlimited subscription.'):
+     id==='free'?tr('Play charts with the band at your own tempo.'):tr('Always current — every new feature as it ships.');
+    const description=catalog.descriptions?.[id]?.[locale]??(catalog.plans.lifetime_core?fallback:'');
     return <article id={id} className="membership-plan" key={id} data-tier={id} data-chosen={selected===id}>
      <header>
       <Sleeve tier={id}/>
       <h2>{plan.name}</h2>
-      <div className="membership-price">{price===null?(annual==null?tr('Coming soon'):null):formatPlanPrice(price,locale,plan.currency)}
+      {id==='lifetime_core'?<div className="membership-price">{formatPlanPrice(plan.oneTimePrice,locale,'USD')}<small> · {tr('One-time payment')}</small></div>:<div className="membership-price">{price===null?(annual==null?tr('Coming soon'):null):formatPlanPrice(price,locale,plan.currency)}
        {id!=='free'&&price!==null&&<small> / {tr('month')}</small>}
-      </div>
+      </div>}
       {id!=='free'&&annual!=null&&<div className="membership-price">{formatPlanPrice(annual,locale,plan.currency)}<small> / {tr('year')}</small></div>}
      </header>
      <div className="plan-benefits">
       <strong><Icon name="harmonyInsights" size={22}/>{included?insightAllowanceLabel(plan.daily,tr,id):tr('Insights not included')}</strong>
+      {description&&<p className="plan-description">{description}</p>}
       <ul>
        {included&&<li><Icon name="check"/>{tr('Insights up to {0}',{0:tr(insightLevelLabels[plan.level])})}</li>}
        {included&&plan.follow!==false&&<li><Icon name="check"/>{tr('Follow harmony during playback')}</li>}
@@ -110,7 +114,7 @@ export default function PlanComparison({catalog,locale,selected,subscription,act
    })}</div>}
   {ready&&<div className="plan-notes">
    <div><Icon name="clock"/>{tr('Insights limits reset at midnight UTC. Reopening the same chart that day does not count again.')}</div>
-   <div><Icon name="shield"/>{tr('Paid plans renew at the selected billing interval. Review the total in Paddle before paying. Taxes may apply. You can cancel from Billing.')}</div>
+   <div><Icon name="shield"/>{tr(catalog.plans.lifetime_core?'Pro and Unlimited renew at the selected billing interval. Lifetime Core is a one-time payment. Review the total in Paddle before paying. Taxes may apply.':'Paid plans renew at the selected billing interval. Review the total in Paddle before paying. Taxes may apply. You can cancel from Billing.')}</div>
   </div>}
  </div>;
 }

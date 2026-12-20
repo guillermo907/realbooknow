@@ -3,7 +3,8 @@ import {useAccount} from '../store/AccountProvider.jsx';
 import {useI18n} from '../store/LanguageProvider.jsx';
 import {accountRequest} from '../lib/account-api.js';
 
-const planTitles={free:'Free',pro:'Pro',premium:'Unlimited'};
+const planTitles={free:'Free',pro:'Pro',premium:'Unlimited',lifetime_core:'Lifetime Core'};
+const descriptionLocales=[['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['ja','日本語']];
 const launchPricing={
  free:{name:'Free',daily:1,currency:'USD'},
  pro:{name:'Pro',daily:10,currency:'USD',priceText:'6.99',annualText:'49.00',mxnText:'119.00',mxnAnnualText:'849.00'},
@@ -33,6 +34,9 @@ export default function AdminSubscriptions(){
  function update(tier,key,value){
   setDraft(previous=>({...previous,plans:{...previous.plans,[tier]:{...previous.plans[tier],[key]:value}}}));
  }
+ function updateDescription(tier,locale,value){
+  setDraft(previous=>({...previous,descriptions:{...previous.descriptions,[tier]:{...previous.descriptions?.[tier],[locale]:value}}}));
+ }
 
  async function save(event){
   event.preventDefault();
@@ -45,7 +49,7 @@ export default function AdminSubscriptions(){
     mxnAnnualPrice:id!=='free'&&plan.currency==='USD'&&mxnAnnualText!==''?Math.round(Number(mxnAnnualText)*100):null,
     features:typeof plan.features==='string'?plan.features.split('\n').map(line=>line.trim()).filter(Boolean):plan.features,
    }]));
-   applyDraft(await accountRequest('admin-plans',{method:'PUT',csrf:account.csrf,body:{revision:draft.revision,plans}}));
+   applyDraft(await accountRequest('admin-plans',{method:'PUT',csrf:account.csrf,body:{revision:draft.revision,plans,...(draft.descriptions?{descriptions:draft.descriptions}:{})}}));
    setMessage('Subscription plans published.');
   }catch(e){setMessage(e.message);}finally{setBusy(false);}
  }
@@ -72,6 +76,12 @@ export default function AdminSubscriptions(){
     </select></label>
     <label className="check-row"><input type="checkbox" checked={plan.follow!==false} onChange={e=>update(id,'follow',e.target.checked)}/>{tr('Follow harmony during playback')}</label>
     <label>{tr('Additional benefits, one per line')}<textarea rows={4} value={Array.isArray(plan.features)?plan.features.join('\n'):plan.features} onChange={e=>update(id,'features',e.target.value)}/></label>
+   </fieldset>)}
+   <h3>{tr('Public plan descriptions')}</h3>
+   <p className="small-copy">{tr('These descriptions appear on the public Pricing and Plans pages. They do not change prices or access.')}</p>
+   {Object.entries(planTitles).map(([tier,title])=><fieldset key={tier} disabled={busy} className="admin-user-fields">
+    <legend>{tr(title)}</legend>
+    {descriptionLocales.map(([locale,label])=><label key={locale}>{label}<textarea rows={3} maxLength={1200} value={draft.descriptions?.[tier]?.[locale]??''} onChange={e=>updateDescription(tier,locale,e.target.value)}/></label>)}
    </fieldset>)}
    <fieldset disabled={busy} className="admin-user-fields">
     <legend>{tr('Discounts')}</legend>

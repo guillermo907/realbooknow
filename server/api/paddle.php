@@ -44,6 +44,7 @@ function paddle_config(): array {
                 'month' => $pick('paddle_price_unlimited_monthly', 'PADDLE_PRICE_UNLIMITED_MONTHLY'),
                 'year' => $pick('paddle_price_unlimited_yearly', 'PADDLE_PRICE_UNLIMITED_YEARLY'),
             ],
+            'lifetime_core' => ['once' => $pick('paddle_price_lifetime_core', 'PADDLE_PRICE_LIFETIME_CORE')],
         ],
         'test_user_ids' => is_array($config['paddle_test_user_ids'] ?? $config['PADDLE_TEST_USER_IDS'] ?? null) ? ($config['paddle_test_user_ids'] ?? $config['PADDLE_TEST_USER_IDS']) : [],
     ];
@@ -54,12 +55,28 @@ function paddle_config_complete(array $settings): bool {
     if (!preg_match($sandbox ? '/^test_[A-Za-z0-9_-]+$/D' : '/^live_[A-Za-z0-9_-]+$/D', $settings['client_token'])) return false;
     if (!preg_match($sandbox ? '/^pdl_sdbx_[A-Za-z0-9_-]+$/D' : '/^pdl_live_[A-Za-z0-9_-]+$/D', $settings['api_key'])) return false;
     if (!preg_match('/^(pdl_)?ntfset_[A-Za-z0-9_-]+$/D', $settings['webhook_secret'])) return false;
-    foreach ($settings['prices'] as $intervals) {
+    foreach ($settings['prices'] as $tier => $intervals) {
         foreach ($intervals as $priceId) {
+            // Existing subscription checkout remains available until the
+            // optional one-time price is configured.
+            if ($tier === 'lifetime_core' && $priceId === '') continue;
             if (!preg_match('/^pri_[a-z0-9]{26}$/D', $priceId)) return false;
         }
     }
     return true;
+}
+
+function paddle_lifetime_ready(PDO $db): bool {
+    try {
+        return (int)$db->query("SELECT value FROM jazzbook_meta WHERE name='schema'")->fetchColumn() >= 7;
+    } catch (Throwable) {
+        return false;
+    }
+}
+
+function paddle_lifetime_price(array $settings): ?string {
+    $price = $settings['prices']['lifetime_core']['once'] ?? '';
+    return is_string($price) && preg_match('/^pri_[a-z0-9]{26}$/D', $price) ? $price : null;
 }
 
 function paddle_schema_ready(PDO $db): bool {
@@ -87,15 +104,24 @@ function paddle_checkout_open(?array $user, array $settings): bool {
 
 // Safe for the browser: client-side token + price IDs only, never the API
 // key or webhook secret.
-function paddle_public_config(?array $user, array $settings): array {
+function paddle_public_config(?array $user, array $settings, bool $lifetimeReady = false): array {
     $open = paddle_checkout_open($user, $settings);
+    $prices = $settings['prices'];
+    if (!$lifetimeReady || !paddle_lifetime_price($settings) || ($user && !paddle_lifetime_checkout_allowed($user))) unset($prices['lifetime_core']);
     return [
         'provider' => 'paddle',
         'enabled' => $open,
         'environment' => $settings['environment'],
         'clientToken' => $open ? $settings['client_token'] : null,
-        'prices' => $open ? $settings['prices'] : null,
+        'prices' => $open ? $prices : null,
     ];
+}
+
+function paddle_lifetime_checkout_allowed(array $user): bool {
+    return ($user['status'] ?? null) === 'active' && !isset($user['previewAs'])
+        && !($user['admin'] ?? false) && !($user['masterAdmin'] ?? false)
+        && !in_array($user['plan'] ?? null, ['premium','unlimited','lifetime_core'], true)
+        && empty($user['lifetime']);
 }
 
 function paddle_tier_for_price(string $priceId, array $settings): ?string {
@@ -143,7 +169,7 @@ function paddle_subscription_snapshot(array $data, array $settings): ?array {
     if (is_array($items)) {
         foreach ($items as $item) {
             $candidate = $item['price']['id'] ?? $item['price_id'] ?? null;
-            if (is_string($candidate) && paddle_tier_for_price($candidate, $settings) !== null) {
+            if (is_string($candidate) && in_array(paddle_tier_for_price($candidate, $settings), ['pro','premium'], true)) {
                 $priceId = $candidate;
                 break;
             }
@@ -167,6 +193,24 @@ function paddle_subscription_snapshot(array $data, array $settings): ?array {
     ];
 }
 
+function paddle_lifetime_record(PDO $db, int $userId, string $environment): ?array {
+    if (!paddle_lifetime_ready($db)) return null;
+    $q = $db->prepare('SELECT * FROM jazzbook_paddle_lifetime WHERE user_id=? AND environment=?');
+    $q->execute([$userId, $environment]);
+    return $q->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+
+function account_lifetime_record(PDO $db, array $user): ?array {
+    $settings = paddle_config();
+    if ($settings['environment'] === 'sandbox' && !paddle_test_access($user, $settings)) return null;
+    return paddle_lifetime_record($db, (int)$user['id'], $settings['environment']);
+}
+
+function lifetime_public_entitlement(?array $row): ?array {
+    return $row ? ['plan'=>'lifetime_core','purchasedAt'=>(int)$row['purchased_at'],
+        'featuresSnapshot'=>(int)$row['features_snapshot']] : null;
+}
+
 function paddle_billing_record(PDO $db, int $userId, string $environment): ?array {
     if (!paddle_schema_ready($db)) return null;
     $q = $db->prepare('SELECT * FROM jazzbook_paddle_billing WHERE user_id=? AND environment=?');
@@ -187,8 +231,23 @@ function account_paddle_record(PDO $db, array $user): ?array {
 // only counts when there is no Paddle subscription for the account.
 function effective_billing_record(PDO $db, array $user): ?array {
     $paddle = account_paddle_record($db, $user);
-    if ($paddle !== null) return $paddle;
-    return function_exists('account_billing_record') ? account_billing_record($db, $user) : null;
+    $billing = $paddle ?? (function_exists('account_billing_record') ? account_billing_record($db, $user) : null);
+    $lifetime = account_lifetime_record($db, $user);
+    return $lifetime ? array_replace($billing ?? [], ['lifetime'=>$lifetime]) : $billing;
+}
+
+function paddle_grant_lifetime(PDO $db, array $data, array $settings, int $purchasedAt): string {
+    if (!paddle_lifetime_ready($db)) throw new RuntimeException('Import 007_lifetime_core.sql before accepting lifetime purchases.');
+    $transaction = $data['id'] ?? null;
+    $userId = paddle_custom_user_id($data);
+    if (!is_string($transaction) || $transaction === '' || !$userId) return 'unmatched';
+    $exists = $db->prepare('SELECT COUNT(*) FROM jazzbook_users WHERE id=?');
+    $exists->execute([$userId]);
+    if (!(int)$exists->fetchColumn()) return 'unmatched';
+    $sql = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite' ? 'INSERT OR IGNORE' : 'INSERT IGNORE';
+    $q = $db->prepare($sql.' INTO jazzbook_paddle_lifetime(user_id,environment,paddle_transaction,paddle_customer,plan,purchased_at,features_snapshot) VALUES (?,?,?,?,?,?,?)');
+    $q->execute([$userId,$settings['environment'],$transaction,$data['customer_id']??null,'lifetime_core',$purchasedAt,$purchasedAt]);
+    return $q->rowCount() ? 'applied' : 'duplicate';
 }
 
 function paddle_upsert_billing(PDO $db, int $userId, string $environment, array $snapshot, int $occurredAt): void {
@@ -229,6 +288,18 @@ function paddle_apply_event(PDO $db, array $event, array $settings, ?callable $f
         if ((int)$seen->fetchColumn() > 0) return 'duplicate';
     }
 
+    $occurredAt = paddle_timestamp($event['occurred_at'] ?? null) ?? time();
+    if ($type === 'transaction.completed' && empty($data['subscription_id'])) {
+        $price = paddle_lifetime_price($settings);
+        foreach ($data['items'] ?? [] as $item) {
+            if ($price !== null && ($item['price']['id'] ?? $item['price_id'] ?? null) === $price) {
+                if (($data['status'] ?? 'completed') !== 'completed') return 'ignored';
+                return paddle_grant_lifetime($db,$data,$settings,$occurredAt);
+            }
+        }
+        return 'ignored';
+    }
+
     if ($type === 'transaction.completed' && is_string($data['subscription_id'] ?? null) && $fetchSubscription !== null) {
         $subscription = $fetchSubscription($data['subscription_id']);
         if (is_array($subscription)) {
@@ -256,7 +327,6 @@ function paddle_apply_event(PDO $db, array $event, array $settings, ?callable $f
     $exists->execute([$userId]);
     if ((int)$exists->fetchColumn() === 0) return 'unmatched';
 
-    $occurredAt = paddle_timestamp($event['occurred_at'] ?? null) ?? time();
     paddle_upsert_billing($db, $userId, $settings['environment'], $snapshot, $occurredAt);
     if (is_string($eventId) && $eventId !== '') {
         $insert = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite'
@@ -309,7 +379,7 @@ function paddle_webhook(PDO $db): never {
 // from client input; portal URLs are single-use, so mint one per click.
 function paddle_portal_url(PDO $db, array $user): array {
     $settings = paddle_config();
-    $row = account_paddle_record($db, $user);
+    $row = account_paddle_record($db, $user) ?? account_lifetime_record($db, $user);
     if (!$row || empty($row['paddle_customer']) || $settings['api_key'] === '') {
         fail(409, 'There is no Paddle billing account to manage.');
     }
@@ -328,17 +398,19 @@ function paddle_portal_url(PDO $db, array $user): array {
 function paddle_status_response(PDO $db, array $user): array {
     $settings = paddle_config();
     $row = account_paddle_record($db, $user);
+    $lifetime = account_lifetime_record($db, $user);
     $access = ['masterAdmin' => $user['masterAdmin'], 'plan' => $user['manualPlan'] ?? $user['plan']];
     return [
         'provider' => 'paddle',
-        'plan' => account_plan_for_billing($access, $row),
+        'plan' => account_plan_for_billing($access, effective_billing_record($db,$user)),
+        'lifetime' => lifetime_public_entitlement($lifetime),
         'testCheckoutEnabled' => $settings['environment'] === 'sandbox' && paddle_checkout_open($user, $settings),
-        'hasCustomer' => $row !== null && !empty($row['paddle_customer']),
+        'hasCustomer' => !empty($row['paddle_customer']) || !empty($lifetime['paddle_customer']),
         'subscription' => $row && $row['paddle_subscription'] ? [
             'tier' => $row['tier'], 'status' => $row['status'],
             'periodEnd' => $row['period_end'] === null ? null : (int)$row['period_end'],
             'cancelAtEnd' => (bool)$row['cancel_at_end'], 'monthlyPrice' => null,
         ] : null,
-        'paddle' => paddle_public_config($user, $settings),
+        'paddle' => paddle_public_config($user, $settings, paddle_lifetime_ready($db)),
     ];
 }

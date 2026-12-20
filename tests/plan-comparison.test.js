@@ -7,6 +7,7 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import * as membership from '../src/lib/membership.js';
 import * as i18n from '../src/lib/i18n.js';
+import * as paddle from '../src/lib/paddle.js';
 
 const babel=createRequire(import.meta.url)('next/dist/compiled/babel/bundle');
 const component={exports:{}};
@@ -74,8 +75,15 @@ test('Plans distinguishes included sound controls from paid arrangements and rec
 
 });
 
-function plansView({user={plan:'free'},billing={},enabled=true}={}){
- const state=['en',{...catalog,checkoutEnabled:enabled,testMode:false,plans:{...catalog.plans,pro:{...catalog.plans.pro,annualPrice:84900}}},{user,csrf:'fixture'},'MXN',false,null,billing,'','',false];
+test('published descriptions render as text in the comparison',()=>{
+ const html=render({locale:'es',catalog:{...catalog,descriptions:{pro:{es:'Mi descripción <segura>'}}}});
+ assert.match(html,/Mi descripción &lt;segura&gt;/);
+});
+
+function plansView({user={plan:'free'},billing={},enabled=true,lifetime=false}={}){
+ const published={...catalog.plans,pro:{...catalog.plans.pro,annualPrice:84900}};
+ if(lifetime)published.lifetime_core={name:'Lifetime Core',price:null,annualPrice:null,oneTimePrice:14900,currency:'USD',daily:10,level:'intermediate',features:[]};
+ const state=['en',{...catalog,checkoutEnabled:enabled,testMode:false,...(lifetime?{provider:'paddle',lifetimeCheckoutEnabled:enabled}:{}),plans:published},{user,csrf:'fixture'},'MXN',false,null,billing,'','',false];
  const hooks={...React,useState:()=>[state.shift(),()=>{}],useCallback:f=>f,useEffect:()=>{}};
  const target={exports:{}};
  const script=babel.core().transformSync(readFileSync('src/components/MembershipPage.jsx','utf8'),{
@@ -83,7 +91,7 @@ function plansView({user={plan:'free'},billing={},enabled=true}={}){
  }).code;
  vm.runInNewContext(script,{process:{env:{}},module:target,exports:target.exports,require:name=>({
   react:hooks,'../lib/membership.js':membership,'../lib/i18n.js':i18n,'../lib/legal.js':{legalPath:()=>'/legal/'},
-  '../lib/account-api.js':{apiURL:()=>'/login'},'./PlanComparison.jsx':component.exports,
+  '../lib/account-api.js':{apiURL:()=>'/login'},'./PlanComparison.jsx':component.exports,'../lib/paddle.js':paddle,
  })[name]||{__esModule:true,default:()=>null}});
  return renderToStaticMarkup(React.createElement(target.exports.default));
 }
@@ -97,4 +105,16 @@ test('Plans offers direct monthly and annual checkout and keeps subscription man
  const member=plansView({user:{plan:'pro'},billing:{hasCustomer:true,subscription:{tier:'pro',status:'active'}}});
  assert.match(member,/Manage billing in Paddle/);
  assert.doesNotMatch(member,/Subscribe monthly/);
+});
+
+test('Lifetime Core is a separate USD one-time card, with sign-in, ownership and admin states',()=>{
+ const billing={provider:'paddle',paddle:{enabled:true,prices:{lifetime_core:{once:'fixture'}}}};
+ const card=html=>html.split('id="lifetime_core"')[1];
+ assert.match(card(plansView({lifetime:true,user:null})),/149\.00.*One-time payment.*Sign in with Google/s);
+ assert.match(card(plansView({lifetime:true,billing,user:{status:'active',plan:'free'}})),/Buy Lifetime Core/);
+ assert.match(card(plansView({lifetime:true,billing,user:{status:'active',plan:'premium',admin:true}})),/Included with your account/);
+ const owned=plansView({lifetime:true,user:{status:'active',plan:'lifetime_core'},billing:{...billing,plan:'lifetime_core',lifetime:{purchasedAt:1700000000}}});
+ assert.match(owned,/Current plan · Lifetime Core/);
+ assert.match(card(owned),/Current plan/);
+ assert.doesNotMatch(card(owned),/Buy Lifetime Core/);
 });

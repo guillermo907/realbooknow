@@ -56,12 +56,12 @@ class HostGatorPackageTests(unittest.TestCase):
         with ZipFile(root / 'release/jazzbook-hostgator-web.zip') as archive:
             for name in ['api/users.php', 'api/usage.php', 'api/subscriptions.php', 'api/plan-catalog.php', 'api/billing.php']:
                 self.assertIn(name, archive.namelist())
-            self.assertEqual(json.loads(archive.read('deployment.json'))['schema'], 6)
+            self.assertEqual(json.loads(archive.read('deployment.json'))['schema'], 7)
             self.assertIn('plans/index.html', archive.namelist())
             self.assertIn('billing/index.html', archive.namelist())
             self.assertNotIn('server/private/prune-usage.php', archive.namelist())
         with ZipFile(root / 'release/jazzbook-hostgator-setup.zip') as archive:
-            for name in ['server/sql/003_users_usage.sql', 'server/sql/004_insight_allowances.sql', 'server/sql/005_billing.sql', 'server/private/prune-usage.php', 'docs/users-and-usage.md', 'docs/billing.md']:
+            for name in ['server/sql/003_users_usage.sql', 'server/sql/004_insight_allowances.sql', 'server/sql/005_billing.sql', 'server/sql/007_lifetime_core.sql', 'server/private/prune-usage.php', 'docs/users-and-usage.md', 'docs/billing.md']:
                 self.assertIn(name, archive.namelist())
 
     def test_language_entry_points_are_real_static_pages(self):

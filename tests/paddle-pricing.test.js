@@ -6,8 +6,11 @@ import {pricingPlans,pricingCopy,pricingPath,pricingMetadata} from '../src/lib/p
 // Guards the Paddle domain-review surface: public prices, merchant-of-record
 // wording and disabled checkout until real Paddle products exist.
 test('public pricing matches the launch catalogue Guillermo approved',()=>{
- assert.deepEqual(pricingPlans.map(p=>[p.id,p.monthly,p.yearly]),
+ assert.deepEqual(pricingPlans.filter(p=>p.id!=='lifetime_core').map(p=>[p.id,p.monthly,p.yearly]),
   [['free',0,0],['pro',6.99,49],['unlimited',9.99,79]]);
+ assert.equal(pricingPlans.find(p=>p.id==='lifetime_core').oneTime,149);
+ assert.match(pricingCopy.en.lifetime,/Future new features require/);
+ assert.match(pricingCopy.es.lifetime,/funciones nuevas requieren/);
  assert.match(pricingCopy.en.morNote,/Paddle, our merchant of record/);
  assert.match(pricingCopy.en.taxNote,/Taxes may apply/);
  assert.match(pricingCopy.es.morNote,/merchant of record/);

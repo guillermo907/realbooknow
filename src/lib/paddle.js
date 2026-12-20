@@ -14,6 +14,7 @@ export function loadPaddleConfig(){
 }
 
 export function paddleCheckoutOptions(config,{tier,interval,locale='en',successUrl}={}){
+ if(tier==='lifetime_core'&&(interval!=='once'||!canBuyLifetime(config?.user)))return null;
  const priceId=config?.prices?.[tier]?.[interval];
  if(!config?.enabled||!priceId||!config.user?.id)return null;
  return {
@@ -24,6 +25,11 @@ export function paddleCheckoutOptions(config,{tier,interval,locale='en',successU
   customData:{jazzcoda_user_id:String(config.user.id)},
   settings:{displayMode:'overlay',locale,successUrl},
  };
+}
+
+export function canBuyLifetime(user){
+ return !!user&&user.status==='active'&&!user.admin&&!user.masterAdmin&&!user.previewAs&&!user.lifetime
+  &&!['premium','unlimited','lifetime_core'].includes(user.plan);
 }
 
 function loadPaddleJs(config){

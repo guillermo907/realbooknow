@@ -8,7 +8,7 @@ import {themeSearchColors} from '../src/lib/search-colors.js';
 import {analyzeHarmony,clearHarmonyCache} from '../src/lib/harmony-insights.js';
 import {samples} from '../src/lib/samples.js';
 import {shiftedKey,keyInfo,harmonyPitch} from '../src/lib/harmony-theory.js';
-import {scaleStaffNotes,precedingScaleCollections} from '../src/lib/harmony-learning.js';
+import {scaleStaffNotes} from '../src/lib/harmony-learning.js';
 
 test('modified-note color differs from the chord-tone color and remains readable across themes',()=>{
  for(const preset of presets){
@@ -132,21 +132,6 @@ test('a scale cue adds or replaces only the indicated pitch without mutating the
  assert.deepEqual(replace.map(n=>n.note),['C','D','E','F#','G','A','B']);
  assert.deepEqual(replace.filter(n=>n.adjusted&&n.isTone).map(n=>n.note),['F#']);
  assert.deepEqual(scale.notes.map(n=>n.note),['C','D','E','F','G','A','B']);
-});
-
-test('common scale notes retain the preceding collection through a new passage and compare enharmonic pitch classes',()=>{
- const previous={id:'previous',root:'C',notes:[{note:'C',pc:0},{note:'Db',pc:1},{note:'E',pc:4},{note:'G',pc:7}]};
- const current={id:'current',root:'A',notes:[{note:'A',pc:9},{note:'C#',pc:1},{note:'E',pc:4},{note:'F#',pc:6}]};
- const event=(id,scale)=>({occurrenceId:id,chord:{supported:true},sharedTonality:scale});
- const events=[event('first',previous),event('second',current),event('third',current),event('fourth',previous)];
- const preceding=precedingScaleCollections(events,'beginner');
- assert.equal(preceding.has('first'),false);
- for(const id of ['second','third']){
-  assert.equal(preceding.get(id).id,'previous');
-  assert.deepEqual(scaleStaffNotes(current,[],null,preceding.get(id)).filter(n=>n.common).map(n=>n.note),['C#','E']);
- }
- assert.equal(preceding.get('fourth').id,'current');
- assert.equal(scaleStaffNotes(current,[],{from:'F#',to:'G'},previous).find(n=>n.adjusted).common,false);
 });
 
 test('unchanged annotation positions do not require new React state',()=>{
