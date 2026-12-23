@@ -17,6 +17,14 @@ test('published charts retain their URL and use the readable song name and key i
  assert.equal(metadata.title,'The Girl From Ipanema Chords & Backing Track · Alternate chart | JazzCoda');
  assert.match(metadata.description,/Jobim Antônio Carlos · B♭ minor · Bossa Nova/);
  assert.equal(metadata.url,'https://jazzcoda.com/songs/girl-from-ipanema-dgm-501-the--123');
+ // A duplicate variant canonicalizes to the clean chart when one exists in
+ // the catalog, and keeps its own URL when it is the only copy.
+ const variant={title:'Autumn Leaves (DGM) 105',composer:'Kosma Joseph',style:'Medium Swing',key:'G-',slug:'autumn-leaves-dgm-105--374fd06f743ffe4b'};
+ assert.equal(songSearchMetadata(variant,[{slug:'autumn-leaves'}]).url,'https://jazzcoda.com/songs/autumn-leaves');
+ assert.equal(songSearchMetadata(variant,[]).url,'https://jazzcoda.com/songs/autumn-leaves-dgm-105--374fd06f743ffe4b');
+ const hashOnly={...variant,title:'Lately',slug:'lately--263ba551a993ff59'};
+ assert.equal(songSearchMetadata(hashOnly,[{slug:'lately'}]).url,'https://jazzcoda.com/songs/lately');
+ assert.equal(songSearchMetadata(hashOnly,[{slug:'other'}]).url,'https://jazzcoda.com/songs/lately--263ba551a993ff59');
 });
 
 test('client language changes preserve descriptive metadata and update the canonical instead of leaving the previous language behind',async()=>{

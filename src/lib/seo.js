@@ -13,7 +13,18 @@ function chartTitleParts(title){
 }
 export const chartDisplayName=title=>chartTitleParts(title).join('');
 
-export function songSearchMetadata(song){
+// Alternate-chart variants (autumn-leaves-dgm-105--374fd06f…) canonicalize
+// to the clean chart when one exists in the catalog; a hash slug that is the
+// only copy of a song keeps its own canonical. Mirrors canonical_slug() in
+// server/api/song-pages.php so the rendered tag and this update agree.
+export function canonicalSongSlug(song,catalog=[]){
+ const clean=/^(.+?)-dgm-\d+--[0-9a-f]+$/.exec(song.slug||'')?.[1]
+  ??/^(.+?)--[0-9a-f]+$/.exec(song.slug||'')?.[1]
+  ??/^(.+?)-dgm-\d+$/.exec(song.slug||'')?.[1];
+ return clean&&catalog.some(s=>s.slug===clean)?clean:song.slug;
+}
+
+export function songSearchMetadata(song,catalog=[]){
  const [name,edition]=chartTitleParts(song.title);
  const key=(song.key||'').replace(/^([A-G])([b#]?)(-?)$/,(_,note,accidental,minor)=>
   note+({b:'♭','#':'♯'}[accidental]||'')+(minor?' minor':' major'));
@@ -21,7 +32,7 @@ export function songSearchMetadata(song){
  return {
   title:name+' Chords & Backing Track'+edition+' | JazzCoda',
   description:'Practice '+name+' with a backing track. '+(context?context+'. ':'')+'View the chord progression, change the key and adjust the tempo.',
-  url:siteOrigin+basePath+'/songs/'+song.slug
+  url:siteOrigin+basePath+'/songs/'+canonicalSongSlug(song,catalog)
  };
 }
 export function publicPath(locale='en',about=false){return basePath+'/'+(locale==='en'?'':locale+'/')+(about?'about/':'');}

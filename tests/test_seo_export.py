@@ -56,14 +56,14 @@ class SEOExportTests(unittest.TestCase):
         seed=json.loads((OUT/'data/global-songs.json').read_text())['songs']
         hidden=json.loads((OUT/'data/site.json').read_text()).get('hiddenCharts',[])
         songs={ORIGIN+'/songs/'+slugs[s['id']] for s in seed if s['id'] not in hidden}
-        urls=root.findall('s:url',ns); self.assertEqual(len(urls),22+len(songs))
+        urls=root.findall('s:url',ns); self.assertEqual(len(urls),24+len(songs))
         locations={u.find('s:loc',ns).text for u in urls}; self.assertEqual(len(locations),len(urls))
         self.assertIn(ORIGIN+GUIDE, locations)
         self.assertEqual(songs,{url for url in locations if '/songs/' in url})
         for u in urls:
             self.assertIsNone(u.find('s:lastmod',ns))
             loc=u.find('s:loc',ns).text; self.assertNotIn('?',loc); self.assertNotIn('/api/',loc)
-            links=u.findall('x:link',ns); self.assertEqual(len(links),0 if loc in songs or loc in {ORIGIN+GUIDE, ORIGIN+'/plans/'} else 6)
+            links=u.findall('x:link',ns); self.assertEqual(len(links),0 if loc in songs or loc in {ORIGIN+GUIDE, ORIGIN+'/plans/'} else 3 if loc in {ORIGIN+'/pricing/', ORIGIN+'/es/pricing/'} else 6)
             self.assertTrue(all(x.attrib['href'] in locations for x in links))
         robots=(OUT/'robots.txt').read_text(); self.assertIn('Allow: /',robots); self.assertIn(ORIGIN+'/sitemap.xml',robots); self.assertNotIn('Disallow: /_next',robots)
 

@@ -11,10 +11,83 @@ function song_slug(array $song): string {
     return ($stem?:'chart').'--'.substr(hash('sha256',$song['id']),0,16);
 }
 
+// High-demand standards listed first in the sitemap so a new domain spends
+// its early crawl budget on pages people actually search for, instead of
+// whatever sorts first alphabetically. Slugs verified against the live
+// catalog 2026-12-23; unknown slugs are simply skipped.
+const SITEMAP_TOP_SLUGS=[
+    'blue-bossa','autumn-leaves','all-the-things-you-are','fly-me-to-the-moon','misty',
+    'so-what','take-the-a-train','summertime','my-funny-valentine','girl-from-ipanema-the',
+    'blue-in-green','take-five','caravan','night-and-day','all-of-me',
+    'what-is-this-thing-called-love','body-and-soul','stella-by-starlight','there-will-never-be-another-you','have-you-met-miss-jones',
+    'on-green-dolphin-street','satin-doll','in-a-sentimental-mood','round-midnight','dont-get-around-much-anymore',
+    'four','in-your-own-sweet-way','my-romance','tenderly','how-high-the-moon',
+    'just-friends','confirmation','joy-spring','evidence','cantaloupe-island',
+    'moanin','im-a-fool-to-want-you','freddie-freeloader','equinox','502-blues',
+    'a-night-in-tunisia','a-foggy-day','cherokee','i-got-rhythm','exactly-like-you',
+    'if-i-were-a-bell','well-you-neednt','oleo','anthropology','donna-lee',
+    'yardbird-suite','billies-bounce','blues-for-alice','au-privave','ornithology',
+    'scrapple-from-the-apple','pent-up-house','groovin-high','salt-peanuts','hot-house',
+    'shaw-nuff','ko-ko','con-alma','manteca','tin-tin-deo',
+    'a-child-is-born','waltz-for-debby','my-favorite-things','impressions','footprints',
+    'maiden-voyage','dolphin-dance','inner-urge','song-for-my-father','speak-no-evil',
+    'witch-hunt','juju','infant-eyes','naima','central-park-west',
+    'black-nile','passion-dance','unit-seven','sister-sadie','st-thomas',
+    'you-stepped-out-of-a-dream','like-someone-in-love','it-could-happen-to-you','they-cant-take-that-away-from-me','my-shining-hour',
+    'come-rain-or-come-shine','embraceable-you','love-for-sale','easy-to-love','i-get-a-kick-out-of-you',
+    'but-not-for-me','a-fine-romance','long-ago-and-far-away','yesterdays','smoke-gets-in-your-eyes',
+    'bewitched','blue-moon','lullaby-of-birdland','georgia-on-my-mind','alice-in-wonderland',
+    'someday-my-prince-will-come','moonlight-in-vermont','autumn-in-new-york','april-in-paris','wave',
+    'desafinado','once-i-loved','how-insensitive','one-note-samba','dindi',
+];
+// Seed charts carry no updated date; their pages last changed materially
+// when the enriched harmonic content shipped. DB charts use their real
+// jazzbook_global_charts.updated_at instead.
+const SITEMAP_SEED_LASTMOD='2026-12-17';
+
+// Alternate-chart variants get slugs like autumn-leaves-dgm-105--374fd06f…
+// or lately--263ba551…. Return the clean stem, or null for a clean slug.
+function variant_clean_slug(string $slug): ?string {
+    if(preg_match('/^(.+?)-dgm-\d+--[0-9a-f]+$/D',$slug,$m))return $m[1];
+    if(preg_match('/^(.+?)--[0-9a-f]+$/D',$slug,$m))return $m[1];
+    if(preg_match('/^(.+?)-dgm-\d+$/D',$slug,$m))return $m[1];
+    return null;
+}
+
+// A variant is a duplicate only when the clean version also exists; many
+// hash slugs are the only copy of a song and must stay indexable.
+function canonical_slug(array $song,array $slugSet): string {
+    $clean=variant_clean_slug($song['slug']);
+    return $clean!==null&&isset($slugSet[$clean])?$clean:$song['slug'];
+}
+
+function is_lab_original(array $song): bool {
+    return ($song['composer']??'')==='JazzCoda Lab';
+}
+
+// Sitemap song order: top standards, then the rest alphabetically, Lab
+// originals last; duplicates of a clean slug are left out entirely.
+function sitemap_songs(array $songs): array {
+    $slugSet=array_flip(array_column($songs,'slug'));
+    $top=array_flip(SITEMAP_TOP_SLUGS);
+    $listed=array_filter($songs,fn($song)=>canonical_slug($song,$slugSet)===$song['slug']);
+    usort($listed,function($a,$b)use($top){
+        $rankA=$top[$a['slug']]??null;$rankB=$top[$b['slug']]??null;
+        if($rankA!==null||$rankB!==null)return ($rankA??PHP_INT_MAX)<=>($rankB??PHP_INT_MAX);
+        $labA=is_lab_original($a);$labB=is_lab_original($b);
+        if($labA!==$labB)return $labA<=>$labB;
+        return strcmp($a['slug'],$b['slug']);
+    });
+    return array_values($listed);
+}
+
 function public_charts(?PDO $db): array {
     if($db){
         $songs=catalog_records($db);
         $hidden=site_row($db)['site']['hiddenCharts'];
+        foreach($db->query('SELECT id,updated_at FROM jazzbook_global_charts') as $row){
+            if(isset($songs[$row['id']]))$songs[$row['id']]['_updated']=$row['updated_at'];
+        }
     }else{
         $seed=json_decode(file_get_contents(dirname(__DIR__).'/data/global-songs.json'),true,64,JSON_THROW_ON_ERROR);
         $songs=array_column($seed['songs'],null,'id');
@@ -105,9 +178,12 @@ function song_seo_html(array $song,string $base=''): string {
     return $html;
 }
 
-function render_chart(string $template,array $song,string $base=''): string {
+function render_chart(string $template,array $song,string $base='',?string $canonicalSlug=null): string {
     [$name,$alternate]=chart_title_parts($song['title']);
-    $slug=$song['slug'];
+    // JB_SLUG_TOKEN only feeds canonical/og/twitter URLs in the template, so
+    // a duplicate variant points search engines at the clean chart while the
+    // page itself stays live and playable.
+    $slug=$canonicalSlug??$song['slug'];
     $context=chart_context($song);
     $edition=$alternate?' · Alternate chart':'';
     $values=['JB_TITLE_TOKEN'=>$name.' Chords & Backing Track'.$edition.' | JazzCoda','JB_HEADING_TOKEN'=>$name.$edition,
@@ -151,16 +227,21 @@ function song_response(array $songs,string $path,string $base=''): never {
     }
     if($path==='/sitemap.xml'){
         $prefix=$origin.$base.'/songs/';
-        $xml=preg_replace('~<url>\s*<loc>'.preg_quote($prefix,'~').'[^<]+</loc>\s*</url>\s*~','',$xml);
+        $xml=preg_replace('~<url>\s*<loc>'.preg_quote($prefix,'~').'[^<]+</loc>\s*(?:<lastmod>[^<]*</lastmod>\s*)?</url>\s*~','',$xml);
         $lines='<url><loc>'.$origin.$base.chart_directory_path()."</loc></url>\n";
-        foreach($songs as $song)$lines.='<url><loc>'.$prefix.$song['slug']."</loc></url>\n";
+        foreach(sitemap_songs($songs) as $song){
+            $updated=$song['_updated']??'';
+            $lastmod=preg_match('/^\d{4}-\d{2}-\d{2}/D',$updated)?substr($updated,0,10):SITEMAP_SEED_LASTMOD;
+            $lines.='<url><loc>'.$prefix.$song['slug'].'</loc><lastmod>'.$lastmod."</lastmod></url>\n";
+        }
         header('Content-Type: application/xml; charset=utf-8');
         exit(str_replace('</urlset>',$lines.'</urlset>',$xml));
     }
     if(preg_match('~^/songs/([a-z0-9-]+)$~D',$path,$m)){
+        $slugSet=array_flip(array_column($songs,'slug'));
         foreach($songs as $song)if($song['slug']===$m[1]){
             header('Content-Type: text/html; charset=utf-8');
-            exit(render_chart(file_get_contents($root.'/song-template/index.html'),$song,$base));
+            exit(render_chart(file_get_contents($root.'/song-template/index.html'),$song,$base,canonical_slug($song,$slugSet)));
         }
         http_response_code(404);readfile($root.'/404.html');exit;
     }
