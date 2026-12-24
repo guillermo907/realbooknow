@@ -64,7 +64,7 @@ export function useSongURL(data,song,dispatch,uid,onNotice,onNavigate,enabled,on
    else history.replaceState(history.state,'',href);
   }
   if(song.scope==='global'&&song.slug&&typeof document!=='undefined'){
-   const {title,description,url}=songSearchMetadata(song);
+   const {title,description,url}=songSearchMetadata(song,data.songs);
    document.title=title;
    document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
    for(const el of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]'))el.content=description;

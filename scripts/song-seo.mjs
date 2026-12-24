@@ -44,12 +44,27 @@ const songs=[...byId.values()].filter(s=>!hidden.has(s.id)&&slugOf(s));
 const displayName=title=>title.replace(/\s*\(DGM\)(?:\s+\d+\b)?/ig,'').trim().replace(/^(.+),\s+(The|An|A)$/i,'$2 $1')||title;
 const barOf=eventId=>Number(/^m(\d+):/.exec(eventId)?.[1]??0)+1;
 
+const slugSet=new Set(songs.map(slugOf));
+// Alternate-chart variants (…-dgm-105--hash, …--hash) whose clean chart also
+// exists are duplicates; never spend internal links on them.
+const isDuplicate=s=>{
+ const slug=slugOf(s);
+ const clean=/^(.+?)-dgm-\d+--[0-9a-f]+$/.exec(slug)?.[1]??/^(.+?)--[0-9a-f]+$/.exec(slug)?.[1]??/^(.+?)-dgm-\d+$/.exec(slug)?.[1];
+ return Boolean(clean&&slugSet.has(clean));
+};
+const isLab=s=>s.composer==='JazzCoda Lab';
+
 function related(song){
  const sameComposer=songs.filter(s=>s.id!==song.id&&s.composer&&s.composer===song.composer);
  const sameKeyStyle=songs.filter(s=>s.id!==song.id&&s.key===song.key&&s.style===song.style&&s.composer!==song.composer);
  const sameStyle=songs.filter(s=>s.id!==song.id&&s.style===song.style&&s.key!==song.key);
+ const candidates=[...sameComposer,...sameKeyStyle,...sameStyle].filter(s=>!isDuplicate(s));
+ // Prefer related standards; Lab originals only when no standard relates,
+ // so internal linking pushes searchable charts instead of originals.
+ const standards=candidates.filter(s=>!isLab(s));
+ const pool=standards.length?standards:candidates;
  const seen=new Set(),out=[];
- for(const s of [...sameComposer,...sameKeyStyle,...sameStyle]){
+ for(const s of pool){
   const name=displayName(s.title);
   if(seen.has(name))continue;
   seen.add(name);out.push([slugOf(s),name]);

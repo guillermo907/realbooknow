@@ -25,7 +25,18 @@ class SongPages(unittest.TestCase):
                 self.assertEqual(len(entries),len(set(entries)))
                 self.assertIn('https://jazzcoda.com/learn/autumn-leaves-chords/',entries)
                 self.assertIn('https://jazzcoda.com/charts/',entries)
-                return [x for x in entries if '/songs/' in x]
+                songs=[x for x in entries if '/songs/' in x]
+                # High-demand standards first, JazzCoda Lab originals last,
+                # every song URL carries a lastmod.
+                self.assertTrue(songs[0].endswith('/songs/blue-bossa'),songs[:3])
+                self.assertTrue(songs[1].endswith('/songs/autumn-leaves'),songs[:3])
+                self.assertTrue(songs[-1].endswith('/songs/the-long-way-home'),songs[-3:])
+                self.assertTrue(all('/songs/'+slug not in ''.join(songs[:-9]) for slug in
+                    ['copper-after-midnight','an-open-window','september-in-three']))
+                lastmods=[x.text for x in ET.fromstring(raw).findall('{*}url/{*}lastmod')]
+                self.assertEqual(len(lastmods),len(songs))
+                self.assertTrue(all(re.fullmatch(r'\d{4}-\d{2}-\d{2}',x) for x in lastmods))
+                return songs
             def crawl_directory():
                 path='/charts/'
                 charts=[]
@@ -47,14 +58,19 @@ class SongPages(unittest.TestCase):
             data['songs'].append(dict(song,id='duplicate',title='Autumn Leaves (DGM) 501'))
             (root/'data/global-songs.json').write_text(json.dumps(data))
             after=sitemap()
-            extra=set(after)-set(before)
+            # The duplicate variant stays live and in the directory, but is
+            # excluded from the sitemap and canonicalizes to the clean chart.
+            self.assertEqual(after,before)
+            directory=crawl_directory()
+            extra=[path for path in directory if path not in [urlsplit(url).path for url in after]]
             self.assertEqual(len(extra),1)
-            self.assertCountEqual(crawl_directory(),[urlsplit(url).path for url in after])
+            self.assertRegex(extra[0],r'^/songs/autumn-leaves-dgm-501--[0-9a-f]+$')
             titles=set()
-            for url in list(extra)+[u for u in before if u.endswith(('/autumn-leaves','/blue-bossa','/copper-after-midnight'))]:
+            for url in ['https://jazzcoda.com'+extra[0]]+[u for u in before if u.endswith(('/autumn-leaves','/blue-bossa','/copper-after-midnight'))]:
                 headers,body=fetch(urlsplit(url).path)
                 self.assertNotIn('Status:',headers)
-                self.assertIn('rel="canonical" href="'+url+'"',body)
+                canonical='https://jazzcoda.com/songs/autumn-leaves' if urlsplit(url).path==extra[0] else url
+                self.assertIn('rel="canonical" href="'+canonical+'"',body)
                 self.assertIn('name="description" content="Practice ',body)
                 self.assertRegex(body,r'<h1>[^<]+</h1>')
                 self.assertRegex(body,r'<p data-progression="">[^<]+\|[^<]+</p>')
@@ -69,7 +85,7 @@ class SongPages(unittest.TestCase):
                     self.assertIn('Kenny Dorham',body)
                     self.assertIn('16-bar',body)
                     self.assertIn('Play C Natural minor',body)
-                if url in extra:
+                if urlsplit(url).path==extra[0]:
                     self.assertIn('Autumn Leaves Chords &amp; Backing Track · Alternate chart',body)
                 titles.add(unescape(re.search('<title>(.*?)</title>',body)[1]))
             self.assertEqual(len(titles),4)
@@ -84,7 +100,7 @@ class SongPages(unittest.TestCase):
             self.assertIn('Location: /charts/',fetch('/charts/1/')[0])
             site['hiddenCharts']=[*hidden,'duplicate']
             (root/'data/site.json').write_text(json.dumps(site))
-            excluded=urlsplit(extra.pop()).path
+            excluded=extra.pop()
             self.assertNotIn(excluded,crawl_directory())
             self.assertEqual(sitemap(),before)
             self.assertIn('Status: 404',fetch(excluded)[0])
